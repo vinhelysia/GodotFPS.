@@ -24,6 +24,7 @@ var _equipment: CogitoEquipment
 		if _equipment and _equipment.changed_slot.is_connected(_on_equipment_changed):
 			_equipment.changed_slot.disconnect(_on_equipment_changed)
 		_equipment = null
+		player_interaction_component = null
 		inventory_reference = passed_inventory
 		if inventory_reference == null:
 			return
@@ -33,8 +34,11 @@ var _equipment: CogitoEquipment
 		inventory_reference.unbind_quickslot_by_index.connect(on_unbind_quickslot_by_index)
 		inventory_reference.picked_up_new_inventory_item.connect(on_auto_quickslot_new_item)
 		inventory_reference.inventory_updated.connect(on_inventory_updated)
-		if is_instance_valid(inventory_reference.owner):
-			_equipment = inventory_reference.owner.get("equipment") as CogitoEquipment
+		var owner := inventory_reference.owner
+		if is_instance_valid(owner):
+			if owner is CogitoPlayer:
+				player_interaction_component = owner.player_interaction_component
+			_equipment = owner.get("equipment") as CogitoEquipment
 			if _equipment:
 				_equipment.changed_slot.connect(_on_equipment_changed)
 		
@@ -50,11 +54,6 @@ func _ready() -> void:
 		quickslot.quickslot_cleared.connect(unbind_quickslot)
 	
 	set_quickslot_focus(false) # Setting focus mode on quickslots to NONE on ready.
-	
-	await get_tree().process_frame
-	var _player := CogitoSceneManager._current_player_node as CogitoPlayer
-	if _player:
-		player_interaction_component = _player.player_interaction_component
 
 
 # Using this to either set up new inventory or load quickslot of existing inventory
@@ -83,8 +82,19 @@ func on_inventory_updated(passed_inv: CogitoInventory) -> void:
 			quickslot_containers[i].set_empty_visual_state()
 
 
-func _on_equipment_changed(_slot_id: StringName) -> void:
+func _on_equipment_changed(slot_id: StringName) -> void:
 	on_inventory_updated(inventory_reference)
+	if not CogitoEquipment.EQUIPMENT_ORIGIN.has(slot_id):
+		return
+	var index := -10 - CogitoEquipment.EQUIPMENT_ORIGIN[slot_id]
+	if index >= quickslot_containers.size():
+		return
+	var container := quickslot_containers[index]
+	var equipped := _equipment.get_equipped(slot_id)
+	if equipped != null:
+		bind_to_quickslot(equipped, container)
+	else:
+		container.clear_this_quickslot()
 
 
 
@@ -132,7 +142,7 @@ func unbind_itemslot_from_quickslots(itemslot_to_unbind: InventorySlotPD):
 
 
 func _unhandled_input(event):
-	if !self.visible:
+	if inventory_reference == null or not self.visible:
 		return
 	
 	if inventory_is_open:
@@ -171,8 +181,7 @@ func _unhandled_input(event):
 			CogitoGlobals.debug_log(true, "CogitoQuickSlots.gd", "Nothing assigned in quickslot 4...")
 			return
 	
-	# This can get called before assigning the reference, such as when loading, so check if player_interaction_component is null first
-	if player_interaction_component and player_interaction_component.can_cycle_quickslots:
+	if is_instance_valid(player_interaction_component) and player_interaction_component.can_cycle_quickslots:
 		if event.is_action_released("quickslot_prev_wieldable"):
 			_cycle_through_quickslotted_wieldables(false)
 		elif event.is_action_released("quickslot_next_wieldable"):

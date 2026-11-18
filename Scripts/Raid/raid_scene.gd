@@ -16,48 +16,47 @@ var deploying: bool = false
 
 func _enter_tree() -> void:
 	super._enter_tree()
-	if CogitoSceneManager.has_meta("raid_departure"):
+	if CogitoSceneManager.raid_departure != null:
 		# The incoming world must not simulate combat before departure is committed.
 		process_mode = Node.PROCESS_MODE_DISABLED
 
 
 func _ready() -> void:
 	_connect_player.call_deferred()
-	if CogitoSceneManager.has_meta("raid_departure"):
+	var departure := CogitoSceneManager.raid_departure
+	if departure != null:
 		# Cover the new map before Cogito's restore starts its automatic fade-in.
-		var departure: Dictionary = CogitoSceneManager.get_meta("raid_departure")
 		deployment_panel = DeploymentPanelScene.instantiate()
 		deployment_panel.deployment_ready.connect(_complete_deployment)
 		deployment_panel.quit_requested.connect(_quit_deployment)
 		add_child(deployment_panel)
-		deployment_panel.prepare(departure.get("display_name", "Raid"))
+		deployment_panel.prepare(departure.display_name)
 		_start_raid.call_deferred()
 
 
 func _start_raid() -> void:
 	while CogitoSceneManager.is_currently_loading:
 		await get_tree().process_frame
-	var departure: Dictionary = CogitoSceneManager.get_meta("raid_departure")
+	var departure := CogitoSceneManager.raid_departure
 	var player: CogitoPlayer = CogitoSceneManager._current_player_node
 	if player.inventory_data != CogitoSceneManager._player_state.player_inventory or player.equipment != CogitoSceneManager._player_state.player_equipment:
-		CogitoSceneManager.remove_meta("raid_departure")
+		CogitoSceneManager.raid_departure = null
 		deployment_panel.hide()
-		CogitoSceneManager.loading_saved_game(departure["slot"])
+		CogitoSceneManager.loading_saved_game(departure.slot)
 		return
-	var slot: String = departure["slot"]
-	var saved: bool = RaidSaveSnapshot.stage_abandon(departure["player"]) \
-		and CogitoSceneManager.commit_staged_save(slot)
-	CogitoSceneManager.remove_meta("raid_departure")
+	var saved: bool = RaidSaveSnapshot.stage_abandon(departure.player_state) \
+		and CogitoSceneManager.commit_staged_save(departure.slot)
+	CogitoSceneManager.raid_departure = null
 	if not saved:
 		# The prepared Hub save still has the kit; discard the failed incoming world.
 		deployment_panel.hide()
-		CogitoSceneManager.loading_saved_game(slot)
+		CogitoSceneManager.loading_saved_game(departure.slot)
 		return
 	active_raid = true
 	deploying = true
 	player._on_pause_movement()
 	player.is_showing_ui = true
-	deployment_panel.start_countdown(float(departure.get("deploy_seconds", 10.0)))
+	deployment_panel.start_countdown(departure.deployment_seconds)
 
 
 func _complete_deployment() -> void:
@@ -90,7 +89,7 @@ func _quit_deployment() -> void:
 
 ## Directly running Town remains a debug sandbox; Hub-deployed raids cannot commit mid-raid.
 func commit_save(slot: String) -> bool:
-	if active_raid or CogitoSceneManager.has_meta("raid_departure"):
+	if active_raid or CogitoSceneManager.raid_departure != null:
 		CogitoSceneManager._current_player_node.player_interaction_component.send_hint(null, "Extract to save carried gear")
 		return false
 	return CogitoSceneManager.commit_staged_save(slot)
@@ -138,7 +137,7 @@ func finish_raid(extracted: bool) -> void:
 			_show_death_return_error()
 		return
 
-	CogitoSceneManager.set_meta("raid_return", {"slot": slot, "extracted": extracted})
+	CogitoSceneManager.raid_return = CogitoSceneManager.RaidReturn.new(slot, extracted)
 	if is_instance_valid(return_error):
 		return_error.hide()
 	_load_hub()
@@ -157,12 +156,12 @@ func _load_hub() -> void:
 
 
 func on_scene_transition_failed() -> void:
-	if not ending_raid or not CogitoSceneManager.has_meta("raid_return"):
+	var outcome := CogitoSceneManager.raid_return
+	if not ending_raid or outcome == null:
 		return
 	ending_raid = false
-	var outcome: Dictionary = CogitoSceneManager.get_meta("raid_return")
-	if outcome["extracted"]:
-		CogitoSceneManager.remove_meta("raid_return")
+	if outcome.extracted:
+		CogitoSceneManager.raid_return = null
 		process_mode = Node.PROCESS_MODE_INHERIT
 		CogitoSceneManager._current_player_node.player_interaction_component.send_hint(null, "Return failed — kit kept; try extracting again")
 		return
@@ -184,7 +183,7 @@ func _show_death_return_error() -> void:
 func _retry_return() -> void:
 	if ending_raid or CogitoSceneManager.is_currently_loading:
 		return
-	if not CogitoSceneManager.has_meta("raid_return"):
+	if CogitoSceneManager.raid_return == null:
 		# Early failure has no loss snapshot yet; retry capture before loading Hub.
 		finish_raid(false)
 		return

@@ -1249,75 +1249,8 @@ func _on_inventory_ui_hidden() -> void:
 
 
 func _drop_item(slot_data: InventorySlotPD) -> bool:
-	if not slot_data or not slot_data.inventory_item:
-		return false
-	if not slot_data.inventory_item.drop_scene or slot_data.inventory_item.drop_scene == "":
-		push_error("inventory_interface.gd: drop_scene is not configured on " + slot_data.inventory_item.name)
-		return false
-
-	var player = get_parent().player
-	var shape_cast = player.item_drop_shapecast
-	var item_drop_distance_offset = player.get_node(player.player_hud).item_drop_distance_offset
-
-	var scene_to_drop = load(slot_data.inventory_item.drop_scene)
-	var dropped_item = scene_to_drop.instantiate()
-
-	if not (dropped_item is CogitoObject):
-		dropped_item.queue_free()
-		return false
-
-	var original_target_position: Vector3 = shape_cast.target_position
-
-	var drop_radius: float = max(slot_data.inventory_item.item_drop_size, 0.05)
-	var player_radius: float = player.radius
-	var minimum_center_distance: float = player_radius + drop_radius
-
-	shape_cast.configure_drop_probe(drop_radius)
-	shape_cast.add_exception(player)
-
-	# Overlap check — check if player is standing in geometry
-	shape_cast.target_position = Vector3(0.0, 0.0, -0.001)
-	shape_cast.force_shapecast_update()
-	if shape_cast.is_colliding():
-		shape_cast.target_position = original_target_position
-		dropped_item.queue_free()
-		return false
-
-	var configured_distance: float = abs(original_target_position.z - item_drop_distance_offset)
-	# probe_distance may be larger than configured_distance for large items —
-	# this is intentional: large items need more clearance than the default drop distance.
-	var probe_distance: float = max(configured_distance, minimum_center_distance + 0.25)
-
-	# Forward space check
-	shape_cast.target_position = Vector3(0.0, 0.0, -probe_distance)
-	shape_cast.force_shapecast_update()
-	var safe_fraction: float = shape_cast.get_closest_collision_safe_fraction()
-	var safe_drop_distance: float = probe_distance * safe_fraction
-	if safe_drop_distance < minimum_center_distance:
-		shape_cast.target_position = original_target_position
-		dropped_item.queue_free()
-		return false
-
-	# Compute final spawn position using ShapeCast forward direction
-	var cast_forward: Vector3 = -shape_cast.global_transform.basis.z
-	var final_drop_pos: Vector3 = shape_cast.global_position + safe_drop_distance * cast_forward
-
-	# Restore target position before spawning
-	shape_cast.target_position = original_target_position
-
-	CogitoSceneManager._current_scene_root_node.add_child(dropped_item)
-	dropped_item.global_rotation = player.body.global_rotation
-	dropped_item.position = final_drop_pos
-
-	Audio.play_sound(slot_data.inventory_item.sound_drop)
-
-	dropped_item.find_interaction_nodes()
-	for node in dropped_item.interaction_nodes:
-		if "slot_data" in node:
-			node.slot_data = slot_data
-			slot_data.bind_contents_owner(dropped_item)
-
-	return true
+	var hud = get_parent()
+	return hud.player.player_interaction_component.try_drop_inventory_item(slot_data, hud.item_drop_distance_offset)
 
 
 func _show_drop_quantity_dialog(inventory_data: CogitoInventory, index: int, slot_to_drop: InventorySlotPD):

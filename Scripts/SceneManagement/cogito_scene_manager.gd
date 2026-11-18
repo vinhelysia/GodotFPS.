@@ -44,6 +44,33 @@ enum CogitoSceneLoadMode {TEMP, LOAD_SAVE, RESET, FRESH_WITH_PLAYER}
 
 var is_currently_loading : bool = false
 
+## Carries the prepared Hub snapshot across a scene transition in memory.
+class RaidDeparture extends RefCounted:
+	var slot: String
+	var player_state: CogitoPlayerState
+	var display_name: String
+	var deployment_seconds: float
+
+	func _init(target_slot: String, snapshot: CogitoPlayerState, destination: String, seconds: float) -> void:
+		slot = target_slot
+		player_state = snapshot
+		display_name = destination
+		deployment_seconds = seconds
+
+
+## Holds the staged raid outcome until Hub publishes the return save.
+class RaidReturn extends RefCounted:
+	var slot: String
+	var extracted: bool
+
+	func _init(target_slot: String, was_extracted: bool) -> void:
+		slot = target_slot
+		extracted = was_extracted
+
+
+var raid_departure: RaidDeparture
+var raid_return: RaidReturn
+
 const SAVE_ROOT := "user://"
 const MAX_SLOT_NAME_LEN := 64
 const MAX_SCENE_NAME_LEN := 128

@@ -1412,30 +1412,10 @@ func _on_equipment_slot_changed(slot_id: StringName):
 		var equipped := equipment.get_equipped(slot_id)
 		if equipped != null and equipped.contents != null:
 			equipped.bind_contents_owner(self)
-	# If slot_id is one of the weapon slots, we update the quickslots
-	if CogitoEquipment.EQUIPMENT_ORIGIN.has(slot_id):
-		# Find the quickslot index:
-		# primary_1 -> 0, primary_2 -> 1, holster -> 2, melee -> 3
-		var quickslot_idx = -10 - CogitoEquipment.EQUIPMENT_ORIGIN[slot_id]
-		
-		# Let's find the Player_HUD and the QuickSlots node
-		var hud = get_node_or_null(player_hud)
-		if hud:
-			var quick_slots = hud.get_node_or_null("InventoryInterface/QuickSlots")
-			if quick_slots:
-				var slot_data = equipment.get_equipped(slot_id)
-				if slot_data:
-					# Bind to quickslot container
-					var container = quick_slots.quickslot_containers[quickslot_idx]
-					quick_slots.bind_to_quickslot(slot_data, container)
-				else:
-					# Unbind quickslot
-					var container = quick_slots.quickslot_containers[quickslot_idx]
-					quick_slots.unbind_quickslot(container)
-					container.clear_this_quickslot()
+
 
 func _on_player_state_loaded():
-	# CSM replaces equipment/inventory resources on load — rebind signals and quickslots.
+	# CSM replaces equipment/inventory resources on load — reconnect equipment and rebind contents.
 	if equipment == null:
 		equipment = CogitoEquipment.new()
 	if equipment.changed_slot.is_connected(_on_equipment_slot_changed):
@@ -1446,5 +1426,3 @@ func _on_player_state_loaded():
 		CogitoSceneManager.bind_inventory_contents(inventory_data, self)
 	if equipment:
 		CogitoSceneManager.bind_equipment_contents(equipment, self)
-	for slot_id in CogitoEquipment.EQUIPMENT_ORIGIN:
-		_on_equipment_slot_changed(slot_id)

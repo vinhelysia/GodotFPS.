@@ -70,7 +70,7 @@ func _deploy_from_terminal() -> void:
 
 
 func _restore_startup() -> void:
-	if not restore_save_on_start or CogitoSceneManager.has_meta("raid_return") or CogitoSceneManager.is_currently_loading:
+	if not restore_save_on_start or CogitoSceneManager.raid_return != null or CogitoSceneManager.is_currently_loading:
 		return
 	var state := CogitoSceneManager.get_existing_player_state(CogitoSceneManager._active_slot)
 	# Preserve legacy Town saves for explicit debug Load; never silently migrate them.
@@ -97,10 +97,8 @@ func start_raid() -> void:
 		player.player_interaction_component.send_hint(null, "Save failed — staying in Hub")
 		return
 	var prepared: CogitoPlayerState = manager._player_state.duplicate(true)
-	manager.set_meta("raid_departure", {
-		"slot": manager._active_slot, "player": prepared,
-		"display_name": raid_display_name, "deploy_seconds": deployment_seconds,
-	})
+	manager.raid_departure = CogitoSceneManager.RaidDeparture.new(
+		manager._active_slot, prepared, raid_display_name, deployment_seconds)
 	departing = true
 	manager.is_currently_loading = true
 	process_mode = Node.PROCESS_MODE_DISABLED
@@ -111,8 +109,7 @@ func start_raid() -> void:
 func on_scene_transition_failed() -> void:
 	departing = false
 	process_mode = Node.PROCESS_MODE_INHERIT
-	if CogitoSceneManager.has_meta("raid_departure"):
-		CogitoSceneManager.remove_meta("raid_departure")
+	CogitoSceneManager.raid_departure = null
 	CogitoSceneManager._current_player_node.player_interaction_component.send_hint(null, "Deployment failed — kit kept")
 
 
@@ -137,24 +134,27 @@ func commit_save(slot: String) -> bool:
 	if not RaidSaveSnapshot.stage_scene(self, CogitoSceneManager._current_player_node):
 		return false
 	var saved: bool = CogitoSceneManager.commit_staged_save(slot)
-	if CogitoSceneManager.has_meta("raid_return") and CogitoSceneManager.get_meta("raid_return")["slot"] == slot:
+	var outcome := CogitoSceneManager.raid_return
+	if outcome != null and outcome.slot == slot:
 		return_saved = saved
 		if saved:
-			CogitoSceneManager.remove_meta("raid_return")
+			CogitoSceneManager.raid_return = null
 		if is_instance_valid(result_panel):
 			result_panel.set_save_status(saved)
 	return saved
 
 
 func _finish_return() -> void:
-	if not CogitoSceneManager.has_meta("raid_return"):
+	if CogitoSceneManager.raid_return == null:
 		return
 	# LoadingScreen restores the player and connector before the next frame.
 	await get_tree().process_frame
 	while CogitoSceneManager.is_currently_loading:
 		await get_tree().process_frame
-	var outcome: Dictionary = CogitoSceneManager.get_meta("raid_return")
-	var slot: String = outcome["slot"]
+	var outcome := CogitoSceneManager.raid_return
+	if outcome == null:
+		return
+	var slot := outcome.slot
 	var temp_hub_path: String = CogitoSceneManager.scene_state_path("temp", str(name))
 	var saved_hub_path: String = CogitoSceneManager.scene_state_path(slot, str(name))
 	if not FileAccess.file_exists(temp_hub_path) and FileAccess.file_exists(saved_hub_path):
@@ -170,13 +170,13 @@ func _finish_return() -> void:
 	var player: CogitoPlayer = CogitoSceneManager._current_player_node
 	player._on_pause_movement()
 	player.is_showing_ui = true
-	result_panel.show_result(outcome["extracted"], return_saved)
+	result_panel.show_result(outcome.extracted, return_saved)
 
 
 func _retry_return_save() -> void:
-	if CogitoSceneManager.has_meta("raid_return"):
-		var outcome: Dictionary = CogitoSceneManager.get_meta("raid_return")
-		commit_save(outcome["slot"])
+	var outcome := CogitoSceneManager.raid_return
+	if outcome != null:
+		commit_save(outcome.slot)
 
 
 func _close_result() -> void:
