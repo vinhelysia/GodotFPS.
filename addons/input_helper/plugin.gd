@@ -3,11 +3,13 @@ extends EditorPlugin
 
 
 func _enter_tree():
-	add_autoload_singleton("InputHelper", "res://addons/input_helper/input_helper.gd")
+	if not ProjectSettings.has_setting("autoload/InputHelper"):
+		add_autoload_singleton("InputHelper", "res://addons/input_helper/input_helper.gd")
 
 	# Configure settings
 	InputHelperSettings.prepare()
 
 
 func _exit_tree():
-	remove_autoload_singleton("InputHelper")
+	# The project owns this runtime singleton, including editor-free test runs.
+	pass

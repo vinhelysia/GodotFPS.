@@ -1,0 +1,44 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://h35lbf4q01iu"
+path.s3tc="res://.godot/imported/Warehouse_Hangar_Marking_Panel_orm.png-49c355d422c252f548e64a7738eed6da.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "6001b0adcba659cc94c9a518ec6a777e"
+}
+
+[deps]
+
+source_file="res://Assets/Environment/Buildings/Warehouse_Hangar_Marking_Panel_orm.png"
+dest_files=["res://.godot/imported/Warehouse_Hangar_Marking_Panel_orm.png-49c355d422c252f548e64a7738eed6da.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

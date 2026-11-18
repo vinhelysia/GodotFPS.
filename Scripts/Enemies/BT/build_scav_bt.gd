@@ -25,13 +25,13 @@ func _init():
 
 	var reload := load("res://Scripts/Enemies/BT/Tasks/bt_reload.gd").new()
 	reload.custom_name = "ReloadWeapon"
-	if ResourceLoader.exists("res://addons/cogito/Assets/Audio/Kenney/Handle_Click.wav"):
-		reload.reload_sound = load("res://addons/cogito/Assets/Audio/Kenney/Handle_Click.wav")
+	if ResourceLoader.exists("res://Assets/SFX/Kenney/Handle_Click.wav"):
+		reload.reload_sound = load("res://Assets/SFX/Kenney/Handle_Click.wav")
 
 	var shoot := load("res://Scripts/Enemies/BT/Tasks/bt_shoot.gd").new()
 	shoot.custom_name = "ShootTarget"
-	if ResourceLoader.exists("res://addons/cogito/Assets/Audio/Kenney/Pistol_Shot.wav"):
-		shoot.shoot_sound = load("res://addons/cogito/Assets/Audio/Kenney/Pistol_Shot.wav")
+	if ResourceLoader.exists("res://Assets/SFX/Kenney/Pistol_Shot.wav"):
+		shoot.shoot_sound = load("res://Assets/SFX/Kenney/Pistol_Shot.wav")
 
 	var move_to_target := load("res://Scripts/Enemies/BT/Tasks/bt_move_to.gd").new()
 	move_to_target.custom_name = "MoveToTarget"

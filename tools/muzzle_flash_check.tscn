@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Scene/Range/shooting_range.tscn" id="1"]
+[ext_resource type="Script" path="res://tools/muzzle_flash_check.gd" id="2"]
+
+[node name="MuzzleFlashCheck" instance=ExtResource("1")]
+script = ExtResource("2")
+start_equipped = true
+
+[node name="Player" parent="."]
+position = Vector3(0, 0.82, 0)
+
+[node name="Head" parent="Player/Body/Neck"]
+rotation = Vector3(0, 0, 0)

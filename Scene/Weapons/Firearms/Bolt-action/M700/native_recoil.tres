@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+
+[resource]
+resource_name = "EFT native dynamics — M700 project calibration"
+script = ExtResource("1")
+rotation_strength = Vector2(37, 44)
+position_strength = Vector2(35, 45)
+angle_degrees = Vector2(86, 94)
+camera_multipliers = Vector2(0.055, -0.035)
+progress_power = false

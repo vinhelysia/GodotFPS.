@@ -6,6 +6,7 @@ extends RefCounted
 const DEFAULT_FOV: float = 75.0
 
 var _owner: Node3D  # The weapon node
+var _motion: ShootMotionController
 var _camera_tween: Tween = null
 var _weapon_tween: Tween = null
 var is_aiming: bool = false
@@ -14,8 +15,9 @@ var is_aiming: bool = false
 var _base_mouse_sens: float = -1.0
 
 
-func _init(owner: Node3D) -> void:
+func _init(owner: Node3D, motion: ShootMotionController) -> void:
 	_owner = owner
+	_motion = motion
 
 
 func enter(weapon_data: Weapon_Resource, ads_fov: float, ads_time: float,
@@ -73,14 +75,33 @@ func cancel_tweens_and_snap(weapon_data: Weapon_Resource, ads_fov: float,
 	if camera:
 		camera.fov = target_fov
 	if weapon_data == null or not weapon_data.is_scope_weapon():
-		_owner.position = get_rest_position(weapon_data, ads_position, default_position)
+		_motion.base_position = get_rest_position(weapon_data, ads_position, default_position)
 
 
 func get_rest_position(weapon_data: Weapon_Resource, ads_position: Vector3,
 		default_position: Vector3) -> Vector3:
 	if is_aiming and (weapon_data == null or not weapon_data.is_scope_weapon()):
-		return Vector3(0, ads_position.y, ads_position.z)
+		return ads_position
 	return default_position
+
+
+## Place the authored eye point on the camera before container sway and recoil.
+func align_eye_position(eye_point: Marker3D, rest_rotation_degrees: Vector3, fallback: Vector3) -> Vector3:
+	if not is_instance_valid(eye_point):
+		return fallback
+	var camera := _owner.get_viewport().get_camera_3d()
+	var weapon_container := _owner.get_parent_node_3d()
+	var head := weapon_container.get_parent_node_3d() if weapon_container != null else null
+	if camera == null or head == null:
+		return fallback
+	var rest_basis := Basis.from_euler(rest_rotation_degrees * (PI / 180.0), _owner.rotation_order)
+	var eye_in_weapon := _owner.to_local(eye_point.global_position)
+	var camera_in_head := head.to_local(camera.get_camera_transform().origin)
+	# Eyes moves with footsteps. Use its neutral translation so entering ADS mid-step cannot bake in bob.
+	var eyes := head.get_node_or_null("Eyes") as Node3D
+	if eyes != null and camera.get_parent() == eyes:
+		camera_in_head -= eyes.position
+	return camera_in_head - rest_basis * (eye_in_weapon * _owner.scale)
 
 
 func _play_transition(weapon_data: Weapon_Resource, ads_fov: float, ads_time: float,
@@ -114,10 +135,10 @@ func _play_transition(weapon_data: Weapon_Resource, ads_fov: float, ads_time: fl
 
 	var target_pos := get_rest_position(weapon_data, ads_position, default_position)
 	if immediate:
-		_owner.position = target_pos
+		_motion.base_position = target_pos
 	else:
 		_weapon_tween = _owner.create_tween()
-		_weapon_tween.tween_property(_owner, "position", target_pos, duration)
+		_weapon_tween.tween_property(_motion, "base_position", target_pos, duration)
 
 
 func _cancel_tweens() -> void:
@@ -154,7 +175,7 @@ func is_view_blocked() -> bool:
 
 
 func _get_scope_controller() -> ScopeController:
-	for child in _owner.get_children():
+	for child in _owner.find_children("*", "Node3D", true, false):
 		if child is ScopeController:
 			return child as ScopeController
 	return null

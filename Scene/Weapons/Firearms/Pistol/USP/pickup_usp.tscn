@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://ckukvw522vy6q"]
 
-[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://addons/cogito/CogitoObjects/cogito_object.gd" id="1_qscvy"]
-[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://addons/cogito/Components/Interactions/ExtendedPickupInteraction.tscn" id="2_wk3sn"]
-[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://addons/cogito/Components/Interactions/PickupComponent.gd" id="3_teugy"]
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_qscvy"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="2_wk3sn"]
+[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://Scripts/Interaction/PickupComponent.gd" id="3_teugy"]
 [ext_resource type="Resource" uid="uid://cao1lbgvo6tvi" path="res://Scene/Weapons/Firearms/Pistol/USP/usp_w.tres" id="4_cafk8"]
-[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://addons/cogito/InventoryPD/CustomResources/InventorySlotPD.gd" id="5_0uvu8"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="5_0uvu8"]
 
 [sub_resource type="Resource" id="Resource_px1lf"]
 script = ExtResource("5_0uvu8")
@@ -12,7 +12,7 @@ inventory_item = ExtResource("4_cafk8")
 metadata/_custom_type_script = "uid://di15gqemrkk0x"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ak47col"]
-size = Vector3(0.614095, 0.40285987, 0.08777551)
+size = Vector3(0.053, 0.21, 0.294)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3x6l"]
 resource_name = "polymer"
@@ -563,14 +563,14 @@ slot_data = SubResource("Resource_px1lf")
 metadata/_custom_type_script = "uid://b0a3vpjf8hylo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=566114659]
-transform = Transform3D(-0.0017453859, 0, 0.99999845, 0, 1, 0, -0.9999984, 0, -0.001745386, -0.0005911505, -0.007499695, 0.014671416)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.012, 0.008)
 shape = SubResource("BoxShape3D_ak47col")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1270568352]
 bus = &"SFX"
 
 [node name="USP" type="Node3D" parent="." unique_id=1380512377]
-transform = Transform3D(-1.3113417e-08, 0, 0.3, 0, 0.29999998, 0, -0.3, 0, -1.3113417e-08, 0, -0.0026252829, 0.0017355494)
+transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e-09, 0, -0.0008531, 0.0005638)
 
 [node name="usp9 15rnd empty" type="MeshInstance3D" parent="USP" unique_id=675922354]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)

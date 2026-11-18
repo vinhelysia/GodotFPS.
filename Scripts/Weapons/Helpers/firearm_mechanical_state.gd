@@ -3,162 +3,224 @@ extends RefCounted
 
 const SAVE_VERSION: int = 1
 
-# Configuration parameters (static, configured via configure())
-var magazine_capacity: int = 30
-var chamber_capacity: int = 1
-var auto_chambers_on_empty_reload: bool = true
-var locks_open_on_empty: bool = false
+const PHASE_IDLE: int = 0
+const PHASE_RELOAD_MAG_OUT: int = 1
+const PHASE_RELOAD_MAG_IN: int = 2
+const PHASE_RELOAD_CHAMBER_FEED: int = 3
+const PHASE_CHAMBER_HAND_LOAD: int = 4
+const PHASE_BOLT_CYCLING: int = 5
+const PHASE_INTERNAL_LOAD: int = 6
 
-# Current state (dynamic)
-var magazine_rounds: int = 0
-var chamber_rounds: int = 0
-var bolt_locked_open: bool = false
+const RELOAD_MODE_EXTERNAL_MAG: int = 0
+const RELOAD_MODE_INTERNAL_MAG: int = 1
+
+var _rust_core: RustFirearmMechanics = RustFirearmMechanics.new()
+
+# Configuration parameters (forwarded to RustFirearmMechanics)
+var magazine_capacity: int:
+	get:
+		return _rust_core.get_magazine_capacity()
+	set(value):
+		_rust_core.set_magazine_capacity(value)
+
+var chamber_capacity: int:
+	get:
+		return _rust_core.get_chamber_capacity()
+	set(value):
+		_rust_core.set_chamber_capacity(value)
+
+var auto_chambers_on_empty_reload: bool:
+	get:
+		return _rust_core.get_auto_chambers_on_empty_reload()
+	set(value):
+		_rust_core.set_auto_chambers_on_empty_reload(value)
+
+var locks_open_on_empty: bool:
+	get:
+		return _rust_core.get_locks_open_on_empty()
+	set(value):
+		_rust_core.set_locks_open_on_empty(value)
+
+var bolt_action: bool:
+	get:
+		return _rust_core.get_bolt_action()
+	set(value):
+		_rust_core.set_bolt_action(value)
+
+var reload_mode: int:
+	get:
+		return _rust_core.get_reload_mode()
+	set(value):
+		_rust_core.set_reload_mode(value)
+
+var default_ammo_path: String:
+	get:
+		return _rust_core.get_default_ammo_path()
+	set(value):
+		_rust_core.set_default_ammo_path(value)
+
+# Current dynamic state (forwarded to RustFirearmMechanics)
+var magazine_rounds: int:
+	get:
+		return _rust_core.get_magazine_rounds()
+	set(value):
+		_rust_core.set_magazine_rounds(value)
+
+var chamber_rounds: int:
+	get:
+		return _rust_core.get_chamber_rounds()
+	set(value):
+		_rust_core.set_chamber_rounds(value)
+
+var bolt_locked_open: bool:
+	get:
+		return _rust_core.get_bolt_locked_open()
+	set(value):
+		_rust_core.set_bolt_locked_open(value)
+
+var bolt_open: bool:
+	get:
+		return _rust_core.is_bolt_open()
+	set(value):
+		_rust_core.set_bolt_open(value)
+
+var operation_phase: int:
+	get:
+		return _rust_core.get_operation_phase()
+	set(value):
+		_rust_core.set_operation_phase(value)
 
 
 func configure(config: Dictionary) -> void:
-	magazine_capacity = config.get("magazine_capacity", 30)
-	chamber_capacity = config.get("chamber_capacity", 1)
-	auto_chambers_on_empty_reload = config.get("auto_chambers_on_empty_reload", true)
-	locks_open_on_empty = config.get("locks_open_on_empty", false)
-	_clamp_dynamic_state()
+	_rust_core.configure(config)
 
 
 func reconstruct_from_total(total: int) -> void:
-	# Reconstruct mechanical state from Cogito's total saved charge
-	bolt_locked_open = false
-	if total <= 0:
-		chamber_rounds = 0
-		magazine_rounds = 0
-	elif total == 1:
-		if chamber_capacity > 0:
-			chamber_rounds = 1
-			magazine_rounds = 0
-		else:
-			chamber_rounds = 0
-			magazine_rounds = 1
-	else:
-		if chamber_capacity > 0:
-			chamber_rounds = chamber_capacity
-			magazine_rounds = total - chamber_capacity
-		else:
-			chamber_rounds = 0
-			magazine_rounds = total
-	
-	_clamp_dynamic_state()
+	_rust_core.reconstruct_from_total(total)
 
 
 func to_save_dict() -> Dictionary:
-	_clamp_dynamic_state()
-	return {
-		"version": SAVE_VERSION,
-		"magazine_rounds": magazine_rounds,
-		"chamber_rounds": chamber_rounds,
-		"bolt_locked_open": bolt_locked_open,
-	}
+	return _rust_core.to_save_dict()
 
 
 func restore_from_save_dict(state: Dictionary) -> bool:
-	if state.is_empty() or int(state.get("version", 0)) != SAVE_VERSION:
-		return false
-	magazine_rounds = int(state.get("magazine_rounds", 0))
-	chamber_rounds = int(state.get("chamber_rounds", 0))
-	bolt_locked_open = state.get("bolt_locked_open", false) == true
-	_clamp_dynamic_state()
-	return true
+	return _rust_core.restore_from_save_dict(state)
 
 
 func can_fire() -> bool:
-	return chamber_rounds > 0
+	return _rust_core.can_fire()
+
+
+func is_bolt_open() -> bool:
+	return _rust_core.is_bolt_open()
+
+
+func has_spent_case() -> bool:
+	return _rust_core.has_spent_case()
 
 
 ## No magazine (capacity 0) means the weapon can only be hand-loaded one round
 ## into the chamber — the magazine attachment is what makes it feed.
 func has_no_magazine() -> bool:
-	return magazine_capacity <= 0
+	return _rust_core.has_no_magazine()
 
 
 func has_reload_room() -> bool:
-	if has_no_magazine():
-		return chamber_rounds < chamber_capacity
-	return magazine_rounds < magazine_capacity
+	return _rust_core.has_reload_room()
 
 
-func fire_round() -> void:
-	if chamber_rounds > 0:
-		chamber_rounds -= 1
+func peek_chamber_ammo_path() -> String:
+	return _rust_core.peek_chamber_ammo_path()
 
 
-func cycle_action() -> void:
-	# Cycle next round from magazine to chamber if chamber is empty and magazine has rounds
-	if chamber_rounds < chamber_capacity and magazine_rounds > 0:
-		var rounds_to_chamber := mini(chamber_capacity - chamber_rounds, magazine_rounds)
-		chamber_rounds += rounds_to_chamber
-		magazine_rounds -= rounds_to_chamber
+func fire_round() -> String:
+	return _rust_core.fire_round()
 
 
-func finish_reload_tactical(reserve_rounds: int) -> int:
-	if has_no_magazine():
-		return _hand_load_chamber(reserve_rounds)
-	# Refill magazine from reserve, keeping chamber round intact
-	var rounds_needed := magazine_capacity - magazine_rounds
-	var actual_loaded := mini(reserve_rounds, rounds_needed)
-	magazine_rounds += actual_loaded
-	return actual_loaded
+func cycle_action() -> String:
+	return _rust_core.cycle_action()
 
 
-func finish_reload_empty(reserve_rounds: int) -> int:
-	# Refill from complete empty state
-	if reserve_rounds <= 0:
-		return 0
-	if has_no_magazine():
-		return _hand_load_chamber(reserve_rounds)
-
-	var actual_consumed := 0
-	if auto_chambers_on_empty_reload:
-		# Auto chambering: 1 round feeds to chamber, rest goes to magazine
-		var max_capacity := magazine_capacity + chamber_capacity
-		var rounds_to_load := mini(reserve_rounds, max_capacity)
-		actual_consumed = rounds_to_load
-		
-		if rounds_to_load > 0:
-			if chamber_capacity > 0:
-				chamber_rounds = chamber_capacity
-				magazine_rounds = rounds_to_load - chamber_capacity
-			else:
-				chamber_rounds = 0
-				magazine_rounds = rounds_to_load
-	else:
-		# No auto chambering (e.g. manual bolt cycle required first)
-		# Magazine fills up, chamber remains empty
-		var rounds_needed := magazine_capacity - magazine_rounds
-		var actual_loaded := mini(reserve_rounds, rounds_needed)
-		magazine_rounds += actual_loaded
-		actual_consumed = actual_loaded
-		
-	return actual_consumed
+func get_magazine_stack_array() -> Array:
+	return _rust_core.get_magazine_stack_array()
 
 
-## Single-loads the chamber when no magazine is fitted. Ignores
-## auto_chambers_on_empty_reload: with no magazine there is nothing to feed
-## from, so the round goes straight into the chamber by hand.
-func _hand_load_chamber(reserve_rounds: int) -> int:
-	var loaded := mini(reserve_rounds, chamber_capacity - chamber_rounds)
-	chamber_rounds += loaded
-	return loaded
+func set_magazine_stack_array(stack: Array, capacity: int = -1) -> bool:
+	var cap := magazine_capacity if capacity < 0 else capacity
+	return _rust_core.set_magazine_stack_array(stack, cap)
+
+
+func push_magazine_rounds(ammo_path: String, count: int) -> int:
+	return _rust_core.push_magazine_rounds(ammo_path, count)
+
+
+func get_magazine_bullet_at_position(index: int) -> String:
+	return _rust_core.get_magazine_bullet_at_position(index)
+
+
+func begin_reload_operation(is_mag_swap: bool) -> int:
+	return _rust_core.begin_reload_operation(is_mag_swap)
+
+
+func step_mag_out() -> Dictionary:
+	return _rust_core.step_mag_out()
+
+
+func step_mag_in(new_capacity: int, new_stack: Array, fallback_ammo_path: String = "", fallback_rounds: int = 0) -> Dictionary:
+	return _rust_core.step_mag_in(new_capacity, new_stack, fallback_ammo_path, fallback_rounds)
+
+
+func step_chamber_feed() -> String:
+	return _rust_core.step_chamber_feed()
+
+
+func step_hand_load_chamber(ammo_path: String, reserve_rounds: int) -> int:
+	return _rust_core.step_hand_load_chamber(ammo_path, reserve_rounds)
+
+
+func begin_bolt_cycle() -> int:
+	return _rust_core.begin_bolt_cycle()
+
+
+func step_bolt_open() -> Dictionary:
+	return _rust_core.step_bolt_open()
+
+
+func step_bolt_close() -> String:
+	return _rust_core.step_bolt_close()
+
+
+func begin_internal_load() -> int:
+	return _rust_core.begin_internal_load()
+
+
+func step_insert_round(ammo_path: String) -> bool:
+	return _rust_core.step_insert_round(ammo_path)
+
+
+func finish_internal_load() -> void:
+	_rust_core.finish_internal_load()
+
+
+func abort_operation() -> int:
+	return _rust_core.abort_operation()
+
+
+func finish_reload_tactical(reserve_rounds: int, ammo_path: String = "") -> int:
+	if ammo_path.is_empty():
+		return _rust_core.finish_reload_tactical(reserve_rounds)
+	return _rust_core.finish_reload_tactical_typed(reserve_rounds, ammo_path)
+
+
+func finish_reload_empty(reserve_rounds: int, ammo_path: String = "") -> int:
+	if ammo_path.is_empty():
+		return _rust_core.finish_reload_empty(reserve_rounds)
+	return _rust_core.finish_reload_empty_typed(reserve_rounds, ammo_path)
 
 
 func get_loaded_total() -> int:
-	return magazine_rounds + chamber_rounds
+	return _rust_core.get_loaded_total()
 
 
 func is_empty() -> bool:
-	return magazine_rounds == 0 and chamber_rounds == 0
-
-
-func _clamp_dynamic_state() -> void:
-	magazine_rounds = clampi(magazine_rounds, 0, magazine_capacity)
-	chamber_rounds = clampi(chamber_rounds, 0, chamber_capacity)
-	if not locks_open_on_empty:
-		bolt_locked_open = false
-	elif not is_empty():
-		bolt_locked_open = false
+	return _rust_core.is_empty()

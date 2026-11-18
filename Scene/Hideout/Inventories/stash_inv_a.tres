@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CogitoInventory" format=3 uid="uid://bit6ap1jrya38"]
 
-[ext_resource type="Script" uid="uid://btnha2whsheir" path="res://addons/cogito/InventoryPD/cogito_inventory.gd" id="1_inv"]
-[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://addons/cogito/InventoryPD/CustomResources/InventorySlotPD.gd" id="2_slot"]
+[ext_resource type="Script" uid="uid://btnha2whsheir" path="res://Scripts/Inventory/cogito_inventory.gd" id="1_inv"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="2_slot"]
 
 [resource]
 resource_local_to_scene = true

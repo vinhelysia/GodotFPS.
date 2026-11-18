@@ -54,6 +54,9 @@ class_name HostileNPC
 ## event to the sensor "via a variable", keeping perception the sole
 ## blackboard writer.
 var last_hit_time: float = -999.0
+var last_attacker: WeakRef
+var _damage_source: WeakRef
+var hit_sequence: int = 0
 
 ## Only populated when `loadout` is assigned (see _apply_loadout()). Reused
 ## as-is (CogitoEquipment is owner-agnostic: equip()/unequip()/get_equipped()
@@ -206,6 +209,7 @@ func _fit_weapon_visual_muzzle() -> void:
 func _apply_saved_kit() -> void:
 	if pockets:
 		pockets.owner = self
+	CogitoSceneManager.bind_equipment_contents(equipment, self)
 	# Prefer the flat equipped_* props from the save blob; fall back to whatever
 	# is still sitting in the equipment slots (older saves / partial restores).
 	if equipped_wieldable == null and equipment != null:
@@ -348,6 +352,9 @@ func _apply_loadout() -> void:
 		gear_slot_data.quantity = 1
 		equipment.equip(gear_equipment_slot, gear_slot_data)
 
+	# Gear can include a backpack; its grid belongs to this NPC's context.
+	CogitoSceneManager.bind_equipment_contents(equipment, self)
+
 	var pocket_loot_rolls: int = result.get("pocket_loot_rolls", 0)
 	if pocket_loot_rolls > 0 and loadout.pocket_loot_table:
 		# LootGenerator needs to be added to the tree (get_tree() inside its
@@ -447,11 +454,36 @@ func _gear_slot_to_equipment_slot(gear_slot: int) -> StringName:
 		2: return &"eyewear"    # GearSlot.EYEWEAR
 		3: return &"face_cover" # GearSlot.FACE_COVER
 		4: return &"earpiece"   # GearSlot.EARPIECE
+		5: return &"backpack"   # GearSlot.BACKPACK
 	return &""
+
+
+## Damage context is scoped to one synchronous signal; old signal callers stay valid.
+func receive_projectile_damage(amount: float, direction: Vector3, hit_position: Vector3, attacker: Node) -> void:
+	_damage_source = weakref(attacker) if is_instance_valid(attacker) else null
+	damage_received.emit(amount, direction, hit_position)
+	_damage_source = null
+
+
+func is_hostile_to_actor(actor: Node) -> bool:
+	if not is_instance_valid(actor) or actor == self or actor.is_queued_for_deletion():
+		return false
+	if actor is HostileNPC:
+		return faction != null and faction.is_hostile_towards(actor.faction)
+	return actor.is_in_group(&"Player") and is_hostile_to_player()
+
+
+## BT actions consume an observation, never hidden live target coordinates.
+func observed_target_position() -> Vector3:
+	if bt_player and bt_player.blackboard:
+		return bt_player.blackboard.get_var(&"last_known_pos", global_position)
+	return global_position
 
 
 func _on_damage_received(_damage_value: float, _direction: Vector3, _hit_position: Vector3) -> void:
 	last_hit_time = Time.get_ticks_msec() / 1000.0
+	hit_sequence += 1
+	last_attacker = _damage_source
 
 
 func _on_death() -> void:

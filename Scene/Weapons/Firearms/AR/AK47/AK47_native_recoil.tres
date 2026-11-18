@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3 uid="uid://c768ukr1tubm4"]
+
+[ext_resource type="Script" uid="uid://ddhqomehed4xp" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://f3pldoco4qq8" path="res://Scripts/Weapons/Helpers/eft_recoil_shot_group.gd" id="2_qttal"]
+
+[sub_resource type="Curve" id="return_curve"]
+_limits = [0.0, 1.0, 0.0, 2.5]
+_data = [Vector2(0, 0.008), 0.000185142, 0.000185142, 0, 0, Vector2(2.5, 0.008), 0.000129063, 0.000129063, 0, 0]
+point_count = 2
+
+[resource]
+resource_name = "EFT native dynamics — project AK47 calibration"
+script = ExtResource("1")
+return_speed_curve = SubResource("return_curve")

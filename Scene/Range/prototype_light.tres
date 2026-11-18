@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Textures/Prototype Textures/PNG/Light/texture_01.png" id="1"]
+
+[resource]
+resource_name = "Kenney Prototype Light — 1m grid"
+albedo_texture = ExtResource("1")
+roughness = 0.9
+uv1_triplanar = true
+uv1_world_triplanar = true

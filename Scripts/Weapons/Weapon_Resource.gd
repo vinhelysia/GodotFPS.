@@ -12,6 +12,8 @@ class_name Weapon_Resource
 @export_flags("Hitscan", "Projectile") var Type
 @export var bulletProjectileToLoad: PackedScene
 @export var weaponVelocity: int
+## Signed percentage points from the weapon template, before attachment modifiers.
+@export var velocity_modifier_percent: float = 0.0
 
 @export_group("Audio")
 ## How loud a shot is to NPC hearing (SoundEvents propagation radius scales with
@@ -32,6 +34,10 @@ func get_mechanics_config() -> Dictionary:
 		"chamber_capacity": chamber_capacity,
 		"auto_chambers_on_empty_reload": auto_chambers_on_empty_reload,
 		"locks_open_on_empty": locks_open_on_empty,
+		"has_bolt_catch": locks_open_on_empty,
+		"manual_cycle_required": manual_cycle_required,
+		"bolt_action": false,
+		"reload_mode": FirearmMechanicalState.RELOAD_MODE_EXTERNAL_MAG,
 	}
 
 # ── Fire Type (matches @export_flags bit positions) ───────────────────────────
@@ -54,6 +60,9 @@ func get_fire_cooldown() -> float:
 ## ctx keys: bullet_point, camera_collision, is_aiming, item_ref,
 ##           player_interaction_component, world_3d, viewport, scene_tree
 func fire(ctx: Dictionary) -> void:
+	var item := ctx.get("item_ref") as WieldableItemPD
+	if item != null and not item.parts_allow_fire():
+		return
 	match Type:
 		FireType.HITSCAN: _hitscan_fire(ctx)
 		FireType.PROJECTILE: _projectile_fire(ctx)
@@ -87,6 +96,30 @@ func handles_own_shell_eject(_weapon: Node) -> bool:
 	return false
 
 
+# ── Virtual: Type-specific reload & chamber-feed hooks (Milestone F4) ────────
+## Called at the start of CogitoFirearm.reload(). Return true if this resource
+## took over the reload flow (e.g. M700 procedural round-by-round reload).
+func start_reload(_weapon: Node) -> bool:
+	return false
+
+
+## Called at the ChamberFeed keyframe during an empty reload.
+func on_reload_chamber_feed(_weapon: Node) -> void:
+	pass
+
+
+## Called when the player presses fire while _mechanics.can_fire() is false.
+## Return true if handled (e.g. closing an open bolt on a bolt-action rifle).
+func handle_fire_when_cannot_fire(_weapon: Node) -> bool:
+	return false
+
+
+## Called when _apply_mechanics_visual_state updates mechanical part visuals.
+func apply_mechanics_visual_state(_weapon: Node) -> void:
+	pass
+
+
+
 # ── Virtual: ADS overrides ────────────────────────────────────────────────────
 ## Negative = use weapon's ads_fov export.
 func get_ads_fov_override() -> float:
@@ -102,8 +135,8 @@ func is_scope_weapon() -> bool:
 
 # ── Shared fire implementations ───────────────────────────────────────────────
 
-## Layers 1|2 (Environment|Interactables) only — matches bt_shoot.gd's NPC
-## hitscan mask. Deliberately excludes layer 3 ("Corpse", CorpseContainer's
+## Layers 1|2 (Environment|Interactables). Scav shots also include Player.
+## Deliberately excludes layer 3 ("Corpse", CorpseContainer's
 ## loot-anywhere-on-body volumes) so bullets pass through corpses instead of
 ## being absorbed by their interact shapes.
 const COLLISION_MASK_DAMAGE: int = 0b0011
@@ -115,7 +148,7 @@ const MIN_SHOT_DIR_LEN_SQ: float = 0.0001
 ## Returns { origin, direction, aim_point, range }.
 func _resolve_muzzle_shot(ctx: Dictionary) -> Dictionary:
 	var bullet_point: Marker3D = ctx["bullet_point"]
-	var origin: Vector3 = bullet_point.global_position
+	var origin: Vector3 = ctx.get("shot_origin", bullet_point.global_position)
 	var aim_point: Vector3 = ctx.get("camera_collision", origin + Vector3.FORWARD)
 	if ctx.has("aim_point"):
 		aim_point = ctx["aim_point"]
@@ -129,6 +162,11 @@ func _resolve_muzzle_shot(ctx: Dictionary) -> Dictionary:
 		direction = -bullet_point.global_transform.basis.z.normalized()
 		if direction.length_squared() < MIN_SHOT_DIR_LEN_SQ:
 			direction = Vector3.FORWARD
+	# Player shots snapshot aim + residual gun recoil; legacy/Scav callers keep convergence.
+	if ctx.has("shot_direction"):
+		var supplied: Vector3 = ctx["shot_direction"]
+		if supplied.is_finite() and supplied.length_squared() > MIN_SHOT_DIR_LEN_SQ:
+			direction = supplied.normalized()
 
 	var shot_range: float = float(ctx.get("shot_range", 1000.0))
 	return {
@@ -142,6 +180,8 @@ func _resolve_muzzle_shot(ctx: Dictionary) -> Dictionary:
 func _hitscan_fire(ctx: Dictionary) -> void:
 	var pic: PlayerInteractionComponent = ctx["player_interaction_component"]
 	var item_ref: WieldableItemPD = ctx["item_ref"]
+	var chambered_ammo := ctx.get("chambered_ammo") as AmmoItemPD
+	var ammo_dmg_mult := chambered_ammo.damage_multiplier if chambered_ammo != null else 1.0
 	var shot := _resolve_muzzle_shot(ctx)
 	var origin: Vector3 = shot["origin"]
 	var direction: Vector3 = shot["direction"]
@@ -153,17 +193,34 @@ func _hitscan_fire(ctx: Dictionary) -> void:
 	var world: World3D = ctx["world_3d"]
 	var result := world.direct_space_state.intersect_ray(query)
 	if result:
-		_deal_damage(result.collider, direction, result.position, item_ref)
+		_deal_damage(result.collider, direction, result.position, item_ref, pic.player if pic else null, ammo_dmg_mult)
 
 
 func _projectile_fire(ctx: Dictionary) -> void:
-	if bulletProjectileToLoad == null:
-		return
 	var item_ref: WieldableItemPD = ctx["item_ref"]
-	var scene_tree: SceneTree = ctx["scene_tree"]
+	var chambered_ammo := ctx.get("chambered_ammo") as AmmoItemPD
+	var ammo_dmg_mult := chambered_ammo.damage_multiplier if chambered_ammo != null else 1.0
+	var ammo_vel_mult := chambered_ammo.velocity_multiplier if chambered_ammo != null else 1.0
 	var shot := _resolve_muzzle_shot(ctx)
-	var origin: Vector3 = shot["origin"]
-	var direction: Vector3 = shot["direction"]
+	var pic: PlayerInteractionComponent = ctx["player_interaction_component"]
+	var shooter_rid := RID()
+	if pic:
+		shooter_rid = pic.player_rid
+	var proj := spawn_projectile(ctx["scene_tree"], shot["origin"], shot["direction"],
+		item_ref.get_effective_damage() * ammo_dmg_mult, shooter_rid, shot["range"],
+		COLLISION_MASK_DAMAGE, ammo_vel_mult, item_ref)
+	if proj != null and chambered_ammo != null:
+		proj.set_meta("ammo_path", chambered_ammo.resource_path)
+		proj.set_meta("penetration_power", chambered_ammo.penetration_power)
+
+
+## Player and Scavs share the same projectile scene, speed and flight simulation.
+func spawn_projectile(scene_tree: SceneTree, origin: Vector3, direction: Vector3,
+		damage: float, shooter_rid: RID, shot_range: float,
+		damage_mask: int = COLLISION_MASK_DAMAGE,
+		velocity_multiplier: float = 1.0, item_ref: WieldableItemPD = null) -> Node:
+	if bulletProjectileToLoad == null or scene_tree.current_scene == null:
+		return null
 
 	var proj := bulletProjectileToLoad.instantiate()
 	scene_tree.current_scene.add_child(proj)
@@ -175,15 +232,27 @@ func _projectile_fire(ctx: Dictionary) -> void:
 		proj.global_transform = Transform3D(Basis.looking_at(direction, up), origin)
 	else:
 		proj.global_position = origin
+	var velocity_percent := velocity_modifier_percent
+	if item_ref != null:
+		velocity_percent += item_ref.get_attachment_velocity_percent()
+	var ammo_speed := float(weaponVelocity) * velocity_multiplier
+	var effective_speed := ammo_speed * (1.0 + velocity_percent / 100.0)
+	if proj.has_method("launch"):
+		proj.launch(direction * effective_speed, damage, shooter_rid, shot_range, damage_mask)
+		return null if proj.is_queued_for_deletion() else proj
 	if "damage_amount" in proj:
-		proj.damage_amount = item_ref.get_effective_damage()
+		proj.damage_amount = damage
 	if proj is RigidBody3D:
-		(proj as RigidBody3D).linear_velocity = direction * float(weaponVelocity)
+		(proj as RigidBody3D).linear_velocity = direction * effective_speed
 	elif proj.has_method("set_linear_velocity"):
-		proj.set_linear_velocity(direction * weaponVelocity)
+		proj.set_linear_velocity(direction * effective_speed)
 	if "Direction" in proj:
 		proj.Direction = direction
+	return proj
 
-static func _deal_damage(collider: Node, direction: Vector3, hit_position: Vector3, item_ref: WieldableItemPD) -> void:
-	if collider.has_signal("damage_received"):
-		collider.damage_received.emit(item_ref.get_effective_damage(), direction, hit_position)
+static func _deal_damage(collider: Node, direction: Vector3, hit_position: Vector3, item_ref: WieldableItemPD, attacker: Node = null, ammo_dmg_mult: float = 1.0) -> void:
+	var dmg := item_ref.get_effective_damage() * ammo_dmg_mult
+	if collider.has_method("receive_projectile_damage"):
+		collider.receive_projectile_damage(dmg, direction, hit_position, attacker)
+	elif collider.has_signal("damage_received"):
+		collider.damage_received.emit(dmg, direction, hit_position)

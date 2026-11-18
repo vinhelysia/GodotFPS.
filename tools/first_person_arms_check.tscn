@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scene/Range/shooting_range.tscn" id="1"]
+[ext_resource type="Script" path="res://tools/first_person_arms_check.gd" id="2"]
+
+[node name="FirstPersonArmsCheck" instance=ExtResource("1")]
+script = ExtResource("2")

@@ -91,7 +91,8 @@ uniform float bdc_dot_radius : hint_range(0.002, 0.015, 0.001) = 0.006;
 /** Radius of the small dot on the ring at bottom */
 uniform float ring_dot_radius : hint_range(0.002, 0.015, 0.001) = 0.005;
 
-varying vec3 view;
+varying vec3 lens_local_position;
+varying float lens_local_eye_distance;
 
 
 // ============================================================================
@@ -198,9 +199,7 @@ float get_scope_shadow_mask(vec2 uv, vec3 view_dir, float eye_dist) {
 	vec2 from_center = (shifted - 0.5) * 2.0;
 	float dist = length(from_center);
 
-	float fade_near = smoothstep(-eyebox_tolerance, -eyebox_tolerance - eyebox_fade_distance, delta);
-	float fade_far  = smoothstep( eyebox_tolerance,  eyebox_tolerance + eyebox_fade_distance, delta);
-	float distance_fade = max(fade_near, fade_far);
+	float distance_fade = smoothstep(eyebox_tolerance, eyebox_tolerance + eyebox_fade_distance, abs(delta));
 
 	float dynamic_radius = mix(0.0, shadow_inner_radius, 1.0 - distance_fade);
 	return smoothstep(dynamic_radius - shadow_fade_factor, dynamic_radius, dist);
@@ -259,8 +258,9 @@ vec3 apply_color_correction(vec3 color) {
 // ============================================================================
 
 void vertex() {
-	view = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz
-	     - (MODELVIEW_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	// The aperture and eyebox are authored in lens units and scale with the viewmodel.
+	lens_local_position = VERTEX;
+	lens_local_eye_distance = length((inverse(MODEL_MATRIX) * vec4(CAMERA_POSITION_WORLD, 1.0)).xyz);
 }
 
 
@@ -269,13 +269,12 @@ void vertex() {
 // ============================================================================
 
 void fragment() {
-	float view_len_sq = dot(view, view);
+	float view_len_sq = dot(lens_local_position, lens_local_position);
 	float radius_sq = scope_radius * scope_radius;
 	if (view_len_sq > radius_sq) {
 		discard;
 	}
 
-	float eye_distance = length(NODE_POSITION_WORLD - CAMERA_POSITION_WORLD);
 	vec3 view_dir = normalize(normalize(-VERTEX + EYE_OFFSET) * mat3(TANGENT, -BINORMAL, NORMAL));
 
 	// Depth + barrel distortion
@@ -296,7 +295,7 @@ void fragment() {
 	// Apply color correction to match main camera (NEW)
 	scope_color = apply_color_correction(scope_color);
 
-	float scope_shadow = get_scope_shadow_mask(UV, view_dir, eye_distance);
+	float scope_shadow = get_scope_shadow_mask(UV, view_dir, lens_local_eye_distance);
 
 	scope_color = mix(scope_color, BLACK, scope_shadow);
 	scope_color = get_edge_fade(scope_uv, scope_color);

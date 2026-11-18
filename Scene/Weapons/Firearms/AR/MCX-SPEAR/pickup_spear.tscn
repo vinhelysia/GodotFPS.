@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://b84u1q17cr860"]
+
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="10_alwnn"]
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="11_ngnrt"]
+[ext_resource type="PackedScene" uid="uid://dopunkuuqo2n8" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear.tscn" id="12_07jr8"]
+[ext_resource type="PackedScene" uid="uid://d1hbknlnudvo3" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearBody.glb" id="body"]
+[ext_resource type="PackedScene" uid="uid://citsupb3vvhfm" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearBolt.glb" id="bolt"]
+[ext_resource type="PackedScene" uid="uid://bvju5vwxlhrko" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearChargeHandle.glb" id="handle"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="hold"]
+[ext_resource type="PackedScene" uid="uid://g2jik8xisby2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearMagazine.glb" id="magazine"]
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="object"]
+[ext_resource type="PackedScene" uid="uid://dhw5mn8xbjvoq" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/XPS2.glb" id="optic"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="pickup"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="slot"]
+[ext_resource type="PackedScene" uid="uid://50vu4e1hytb2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearTrigger.glb" id="trigger"]
+
+[sub_resource type="Resource" id="Resource_po4a1"]
+resource_local_to_scene = true
+script = ExtResource("11_ngnrt")
+wieldable_scene = ExtResource("12_07jr8")
+charge_max = 21.0
+ammo_item_name = "6.8x51mm"
+charge_current = 21.0
+wieldable_range = 1000.0
+wieldable_damage = 42.0
+world_model = ExtResource("body")
+attachments = {
+0: "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/xps2.tres",
+4: "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_mag_20.tres"
+}
+name = "MCX-SPEAR 6.8×51"
+description = "6.8×51 mm SPEAR equipped with an EOTech XPS2."
+drop_scene = "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/pickup_spear.tscn"
+can_auto_slot = true
+
+[sub_resource type="Resource" id="Resource_wnx5d"]
+resource_local_to_scene = true
+script = ExtResource("slot")
+inventory_item = SubResource("Resource_po4a1")
+
+[sub_resource type="BoxShape3D" id="PickupShape"]
+size = Vector3(0.092, 0.375, 1.258)
+
+[node name="PickupSpear" type="RigidBody3D" unique_id=1440954564]
+collision_layer = 3
+mass = 3.5
+script = ExtResource("object")
+cogito_name = "MCX-SPEAR 6.8×51"
+display_name = "MCX-SPEAR 6.8×51"
+
+[node name="Model" type="Node3D" parent="." unique_id=1151317943]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+
+[node name="Body" parent="Model" unique_id=724471698 instance=ExtResource("body")]
+
+[node name="Magazine" parent="Model" unique_id=1617309510 instance=ExtResource("magazine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.067451, -0.015847)
+
+[node name="ChargingHandle" parent="Model" unique_id=1415726695 instance=ExtResource("handle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062858, 0.076473)
+
+[node name="Trigger" parent="Model" unique_id=240873428 instance=ExtResource("trigger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.021325, 0.068972)
+
+[node name="Bolt" parent="Model" unique_id=47204678 instance=ExtResource("bolt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024573, -0.009196)
+
+[node name="XPS2" parent="Model" unique_id=1378809527 instance=ExtResource("optic")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067599, -0.064418)
+
+[node name="ExtendedPickupInteraction" parent="." unique_id=817471202 instance=ExtResource("hold")]
+hold_interaction_text = "Wield"
+
+[node name="PickupComponent" parent="." unique_id=44391593 instance=ExtResource("pickup")]
+slot_data = SubResource("Resource_wnx5d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1977931301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, -0.014, -0.015)
+shape = SubResource("PickupShape")

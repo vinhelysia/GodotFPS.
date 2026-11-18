@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://dkhrd4yxowafl"]
 
-[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://addons/cogito/CogitoObjects/cogito_object.gd" id="1_5tba8"]
-[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://addons/cogito/Components/Interactions/PickupComponent.tscn" id="2_qteft"]
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_5tba8"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_qteft"]
 [ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="3_qjse3"]
-[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://addons/cogito/InventoryPD/CustomResources/InventorySlotPD.gd" id="4_04j65"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_04j65"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_5vo16"]
 height = 0.08904743

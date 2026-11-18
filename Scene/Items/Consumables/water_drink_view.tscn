@@ -1,6 +1,4 @@
-[gd_scene load_steps=4 format=3]
-
-[ext_resource type="PackedScene" path="res://Assets/Blender/BunkerKit/assets/water_bottle_drink.glb" id="1_model"]
+[gd_scene format=3]
 
 [sub_resource type="Animation" id="Animation_drink"]
 resource_name = "drink"
@@ -42,26 +40,40 @@ tracks/3/keys = {
 "values": [Vector3(0, 0, 0), Vector3(0, 0, 0), Vector3(0, 12.56637, 0), Vector3(0, 12.56637, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
 }
 
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_drink"]
 _data = {
 "drink": SubResource("Animation_drink")
 }
 
+
+[sub_resource type="CylinderMesh" id="gray_body"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.19
+radial_segments = 12
+[sub_resource type="CylinderMesh" id="gray_cap"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.018
+radial_segments = 12
+
 [node name="WaterDrinkView" type="Node3D"]
+
 
 [node name="Bottle" type="Node3D" parent="."]
 position = Vector3(0.15, -0.4, -0.48)
 scale = Vector3(1.35, 1.35, 1.35)
 
-[node name="Model" parent="Bottle" instance=ExtResource("1_model")]
 
-[node name="BottleBody" parent="Bottle/Model/WaterBottleDrink" index="0"]
-cast_shadow = 0
-
-[node name="BottleCap" parent="Bottle/Model/WaterBottleDrink" index="1"]
-cast_shadow = 0
+[node name="Model" type="Node3D" parent="Bottle"]
+[node name="WaterBottleDrink" type="Node3D" parent="Bottle/Model"]
+[node name="BottleBody" type="MeshInstance3D" parent="Bottle/Model/WaterBottleDrink"]
+position = Vector3(0, 0.095, 0)
+mesh = SubResource("gray_body")
+[node name="BottleCap" type="MeshInstance3D" parent="Bottle/Model/WaterBottleDrink"]
+position = Vector3(0, 0.193, 0)
+mesh = SubResource("gray_cap")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries/ = SubResource("AnimationLibrary_drink")
-
-[editable path="Bottle/Model"]

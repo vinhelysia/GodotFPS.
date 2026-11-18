@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scene/Range/spear_range.tscn" id="1"]
+[ext_resource type="Script" path="res://tools/spear_range_check.gd" id="2"]
+
+[node name="SpearRangeCheck" instance=ExtResource("1")]
+script = ExtResource("2")

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ConsumableItemPD" load_steps=4 format=3]
 
-[ext_resource type="Script" path="res://addons/cogito/InventoryPD/CustomResources/ConsumableItemPD.gd" id="1_consumable"]
-[ext_resource type="Texture2D" path="res://Scene/Items/Consumables/icon_kalo_cola.png" id="2_icon"]
-[ext_resource type="AudioStream" path="res://addons/cogito/Assets/Audio/Kenney/handleSmallLeather.ogg" id="3_pickup"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/ConsumableItemPD.gd" id="1_consumable"]
+[ext_resource type="Texture2D" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
 
 [resource]
 script = ExtResource("1_consumable")

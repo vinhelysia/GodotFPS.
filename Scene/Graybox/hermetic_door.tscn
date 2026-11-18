@@ -1,0 +1,96 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://Scripts/Props/bunker_animated_door.gd" id="door"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="interaction"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/doorOpen_1.ogg" id="open"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/doorClose_4.ogg" id="close"]
+[sub_resource type="BoxMesh" id="Leaf_mesh"]
+size = Vector3(1.18, 2.38, 0.08)
+
+[sub_resource type="BoxShape3D" id="Leaf_shape"]
+size = Vector3(1.18, 2.38, 0.08)
+
+[sub_resource type="BoxMesh" id="Jamb_mesh"]
+size = Vector3(0.15, 2.6, 0.2)
+
+[sub_resource type="BoxShape3D" id="Jamb_shape"]
+size = Vector3(0.15, 2.6, 0.2)
+
+[sub_resource type="BoxMesh" id="Header_mesh"]
+size = Vector3(1.5, 0.15, 0.2)
+
+[sub_resource type="BoxShape3D" id="Header_shape"]
+size = Vector3(1.5, 0.15, 0.2)
+
+[sub_resource type="Animation" id="door_open"]
+resource_name = "door_open"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("HermeticDoor/LeafPivot:rotation")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -1.745329, 0)]
+}
+
+[sub_resource type="Animation" id="door_close"]
+resource_name = "door_close"
+length = 1.0
+tracks/0/type = "value"
+tracks/0/path = NodePath("HermeticDoor/LeafPivot:rotation")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -1.745329, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {&"door_open": SubResource("door_open"), &"door_close": SubResource("door_close")}
+[node name="BunkerHermeticDoor" type="Node3D"]
+[node name="Model" type="Node3D" parent="."]
+[node name="HermeticDoor" type="Node3D" parent="Model"]
+[node name="Left" type="StaticBody3D" parent="Model/HermeticDoor"]
+position = Vector3(-0.675, 1.3, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Model/HermeticDoor/Left"]
+mesh = SubResource("Jamb_mesh")
+[node name="Shape" type="CollisionShape3D" parent="Model/HermeticDoor/Left"]
+shape = SubResource("Jamb_shape")
+[node name="Right" type="StaticBody3D" parent="Model/HermeticDoor"]
+position = Vector3(0.675, 1.3, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Model/HermeticDoor/Right"]
+mesh = SubResource("Jamb_mesh")
+[node name="Shape" type="CollisionShape3D" parent="Model/HermeticDoor/Right"]
+shape = SubResource("Jamb_shape")
+[node name="Header" type="StaticBody3D" parent="Model/HermeticDoor"]
+position = Vector3(0, 2.525, 0)
+[node name="Mesh" type="MeshInstance3D" parent="Model/HermeticDoor/Header"]
+mesh = SubResource("Header_mesh")
+[node name="Shape" type="CollisionShape3D" parent="Model/HermeticDoor/Header"]
+shape = SubResource("Header_shape")
+[node name="LeafPivot" type="AnimatableBody3D" parent="Model/HermeticDoor"]
+position = Vector3(-0.59, 0, 0)
+collision_layer = 3
+script = ExtResource("door")
+display_name = "Door"
+open_sound = ExtResource("open")
+close_sound = ExtResource("close")
+door_type = 2
+animation_player = NodePath("../../AnimationPlayer")
+opening_animation = "door_open"
+reverse_opening_anim_for_close = false
+closing_animation = "door_close"
+[node name="Mesh" type="MeshInstance3D" parent="Model/HermeticDoor/LeafPivot"]
+position = Vector3(0.59, 1.2, 0)
+mesh = SubResource("Leaf_mesh")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/HermeticDoor/LeafPivot"]
+position = Vector3(0.59, 1.2, 0)
+shape = SubResource("Leaf_shape")
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Model/HermeticDoor/LeafPivot"]
+[node name="BasicInteraction" parent="Model/HermeticDoor/LeafPivot" instance=ExtResource("interaction")]
+ignore_open_gui = false
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Model"]
+callback_mode_process = 0
+libraries/ = SubResource("animations")

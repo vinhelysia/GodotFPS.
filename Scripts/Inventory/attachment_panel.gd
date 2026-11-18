@@ -82,6 +82,7 @@ func open(new_weapon: WieldableItemPD, inventory: CogitoInventory, interface: Co
 	if not _equipment.changed_slot.is_connected(_on_changed_slot):
 		_equipment.changed_slot.connect(_on_changed_slot)
 
+	_configure_slots()
 	for slot_id in _slots:
 		_slots[slot_id].set_equipment(_equipment, interface)
 
@@ -106,12 +107,17 @@ func close() -> void:
 
 
 func _on_changed_slot(_slot_id: StringName) -> void:
+	_configure_slots()
 	_refresh_stats()
 
 
 func _refresh_stats() -> void:
 	if weapon_item == null:
 		return
+	var missing := weapon_item.missing_required_parts()
+	warning_label.visible = weapon_item.is_being_wielded or not missing.is_empty() or not weapon_item.part_slots.is_empty()
+	warning_label.text = "Holster to modify." if weapon_item.is_being_wielded else ("Missing: " + ", ".join(missing) if not missing.is_empty() else "PROJECT PILOT: muzzle test interlock; rail is data-only.")
+	warning_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_set_stat("Damage", "%d" % int(weapon_item.get_effective_damage()), COLOR_NEUTRAL)
 	_set_stat("Range", "%d m" % int(weapon_item.get_effective_range()), COLOR_NEUTRAL)
 
@@ -124,7 +130,7 @@ func _refresh_stats() -> void:
 	# Recoil / ADS / loudness are shown as modifiers, not absolutes: their base
 	# values live on the weapon's Weapon_Resource, which WieldableItemPD has no
 	# reference to. Lower is better for all three.
-	_set_delta_stat("Recoil", weapon_item.attachment_multiplier(&"recoil_multiplier"))
+	_set_delta_stat("Recoil", weapon_item.get_recoil_multiplier())
 	_set_delta_stat("Ads", weapon_item.attachment_multiplier(&"ads_time_multiplier"))
 	_set_delta_stat("Loudness", weapon_item.attachment_multiplier(&"loudness_multiplier"))
 
@@ -169,3 +175,33 @@ func clear_compat_highlight() -> void:
 		slot.selection_panel.visible = false
 		slot.selection_panel.modulate = Color.WHITE
 		slot.modulate.a = 1.0
+
+
+func _configure_slots() -> void:
+	var grid := $Margin/VBox/SlotsGrid
+	var pilot := not weapon_item.part_slots.is_empty()
+	var addresses := weapon_item.part_addresses() if pilot else {}
+	for node in grid.get_children():
+		if not node.has_meta("pilot_slot"):
+			node.visible = not pilot or addresses.has(node.slot_id)
+			node.header_label.text = addresses.get(node.slot_id, String(node.slot_id).capitalize())
+	for node in grid.get_children():
+		if node.has_meta("pilot_slot") and not addresses.has(node.slot_id):
+			grid.remove_child(node)
+			node.queue_free()
+	_slots = collect_slots()
+	for address in addresses:
+		if _slots.has(address):
+			continue
+		var slot := (load("res://Scripts/Inventory/EquipmentSlotUI.tscn") as PackedScene).instantiate() as EquipmentSlotUI
+		slot.slot_id = address
+		slot.slot_label = addresses[address]
+		slot.set_meta("pilot_slot", true)
+		grid.add_child(slot)
+		slot.set_equipment(_equipment, _interface)
+		slot.equipment_slot_clicked.connect(_interface._on_equipment_slot_pressed)
+	_slots = collect_slots()
+	# Hidden legacy slots must not remain interactive or receive pilot highlights.
+	for address in _slots.keys():
+		if not _slots[address].visible:
+			_slots.erase(address)

@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bc8jxhqittw87"]
 
-[ext_resource type="Script" uid="uid://fo2f3fr8frg4" path="res://addons/cogito/CogitoObjects/cogito_projectile.gd" id="1_usm1l"]
+[ext_resource type="Script" path="res://Scripts/Weapons/firearm_projectile.gd" id="1_usm1l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7lsc"]
 resource_name = "copper"
@@ -48,12 +48,11 @@ height = 0.05429077
 radius = 0.01171875
 
 [node name="7_62x39Projectile" type="RigidBody3D" unique_id=844824024]
-continuous_cd = true
-contact_monitor = true
-max_contacts_reported = 4
+collision_layer = 0
+collision_mask = 0
+freeze = true
 script = ExtResource("1_usm1l")
-destroy_on_impact = true
-cogito_name = "7_62x39Projectile"
+drag_per_meter = 0.00065
 
 [node name="7_62x39 projectile" type="Node3D" parent="." unique_id=392462260]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
@@ -69,6 +68,3 @@ shape = SubResource("CylinderShape3D_e83yt")
 
 [node name="Lifespan" type="Timer" parent="." unique_id=982286599]
 wait_time = 3.0
-autostart = true
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

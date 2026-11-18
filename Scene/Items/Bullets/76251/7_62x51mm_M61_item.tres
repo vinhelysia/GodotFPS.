@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3]
+
+[ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bbpgq7jhre8l6" path="res://Scene/Items/Bullets/76251/7.62x51_Item.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+caliber = "7.62x51mm"
+damage_multiplier = 1.2
+velocity_multiplier = 1.05
+penetration_power = 64.0
+recoil_multiplier = 1.08
+name = "7.62x51mm M61"
+description = "7.62x51mm NATO M61 armor-piercing cartridge with a hardened tool-steel penetrator core."
+icon = ExtResource("2_icon")
+slot_background_preset = 1
+is_stackable = true
+stack_size = 50
+drop_scene = "uid://u7tvrbwfpvb2"
+metadata/_custom_type_script = "uid://6vgnb68cqtwh"
+

@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Props/cogito_object.gd" id="1_object"]
+
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_pickup"]
+
+[ext_resource type="Resource" path="res://Scene/Items/Gear/Backpack_Field.tres" id="3_item"]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
+
+[sub_resource type="Resource" id="Slot"]
+resource_local_to_scene = true
+script = ExtResource("4_slot")
+inventory_item = ExtResource("3_item")
+quantity = 1
+origin_index = -1
+
+
+[sub_resource type="BoxShape3D" id="Collision"]
+size = Vector3(0.32, 0.4, 0.2)
+
+
+[sub_resource type="BoxMesh" id="gray_item"]
+size = Vector3(0.32, 0.4, 0.2)
+
+
+[node name="Pickup_FieldBackpack" type="RigidBody3D"]
+collision_layer = 3
+mass = 1.0
+sleeping = true
+script = ExtResource("1_object")
+cogito_name = "Field Backpack"
+display_name = "Field Backpack"
+
+
+[node name="Model" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("gray_item")
+
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Collision")
+
+
+[node name="PickupComponent" parent="." instance=ExtResource("2_pickup")]
+slot_data = SubResource("Slot")
+display_item_name = true

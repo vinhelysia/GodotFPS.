@@ -7,6 +7,7 @@
 script = ExtResource("1_script")
 attachment_slot = 4
 magazine_capacity = 5
+is_internal_magazine = true
 magazine_ammo_item = ExtResource("2_ammo")
 compatible_weapons = Array[String](["M700"])
 name = "M700 Internal Box (7.62x51)"

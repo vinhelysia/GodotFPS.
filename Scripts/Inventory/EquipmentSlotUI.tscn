@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Inventory/equipment_slot_ui.gd" id="1_script"]
-[ext_resource type="AudioStream" uid="uid://cr3bcp0u6w1pl" path="res://addons/cogito/Assets/Audio/Kenney/UiAudio/mouseclick1.ogg" id="2_click"]
-[ext_resource type="Theme" uid="uid://by44nnjeu6u4n" path="res://addons/cogito/Theme/Cogito_Theme_A.tres" id="3_theme"]
+[ext_resource type="AudioStream" uid="uid://cr3bcp0u6w1pl" path="res://Assets/SFX/Kenney/UiAudio/mouseclick1.ogg" id="2_click"]
+[ext_resource type="Theme" uid="uid://by44nnjeu6u4n" path="res://Assets/UI/Theme/Cogito_Theme_A.tres" id="3_theme"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bg"]
 bg_color = Color(1, 1, 1, 0)

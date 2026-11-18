@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b4juxq6votn6o" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700.png" id="1_6ywfr"]
 [ext_resource type="Texture2D" uid="uid://davc2sbh1w433" path="res://Scene/Weapons/Firearms/Bolt-action/M700/m700quick.png" id="2_droao"]
-[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://addons/cogito/InventoryPD/CustomResources/WieldableItemPD.gd" id="2_hisdn"]
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="2_hisdn"]
 [ext_resource type="PackedScene" uid="uid://dmdmar5r18j30" path="res://Scene/Weapons/Firearms/Bolt-action/M700/m700.tscn" id="3_6ywfr"]
 [ext_resource type="PackedScene" uid="uid://38efjuqypg1q" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700_Drop.tscn" id="99_worldmodel"]
 

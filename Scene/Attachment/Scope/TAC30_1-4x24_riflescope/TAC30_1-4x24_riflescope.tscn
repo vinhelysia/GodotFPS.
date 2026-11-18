@@ -166,6 +166,9 @@ skeleton = NodePath("../RemoteTransform3D")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.34805712, 0, 0)
 remote_path = NodePath("../Scope/Camera3D")
 
+[node name="AimCamera" type="Marker3D" parent="."]
+position = Vector3(-0.5203838, 0, 0)
+
 [node name="Scope" type="SubViewport" parent="." unique_id=1965263649]
 use_hdr_2d = true
 anisotropic_filtering_level = 0

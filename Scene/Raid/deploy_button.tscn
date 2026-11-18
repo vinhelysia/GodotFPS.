@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/cogito/CogitoObjects/cogito_button.gd" id="1_button"]
-[ext_resource type="PackedScene" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="2_interaction"]
-[ext_resource type="AudioStream" path="res://addons/cogito/Assets/Audio/Kenney/UiAudio/switch2.ogg" id="3_sound"]
+[ext_resource type="Script" path="res://Scripts/Props/cogito_button.gd" id="1_button"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="2_interaction"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/UiAudio/switch2.ogg" id="3_sound"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_panel"]
 size = Vector3(1.2, 0.7, 0.15)

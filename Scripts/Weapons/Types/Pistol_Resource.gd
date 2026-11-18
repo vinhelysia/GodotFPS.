@@ -45,9 +45,15 @@ func play_post_fire_visual(weapon: Node) -> void:
 
 
 func on_anim_finished(weapon: Node, anim_name: StringName) -> void:
-	# Release the slide-lock once reload finishes — fire_part returns to rest.
+	# Fallback release if ChamberFeed keyframe did not already release the slide lock.
 	var firearm := weapon as CogitoFirearm
-	if firearm._is_reload_animation(anim_name):
+	if firearm._is_reload_animation(anim_name) and firearm._shoot_motion.fire_part_locked:
+		firearm._shoot_motion.release_fire_part_lock()
+
+
+func on_reload_chamber_feed(weapon: Node) -> void:
+	var firearm := weapon as CogitoFirearm
+	if firearm._shoot_motion.fire_part_locked:
 		firearm._shoot_motion.release_fire_part_lock()
 
 

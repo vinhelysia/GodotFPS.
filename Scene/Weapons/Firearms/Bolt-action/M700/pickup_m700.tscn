@@ -1,11 +1,11 @@
 [gd_scene format=4 uid="uid://bebw6gvua3ljl"]
 
-[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://addons/cogito/CogitoObjects/cogito_object.gd" id="1_jipfb"]
-[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://addons/cogito/Components/Interactions/ExtendedPickupInteraction.tscn" id="3_6xgbl"]
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_jipfb"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="3_6xgbl"]
 [ext_resource type="Resource" uid="uid://dyplgl2lq4m3i" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700_Wieldable.tres" id="4_08a6w"]
-[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://addons/cogito/Components/Interactions/PickupComponent.gd" id="4_k683o"]
+[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://Scripts/Interaction/PickupComponent.gd" id="4_k683o"]
 [ext_resource type="Shader" uid="uid://cf7leb6ap2tlo" path="res://Scene/Attachment/Scope/TAC30_1-4x24_riflescope/TAC30_1-4x24_riflescope.gdshader" id="6_jeuxt"]
-[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://addons/cogito/InventoryPD/CustomResources/InventorySlotPD.gd" id="6_plndm"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="6_plndm"]
 
 [sub_resource type="Resource" id="Resource_65xvt"]
 script = ExtResource("6_plndm")
@@ -13,7 +13,7 @@ inventory_item = ExtResource("4_08a6w")
 metadata/_custom_type_script = "uid://di15gqemrkk0x"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ak47col"]
-size = Vector3(2.5169234, 0.5590393, 0.20627746)
+size = Vector3(0.14, 0.368, 1.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsed6"]
 resource_name = "2b"
@@ -331,6 +331,7 @@ shadow_mesh = SubResource("ArrayMesh_nmi6g")
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("6_jeuxt")
+shader_parameter/scope_view_enabled = false
 shader_parameter/scope_radius = 0.048
 shader_parameter/reticle_depth = 0.945
 shader_parameter/parallax_factor = 0.1
@@ -385,14 +386,14 @@ slot_data = SubResource("Resource_65xvt")
 metadata/_custom_type_script = "uid://b0a3vpjf8hylo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=566114659]
-transform = Transform3D(-0.0017782022, -0.004520806, 0.9999882, 0.012974124, 0.9999055, 0.0045435033, -0.9999142, 0.01298205, -0.0017193807, -0.0016712876, -0.0037355796, -0.17567053)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, -0.009, -0.12)
 shape = SubResource("BoxShape3D_ak47col")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1270568352]
 bus = &"SFX"
 
 [node name="m700" type="Node3D" parent="." unique_id=1140920897]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(-2.7975288e-08, 0, 0.64, 0, 0.64, 0, -0.64, 0, -2.7975288e-08, 0, 0, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="m700" unique_id=1101655010]
 transform = Transform3D(0.2283194, 0, 0, 0, 0.2283194, 0, 0, 0, 0.19379191, 0, 0, 0)

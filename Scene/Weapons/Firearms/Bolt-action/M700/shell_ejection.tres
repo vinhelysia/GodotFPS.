@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ShellEjectionProfile" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/shell_ejection_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+force_min = Vector3(3.6, 0.7, 0.25)
+force_max = Vector3(4.5, 1.15, 0.55)
+rotation_min = Vector3(-5, 10, 0)
+rotation_max = Vector3(-5, 15, 0)
+force_multiplier = 1.0

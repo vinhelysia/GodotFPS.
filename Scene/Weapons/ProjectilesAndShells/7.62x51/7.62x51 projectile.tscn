@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cmkpeaxchg5po"]
 
-[ext_resource type="Script" uid="uid://fo2f3fr8frg4" path="res://addons/cogito/CogitoObjects/cogito_projectile.gd" id="1_s8p08"]
+[ext_resource type="Script" path="res://Scripts/Weapons/firearm_projectile.gd" id="1_s8p08"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_e83yt"]
 height = 0.057907104
@@ -46,12 +46,11 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_py7uj")
 
 [node name="7_62x39Projectile" type="RigidBody3D" unique_id=844824024]
-continuous_cd = true
-contact_monitor = true
-max_contacts_reported = 4
+collision_layer = 0
+collision_mask = 0
+freeze = true
 script = ExtResource("1_s8p08")
-destroy_on_impact = true
-cogito_name = "7_62x39Projectile"
+drag_per_meter = 0.00045
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=269239475]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.477364e-10, -0.0033798218)
@@ -66,5 +65,3 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0
 transform = Transform3D(-0.37015927, 0, -1.14109655e-08, 0, 0.37015927, 0, 3.236035e-08, 0, -0.13052623, 0, 0, 0)
 mesh = SubResource("ArrayMesh_o0v2g")
 skeleton = NodePath("")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

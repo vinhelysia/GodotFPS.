@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[sub_resource type="BoxMesh" id="Table_mesh"]
+size = Vector3(1.4, 0.84, 0.8)
+
+[sub_resource type="BoxShape3D" id="Table_shape"]
+size = Vector3(1.4, 0.84, 0.8)
+
+[node name="Table" type="Node3D"]
+[node name="Table" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.42, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Table"]
+mesh = SubResource("Table_mesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Table"]
+shape = SubResource("Table_shape")

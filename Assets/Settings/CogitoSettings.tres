@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CogitoSettings" load_steps=4 format=3 uid="uid://ds73ojp51jrk0"]
+
+[ext_resource type="Script" uid="uid://o06hnwjtbmie" path="res://Scripts/Core/cogito_settings.gd" id="1_usejk"]
+
+[ext_resource type="PackedScene" path="res://Scene/Hideout/stash_hub.tscn" id="project_hub"]
+[ext_resource type="Resource" path="res://Assets/Settings/default_world_state.tres" id="project_world"]
+
+[resource]
+script = ExtResource("1_usejk")
+is_logging = false
+new_game_start_scene = ExtResource("project_hub")
+new_game_world_state = ExtResource("project_world")
+scene_state_prefix = "COGITO_scene_state_"
+player_state_prefix = "COGITO_player_state_"
+auto_save_name = "autosave"
+default_transition_duration = 0.4
+loot_component_debug = false
+loot_generator_debug = false
+loot_drop_container_debug = false
+lootable_container_debug = false

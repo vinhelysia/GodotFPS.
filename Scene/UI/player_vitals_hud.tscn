@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="PackedScene" path="res://addons/cogito/PackedScenes/Player_HUD.tscn" id="1_hud"]
+[ext_resource type="PackedScene" path="res://Scene/UI/HUD/Player_HUD.tscn" id="1_hud"]
 [ext_resource type="PackedScene" path="res://Scene/UI/player_vital_bar.tscn" id="2_vital_bar"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]

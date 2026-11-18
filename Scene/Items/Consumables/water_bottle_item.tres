@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="AnimatedConsumableItem" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Inventory/animated_consumable_item.gd" id="1_consumable"]
-[ext_resource type="Texture2D" path="res://Scene/Items/Consumables/icon_water_bottle.png" id="2_icon"]
-[ext_resource type="AudioStream" path="res://addons/cogito/Assets/Audio/Kenney/handleSmallLeather.ogg" id="3_pickup"]
+[ext_resource type="Texture2D" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
 [ext_resource type="PackedScene" path="res://Scene/Items/Consumables/water_drink_view.tscn" id="4_drink"]
 
 [resource]

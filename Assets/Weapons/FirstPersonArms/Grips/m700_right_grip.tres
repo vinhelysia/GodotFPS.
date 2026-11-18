@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FirearmGripPose" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/firearm_grip_pose.gd" id="1_grip"]
+
+[resource]
+script = ExtResource("1_grip")
+rotations = Array[Quaternion]([Quaternion(0.747262, 0.0355285, -0.358965, 0.558106), Quaternion(-0.587084, 0.181921, 0.205555, 0.761567), Quaternion(-0.151624, 0.14071, -0.0213636, 0.978138), Quaternion(-0.0324748, 0.361729, -0.0034444, 0.931711), Quaternion(-0.125446, -0.0300354, -0.169599, 0.977035), Quaternion(0.00358077, 0.337885, -0.0547288, 0.939588), Quaternion(0.00364033, 0.235735, -0.00299094, 0.971806), Quaternion(0.0582489, 0.40961, -0.184323, 0.891545), Quaternion(0.0048606, 0.556977, -0.00422134, 0.830503), Quaternion(0.00770758, 0.474052, 0.00226672, 0.88046), Quaternion(0.0925558, 0.506531, -0.187586, 0.836463), Quaternion(0.00831746, 0.505499, 0.0039608, 0.862778), Quaternion(0.0109621, 0.356237, 0.00251885, 0.934328), Quaternion(0.143702, 0.549323, -0.224547, 0.791942), Quaternion(0.00708987, 0.454539, 0.00359315, 0.890691), Quaternion(0.00946917, 0.248836, 0.00229581, 0.968497)])

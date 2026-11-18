@@ -98,6 +98,10 @@ func _context_is_valid() -> bool:
 		return false
 	if _inventory == _player_inventory:
 		return _inventory.owner == _player
+	if _inventory.owner == _player and _player.equipment:
+		var backpack := _player.equipment.get_equipped(&"backpack")
+		if backpack and backpack.contents == _inventory:
+			return true
 	# An external source must still own this exact inventory after UI toggles.
 	return is_instance_valid(_source_owner) and _source_owner.is_inside_tree() and not _source_owner.is_queued_for_deletion() \
 		and _source_owner.get("inventory_data") == _inventory and _inventory.owner == _source_owner

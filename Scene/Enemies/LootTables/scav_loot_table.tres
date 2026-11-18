@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://curftyaxcxdcf"]
 
-[ext_resource type="Script" uid="uid://bw38ep6ean3wy" path="res://addons/cogito/Components/LootTables/LootDropEntry.gd" id="1_entry"]
-[ext_resource type="Script" uid="uid://dj1uuvia16dhm" path="res://addons/cogito/Components/LootTables/BaseLootTable.gd" id="2_table"]
+[ext_resource type="Script" uid="uid://bw38ep6ean3wy" path="res://Scripts/Inventory/Loot/LootDropEntry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://dj1uuvia16dhm" path="res://Scripts/Inventory/Loot/BaseLootTable.gd" id="2_table"]
 [ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="3_762x39"]
 [ext_resource type="Resource" uid="uid://p4tk4735s2bo" path="res://Scene/Items/Bullets/76251/7_62x51mm_item.tres" id="4_762x51"]
 

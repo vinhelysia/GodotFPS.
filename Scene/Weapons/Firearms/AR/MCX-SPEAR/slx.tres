@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SLX.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+attachment_slot = 1
+compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+mount_scene = ExtResource("2")
+suppresses_muzzle_flash = true
+loudness_multiplier = 0.55
+name = "SIG SLX 6.8"
+description = "Detachable suppressor for the SPEAR range pilot."
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2i(2, 1)

@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://c5b73hl6rjw60"]
 
-[ext_resource type="PackedScene" uid="uid://b2cccsfb5tikx" path="res://addons/cogito/CogitoNPC/cogito_npc.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://b2cccsfb5tikx" path="res://Scene/Enemies/cogito_npc.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://bu8ysvykd2ety" path="res://Scripts/Enemies/HostileNPC.gd" id="2_scav"]
 [ext_resource type="Script" uid="uid://dkau1vh8suuuu" path="res://Scripts/Enemies/scav_perception.gd" id="3_4t50h"]
 [ext_resource type="Texture2D" uid="uid://dxujwswxgkals" path="res://Scene/Weapons/Firearms/AR/AK47/AK47.png" id="4_bnjg6"]
 [ext_resource type="PackedScene" path="res://Scene/Enemies/CorpseContainer.tscn" id="5_chest"]
 [ext_resource type="Texture2D" uid="uid://c1blj5u0t6uq4" path="res://Scene/Weapons/Firearms/AR/AK47/ak47_qucik.png" id="5_gxkms"]
 [ext_resource type="Script" uid="uid://cth50hd1c1wed" path="res://Scripts/Enemies/npc_loot_component.gd" id="6_lootcomp"]
-[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://addons/cogito/InventoryPD/CustomResources/WieldableItemPD.gd" id="6_q2n43"]
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="6_q2n43"]
 [ext_resource type="BehaviorTree" uid="uid://dootm3wprrons" path="res://Scene/Enemies/BT/scav_brain.tres" id="7_brain"]
 [ext_resource type="PackedScene" uid="uid://daoa0ue5mkbbs" path="res://Scene/Weapons/Firearms/AR/AK47/AK47.tscn" id="7_rjfry"]
 [ext_resource type="PackedScene" uid="uid://bc8jxhqittw87" path="res://Scene/Weapons/ProjectilesAndShells/7.62x39/7.62x39 projectile.tscn" id="8_h1b52"]
@@ -16,6 +16,10 @@
 [ext_resource type="Resource" uid="uid://dr26ug8vis6t1" path="res://Scene/Enemies/Factions/scav_faction.tres" id="11_faction"]
 [ext_resource type="Resource" path="res://Scene/Enemies/Factions/player_faction.tres" id="12_playerfaction"]
 [ext_resource type="Resource" uid="uid://lbfw58nu7bix" path="res://Scene/Enemies/Loadouts/scav_loadout.tres" id="13_loadout"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_scav_body"]
+radius = 0.33
+height = 1.8
 
 [sub_resource type="Resource" id="Resource_bnjg6"]
 resource_local_to_scene = true
@@ -162,8 +166,15 @@ bones/50/rotation = Quaternion(0.13665332, 0.34772307, -0.05231975, 0.9261087)
 bones/51/rotation = Quaternion(-0.5856779, -0.049202975, -0.15959206, 0.7931525)
 bones/52/rotation = Quaternion(-0.00012003928, 0.9641921, -0.26520434, -0.0004952334)
 
+[node name="Mannequin" parent="Rig/Skeleton3D" index="0" unique_id=759361211]
+visible = false
+
 [node name="BoneAttachment3D" parent="Rig/Skeleton3D" index="1" unique_id=537023208]
 transform = Transform3D(0.99807876, -0.05798614, -0.021827042, 0.049208827, 0.9559395, -0.28941044, 0.037647158, 0.28778023, 0.9569562, -0.016272018, 1.5220306, 0.009316444)
+
+[node name="CapsuleVisual" type="MeshInstance3D" parent="Rig" index="1"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_scav_body")
 
 [node name="CogitoHealthAttribute" parent="." index="8" unique_id=1621381883]
 value_max = 80.0

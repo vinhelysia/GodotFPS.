@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AssaultRifle_Resource" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Weapons/Types/AssaultRifle_Resource.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/ProjectilesAndShells/7.62x51/7.62x51 projectile.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+fireRate = 800.0
+weaponName = "MCX-SPEAR 6.8×51"
+recoilVertical = 0.13
+recoilHorizontal = 0.08
+recoilRecovery = 6.0
+Type = 2
+bulletProjectileToLoad = ExtResource("2")
+weaponVelocity = 850
+magazine_capacity = 20
+locks_open_on_empty = true

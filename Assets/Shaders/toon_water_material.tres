@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/toon_water.gdshader" id="1_water"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_water")
+shader_parameter/shallow_color = Color(0.18, 0.38, 0.39, 0.82)
+shader_parameter/deep_color = Color(0.07, 0.16, 0.2, 0.95)
+shader_parameter/foam_color = Color(0.82, 0.86, 0.85, 1)
+shader_parameter/depth_distance = 1.2
+shader_parameter/wave_speed = 0.8
+shader_parameter/wave_amplitude = 0.025
+shader_parameter/wave_frequency = 0.9
+shader_parameter/color_bands = 3
+shader_parameter/foam_distance = 0.22
+shader_parameter/foam_noise_scale = 3.5

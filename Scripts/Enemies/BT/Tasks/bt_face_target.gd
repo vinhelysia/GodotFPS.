@@ -13,5 +13,5 @@ func _tick(_delta: float) -> Status:
 	if npc == null:
 		return FAILURE
 
-	npc.face_direction(target.global_position)
+	npc.face_direction(npc.observed_target_position() if npc is HostileNPC else target.global_position)
 	return SUCCESS

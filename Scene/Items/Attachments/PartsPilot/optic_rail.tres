@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://yhbwg76i7rfr"]
+
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2"]
+
+[sub_resource type="Resource" id="optic"]
+script = ExtResource("2")
+slot_id = &"optic"
+label = "Rail > Optic"
+allowed_paths = Array[String](["res://Scene/Items/Attachments/elcan_specter_item.tres", "res://Scene/Items/Attachments/tac30_scope_item.tres"])
+
+[resource]
+script = ExtResource("1")
+part_slots = Array[ExtResource("2")]([SubResource("optic")])
+attachment_slot = 5
+compatible_weapons = Array[String](["AK-47"])
+name = "Pilot Optic Rail"
+description = "PROJECT-DESIGN PILOT: data-only rail. Accepts ELCAN or TAC30. Detaching keeps its optic. No EFT compatibility claim."
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)

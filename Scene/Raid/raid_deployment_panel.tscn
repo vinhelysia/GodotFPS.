@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://Scripts/Raid/raid_deployment_panel.gd" id="1_script"]
-[ext_resource type="Theme" path="res://addons/cogito/Theme/Cogito_Theme_A.tres" id="2_theme"]
+[ext_resource type="Theme" path="res://Assets/UI/Theme/Cogito_Theme_A.tres" id="2_theme"]
 
 [node name="RaidDeploymentPanel" type="CanvasLayer"]
 process_mode = 3

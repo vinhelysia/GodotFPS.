@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dfqbbyfh171u2"]
 
-[ext_resource type="PackedScene" uid="uid://cyu7ujwcci0ug" path="res://Assets/Blender/UI/bunker_terminal_v03.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://cb5jqcr5w66m8" path="res://Scripts/Raid/raid_terminal.gd" id="2_button"]
-[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="3_interaction"]
-[ext_resource type="AudioStream" uid="uid://b6wdy2102jymr" path="res://addons/cogito/Assets/Audio/Kenney/UiAudio/switch2.ogg" id="4_sound"]
+[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="3_interaction"]
+[ext_resource type="AudioStream" uid="uid://b6wdy2102jymr" path="res://Assets/SFX/Kenney/UiAudio/switch2.ogg" id="4_sound"]
 [ext_resource type="PackedScene" path="res://Scene/Raid/raid_terminal_panel.tscn" id="5_panel"]
+
+[sub_resource type="BoxMesh" id="gray_monitor"]
+size = Vector3(0.55, 0.37, 0.1)
+
+[sub_resource type="BoxMesh" id="gray_console"]
+size = Vector3(0.66, 0.2, 0.59)
 
 [sub_resource type="BoxShape3D" id="Shape_monitor"]
 size = Vector3(0.678, 0.48, 0.5)
@@ -34,7 +39,15 @@ press_sound = ExtResource("4_sound")
 usable_interaction_text = "Select raid map"
 press_cooldown_time = 0.3
 
-[node name="Model" type="Node3D" parent="." unique_id=876737259 instance=ExtResource("1_model")]
+[node name="Model" type="Node3D" parent="." unique_id=243782663]
+
+[node name="Monitor" type="MeshInstance3D" parent="Model" unique_id=1552460935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35917902, 0.11)
+mesh = SubResource("gray_monitor")
+
+[node name="Console" type="MeshInstance3D" parent="Model" unique_id=372045067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0.165)
+mesh = SubResource("gray_console")
 
 [node name="MonitorCollision" type="CollisionShape3D" parent="." unique_id=682594070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3865, -0.039)
@@ -49,7 +62,7 @@ interaction_text = "Interact"
 ignore_open_gui = false
 
 [node name="Screen" type="MeshInstance3D" parent="." unique_id=1008903538]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4045, 0.185)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3705743, 0.16160011)
 cast_shadow = 0
 mesh = SubResource("Mesh_screen")
 

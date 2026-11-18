@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://c4dn1kcpbnmlj" path="res://Scripts/Weapons/shell_casing_fx.gd" id="1_msss5"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_c1f1g"]
-height = 0.093770735
-radius = 0.023925781
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oba67"]
+height = 0.025
+radius = 0.0064817245
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhrhr"]
 resource_name = "brass"
@@ -53,10 +53,10 @@ spin_speed = 7.0
 eject_local_axis = Vector3(0, 0.5, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1806847873]
-transform = Transform3D(-8.6810815e-08, 1.986, -8.6810815e-08, 0, -8.6810815e-08, -1.986, -1.986, -8.6810815e-08, 3.794621e-15, 4.656613e-09, -5.040123e-09, 0.0026262105)
-shape = SubResource("CylinderShape3D_c1f1g")
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 0, 0, 0, 0)
+shape = SubResource("CylinderShape3D_oba67")
 
 [node name="919 case" type="MeshInstance3D" parent="." unique_id=12853300]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(0, 0.1305483, 0, -0.1305483, 0, 0, 0, 0, 0.1305483, 0, 0, 0)
 mesh = SubResource("ArrayMesh_4t7iq")
 skeleton = NodePath("")

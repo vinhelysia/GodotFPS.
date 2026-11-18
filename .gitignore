@@ -22,10 +22,9 @@ tools/gen_codebase_map.sh
 addons/limboai/bin/~*
 
 # Throwaway debug probes / pose tracing tools (kept on disk, never shipped)
-tests/_tmp_*
+/tests/_tmp_*
 Scripts/Weapons/Helpers/snap_trace_collector.gd*
 # Generated Godot data and local build outputs
-*.uid
 *.translation
 .import/
 .mono/
@@ -33,15 +32,10 @@ Scripts/Weapons/Helpers/snap_trace_collector.gd*
 /builds/
 /dist/
 /exports/
+/rust/target/
 
-# Tests and their local runners
-[tT]est/
-[tT]ests/
-__tests__/
-test_*
-*_test.*
-*_tests.*
-*_regression.*
+# Local debug arena and runner
+/test_arena/
 /tools/run_regressions.py
 
 # Markdown documentation anywhere in this game-source repository

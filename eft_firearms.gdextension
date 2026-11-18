@@ -1,0 +1,13 @@
+[configuration]
+entry_symbol = "gdext_rust_init"
+compatibility_minimum = 4.7
+reloadable = true
+
+[libraries]
+windows.debug.x86_64 = "res://rust/target/debug/eft_firearms.dll"
+windows.release.x86_64 = "res://rust/target/release/eft_firearms.dll"
+linux.debug.x86_64 = "res://rust/target/debug/libeft_firearms.so"
+linux.release.x86_64 = "res://rust/target/release/libeft_firearms.so"
+macos.debug = "res://rust/target/debug/libeft_firearms.dylib"
+macos.release = "res://rust/target/release/libeft_firearms.dylib"
+

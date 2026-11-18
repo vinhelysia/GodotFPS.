@@ -7,7 +7,13 @@
 resource_local_to_scene = true
 script = ExtResource("1_qrmst")
 boltCycleDuration = 1.2
+bolt_locked_rotation = Vector3(0, 0, 0)
+bolt_unlocked_rotation = Vector3(0, 0, 0)
+bolt_position_forward = Vector3(0.055846, 0.059166, 0)
+bolt_position_back = Vector3(-0.194029, 0.059166, 0)
 weaponName = "M700"
+magazine_capacity = 5
+manual_cycle_required = true
 recoilVertical = 0.8
 recoilHorizontal = 0.3
 recoilRecovery = 4.0

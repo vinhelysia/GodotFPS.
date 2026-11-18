@@ -30,9 +30,9 @@ var _rounds_left_in_burst: int = 0
 var _burst_pause_timer: float = 0.0
 
 ## Layers 1|2|5 — Environment + Interactables (doors/props) + Player.
-## Matches Weapon_Resource.COLLISION_MASK_DAMAGE for world, plus the player body layer.
+## Shared by the LOS query and travelling bullets, including the player body layer.
 ## Without layer 2, scav bullets pass through closed doors the perception LOS still treats as cover.
-const HITSCAN_MASK: int = (1 << 0) | (1 << 1) | (1 << 4)
+const SHOT_MASK: int = (1 << 0) | (1 << 1) | (1 << 4)
 
 
 func _enter() -> void:
@@ -41,7 +41,7 @@ func _enter() -> void:
 	_los_lost_timer = 0.0
 	_has_reacted = blackboard.get_var(&"combat_reacted", false)
 	if not _has_reacted:
-		_reaction_timer = npc.ai_profile.reaction_delay if npc and npc.ai_profile else 0.3
+		_reaction_timer = blackboard.get_var(&"reaction_remaining", npc.ai_profile.reaction_delay if npc and npc.ai_profile else 0.3)
 	# Fresh burst each time this task (re)becomes active.
 	_rounds_left_in_burst = 0
 	_burst_pause_timer = 0.0
@@ -57,12 +57,12 @@ func _tick(delta: float) -> Status:
 		return FAILURE
 	var profile: AIProfile = npc.ai_profile
 
-	npc.face_direction((target as Node3D).global_position)
+	npc.face_direction(npc.observed_target_position())
 	_brake(npc, delta)
 
 	var engage_range: float = profile.preferred_engage_range if profile else 18.0
 	var range_margin: float = profile.range_margin if profile else 2.0
-	var dist: float = npc.global_position.distance_to((target as Node3D).global_position)
+	var dist: float = npc.global_position.distance_to(npc.observed_target_position())
 	if dist > engage_range + range_margin:
 		if debug_shoot:
 			print("[shoot] FAIL range dist=%.1f" % dist)
@@ -75,6 +75,8 @@ func _tick(delta: float) -> Status:
 		return FAILURE
 
 	var muzzle_pos := _get_muzzle_pos(npc)
+	if not blackboard.get_var(&"can_shoot", false):
+		return FAILURE
 	var aim_pos := _get_aim_pos(target as Node3D)
 	# LOS grace: tolerate brief line-of-sight loss (player strafing a cover
 	# edge, muzzle shifting) instead of bailing to chase immediately.
@@ -88,9 +90,11 @@ func _tick(delta: float) -> Status:
 		return RUNNING
 	_los_lost_timer = 0.0
 
-	# Reaction beat — once per COMBAT engagement
+	# Sensor resets this when the selected enemy changes.
+	_has_reacted = blackboard.get_var(&"combat_reacted", false)
 	if not _has_reacted:
-		_reaction_timer -= delta
+		_reaction_timer = blackboard.get_var(&"reaction_remaining", _reaction_timer) - delta
+		blackboard.set_var(&"reaction_remaining", maxf(_reaction_timer, 0.0))
 		if _reaction_timer <= 0.0:
 			_has_reacted = true
 			blackboard.set_var(&"combat_reacted", true)
@@ -109,7 +113,8 @@ func _tick(delta: float) -> Status:
 			_rounds_left_in_burst = _roll_burst_rounds(npc)
 		if debug_shoot:
 			print("[shoot] FIRE ammo=%d dist=%.1f burst_left=%d" % [ammo, dist, _rounds_left_in_burst])
-		_shoot(npc, target as Node3D, muzzle_pos, dist)
+		if not _shoot(npc, target as Node3D, muzzle_pos, dist):
+			return FAILURE
 		ammo -= 1
 		blackboard.set_var(&"ammo", ammo)
 		var shots: int = blackboard.get_var(&"shots_fired_since_strafe", 0, false)
@@ -166,7 +171,7 @@ func _cast_ray(npc: HostileNPC, from: Vector3, to: Vector3) -> Dictionary:
 	var space: PhysicsDirectSpaceState3D = npc.get_world_3d().direct_space_state
 	var params := PhysicsRayQueryParameters3D.create(from, to)
 	params.exclude = [npc.get_rid()]
-	params.collision_mask = HITSCAN_MASK
+	params.collision_mask = SHOT_MASK
 	return space.intersect_ray(params)
 
 
@@ -177,7 +182,7 @@ func _result_hits_target(result: Dictionary, target: Node3D) -> bool:
 	if result.is_empty():
 		return false
 	var hit: Object = result["collider"]
-	return hit == target or (hit is Node and (hit as Node).is_in_group(&"Player"))
+	return hit == target or (hit is Node and target.is_ancestor_of(hit as Node))
 
 
 ## Base spread (from ai_profile.spread(), accuracy-derived) widened by:
@@ -213,12 +218,14 @@ func _spread_magnitude(npc: HostileNPC, target: Node3D, aim_dir: Vector3, dist: 
 
 	var weapon_mult: float = 1.0
 	if npc.equipped_wieldable:
-		weapon_mult = npc.equipped_wieldable.attachment_multiplier(&"recoil_multiplier")
+		weapon_mult = npc.equipped_wieldable.get_recoil_multiplier()
 
 	return base * dist_mult * shooter_mult * target_mult * weapon_mult
 
 
-func _shoot(npc: HostileNPC, target: Node3D, muzzle_pos: Vector3, dist: float) -> void:
+func _shoot(npc: HostileNPC, target: Node3D, muzzle_pos: Vector3, dist: float) -> bool:
+	if npc.equipped_wieldable != null and not npc.equipped_wieldable.parts_allow_fire():
+		return false
 	var aim_pos := _get_aim_pos(target)
 	var aim_dir := (aim_pos - muzzle_pos).normalized()
 	if debug_shoot:
@@ -237,6 +244,15 @@ func _shoot(npc: HostileNPC, target: Node3D, muzzle_pos: Vector3, dist: float) -
 				+ up * randf_range(-spread_magnitude * 0.5, spread_magnitude * 0.5)
 	var fire_dir := (aim_dir + spread).normalized()
 
+	if npc.equipped_weapon_data == null:
+		push_warning("Scav cannot fire without equipped weapon data.")
+		return false
+	var shot_range: float = npc.equipped_wieldable.get_effective_range() if npc.equipped_wieldable else 50.0
+	var projectile := npc.equipped_weapon_data.spawn_projectile(npc.get_tree(), muzzle_pos, fire_dir,
+		damage, npc.get_rid(), shot_range, SHOT_MASK, 1.0, npc.equipped_wieldable)
+	if projectile == null:
+		return false
+
 	if shoot_sound and is_instance_valid(Audio):
 		Audio.play_sound_3d(shoot_sound, false).global_position = muzzle_pos
 
@@ -251,21 +267,8 @@ func _shoot(npc: HostileNPC, target: Node3D, muzzle_pos: Vector3, dist: float) -
 		if fire_dir != Vector3.ZERO:
 			flash.look_at(muzzle_pos + fire_dir)
 
-	var result := _cast_ray(npc, muzzle_pos, muzzle_pos + fire_dir * 50.0)
+
 	if debug_shoot:
-		if result.is_empty():
-			print("[shoot] BULLET MISS — ray hit nothing")
-		elif not _result_hits_target(result, target):
-			var missed: Object = result["collider"]
-			print("[shoot] BULLET MISS — hit %s instead of player" % [missed.name if missed is Node else str(missed)])
-		else:
-			print("[shoot] BULLET HIT")
-	if not result.is_empty() and _result_hits_target(result, target):
-		var hit: Object = result["collider"]
-		if hit.has_method("decrease_attribute"):
-			hit.decrease_attribute("health", damage)
-		elif hit.has_method("take_damage"):
-			hit.take_damage(damage)
-		elif hit.has_signal("damage_received"):
-			var dir: Vector3 = (target.global_position - npc.global_position).normalized()
-			hit.damage_received.emit(damage, dir, target.global_position)
+		print("[shoot] BULLET launched; impact is resolved during flight")
+
+	return true

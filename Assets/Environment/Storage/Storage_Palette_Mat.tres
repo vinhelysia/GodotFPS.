@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Assets/Shaders/storage_palette_weathered.gdshader" id="1_stor"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Storage/Palettes/Palette_Green.png" id="2_pal"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_stor")
+shader_parameter/palette_tex = ExtResource("2_pal")
+shader_parameter/grime_strength = 0.44
+shader_parameter/rust_strength = 0.36

@@ -29,11 +29,14 @@ static func stage_abandon(prepared: CogitoPlayerState) -> bool:
 
 
 static func _without_carried_items(source: CogitoPlayerState) -> CogitoPlayerState:
-	var state: CogitoPlayerState = source.duplicate(true)
+	var state: CogitoPlayerState = source.duplicate(false)
 	# Replace carried resources, never mutate resources that a stash might share.
-	var inventory: CogitoInventory = state.player_inventory.duplicate(true)
-	inventory.inventory_slots.fill(null)
-	inventory.starter_inventory.clear()
+	# No reason to recursively clone every filled bag/weapon just to discard it.
+	# Shallow copies share arrays, so replace those arrays instead of clearing them.
+	var inventory: CogitoInventory = source.player_inventory.duplicate(false)
+	inventory.inventory_slots = []
+	inventory.inventory_slots.resize(source.player_inventory.inventory_slots.size())
+	inventory.starter_inventory = []
 	inventory.first_slot = null
 	# This non-exported array is not copied by Resource.duplicate().
 	inventory.assigned_quickslots.resize(maxi(source.player_quickslots.size(), CogitoEquipment.EQUIPMENT_ORIGIN.size()))
@@ -41,8 +44,9 @@ static func _without_carried_items(source: CogitoPlayerState) -> CogitoPlayerSta
 	state.player_inventory = inventory
 	state.player_equipment = CogitoEquipment.new()
 	state.player_quickslots = inventory.assigned_quickslots
-	state.saved_wieldable_charges.clear()
+	state.saved_wieldable_charges = []
 	state.interaction_component_state = [{"equipped_wieldable_item": null, "is_wielding": false, "wieldable_was_on": false}]
+	state.player_attributes = source.player_attributes.duplicate()
 	var health: Vector2 = state.player_attributes["health"]
 	state.player_attributes["health"] = Vector2(health.y, health.y)
 	return state

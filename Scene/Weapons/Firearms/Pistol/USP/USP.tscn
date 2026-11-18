@@ -1,10 +1,18 @@
 [gd_scene format=4 uid="uid://cvkcum00xbetq"]
 
-[ext_resource type="Script" uid="uid://cwy7qmjow61wl" path="res://Scripts/Weapons/cogito_weapon.gd" id="1_qx0c0"]
+[ext_resource type="Script" uid="uid://0qsvfi2ifibx" path="res://Scene/Weapons/Firearms/Pistol/USP/usp.gd" id="1_qx0c0"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Pistol/USP/shell_ejection.tres" id="shell_ejection"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Pistol/USP/native_recoil.tres" id="native_recoil"]
 [ext_resource type="Resource" uid="uid://c0a1piy7rpc46" path="res://Scene/Weapons/Firearms/Pistol/USP/usp.tres" id="2_e235l"]
 [ext_resource type="PackedScene" uid="uid://xxm0xnbm08ry" path="res://Scene/Weapons/ProjectilesAndShells/45. ACP/45acpshell_casing_fx.tscn" id="3_ffpll"]
 [ext_resource type="PackedScene" uid="uid://calgbn1slkmss" path="res://Scene/VFX/MuzzleFlash/muzzle_flash/effects/short_flash/short_flash_01.tscn" id="4_mo4kr"]
 [ext_resource type="AudioStream" uid="uid://dlhdc05h58c13" path="res://Assets/SFX/Firearm/usp_fire_close.wav" id="5_isiu3"]
+[ext_resource type="PackedScene" uid="uid://dv02ywkjvxuwh" path="res://Assets/Weapons/FirstPersonArms/tarkov_spear_arms.tscn" id="fpa_scene"]
+[ext_resource type="AnimationLibrary" path="res://Assets/Weapons/FirstPersonArms/usp_core_animations.tres" id="usp_core_anims"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/usp_left_support.tres" id="usp_left_support"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/usp_left_magazine.tres" id="usp_left_mag"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/usp_right_grip.tres" id="usp_right_grip"]
+[ext_resource type="Script" uid="uid://cqpy1l5noeia0" path="res://Scripts/Weapons/Helpers/first_person_forearm_twist.gd" id="forearm_twist_script"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3x6l"]
 resource_name = "polymer"
@@ -538,203 +546,44 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lt27k")
 
-[sub_resource type="Animation" id="Animation_cucat"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.22163011, -0.96848273, -1.0500618)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector3(-0.012371253, 3.122635, -0.5781103)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("usp9 15rnd empty:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_2s23g"]
-resource_name = "equip"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 2),
-"update": 0,
-"values": [Vector3(-0.499, -1.268, -1.05), Vector3(0.45, -0.326, -0.685)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:rotation")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 2),
-"update": 0,
-"values": [Vector3(-0.012371253, 3.122635, -0.5781103), Vector3(0, 1.5707964, 0)]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("usp9 15rnd empty:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-
-[sub_resource type="Animation" id="Animation_3eofd"]
-resource_name = "unequip"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0.45, -0.32599998, -0.685), Vector3(-0.499, -1.268, -1.05)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:rotation")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector3(0, 1.5707964, 0), Vector3(-0.012371253, 3.122635, -0.5781103)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath(".:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.46666667),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-
-[sub_resource type="Animation" id="Animation_reload"]
-resource_name = "reload"
-length = 2.0
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("usp9 15rnd mag:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.4, 1.4, 1.8, 2),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector3(-0.514894, -0.160929, 0), Vector3(-0.514894, -0.760929, 0), Vector3(-0.514894, -0.760929, 0), Vector3(-0.514894, -0.160929, 0), Vector3(-0.514894, -0.160929, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_2ekfw"]
-_data = {
-&"RESET": SubResource("Animation_cucat"),
-&"equip": SubResource("Animation_2s23g"),
-&"reload": SubResource("Animation_reload"),
-&"reload_empty": SubResource("Animation_reload"),
-&"unequip": SubResource("Animation_3eofd")
-}
-
-[node name="USP" type="Node3D" unique_id=1380512377 node_paths=PackedStringArray("wieldable_mesh")]
-transform = Transform3D(-0.25116545, -0.16396213, 0.0056865537, -0.16392013, 0.2512298, 0.0037112813, -0.0067904717, 1.6484409e-08, -0.29992315, -0.22163011, -0.96848273, -1.0500618)
+[node name="USP" type="Node3D" unique_id=1380512377 node_paths=PackedStringArray("wieldable_mesh", "trigger_finger_skeleton")]
+rotation = Vector3(0, 1.5707964, 0)
+position = Vector3(0.154431, -0.111877, -0.235079)
+scale = Vector3(0.1029541, 0.1029541, 0.1029541)
 visible = false
 script = ExtResource("1_qx0c0")
 weapon_data = ExtResource("2_e235l")
 shell_casing_scene = ExtResource("3_ffpll")
+shell_ejection_profile = ExtResource("shell_ejection")
+native_recoil_profile = ExtResource("native_recoil")
 max_shell_casings = 2
 muzzle_flash_scene = ExtResource("4_mo4kr")
 muzzle_flash_scale = 0.7
 sound_shoot = ExtResource("5_isiu3")
 ads_fov = 45.0
-default_position = Vector3(0.45, -0.326, -0.685)
-ads_position = Vector3(0, -0.196, -0.819)
+default_position = Vector3(0.154431, -0.111877, -0.235079)
+ads_position = Vector3(0, -0.067264, -0.281065)
 hip_shot_position_offset = Vector3(0, 0.003, 0.05)
 hip_shot_rotation_deg = Vector3(0, 0, 3)
 ads_shot_position_offset = Vector3(0, 0.003, 0.035)
 ads_shot_rotation_deg = Vector3(0, 0, 2)
 shoot_kick_out_time = 0.1
 shoot_return_time = 0.1
-fire_part_node = NodePath("usp9 slide")
-fire_part_position_offset = Vector3(-0.471, 0, 0)
+fire_part_node = NodePath("Rig/Slide")
+fire_part_position_offset = Vector3(-0.4555, 0, 0)
 fire_part_out_time = 0.05
 fire_part_return_time = 0.15
-hammer_part_node = NodePath("usp9 hammer")
+hammer_part_node = NodePath("Rig/Hammer")
+trigger_finger_skeleton = NodePath("FirstPersonArms/Model/FirstPersonArms/Skeleton3D")
 obstruction_pull_back = 0.22
 obstruction_yaw_deg = 50.0
 obstruction_roll_deg = 30.0
 obstruction_side = 0.16
-magazine_mesh_nodes = [NodePath("usp9 15rnd empty"), NodePath("usp9 15rnd mag")]
+magazine_mesh_nodes = [NodePath("Rig/EmptyMagazine"), NodePath("Rig/Magazine")]
+anim_reload_empty_ads = ""
+anim_reload_ads = ""
+reload_mag_out_ratio = 0.28
+reload_mag_in_ratio = 0.89
 wieldable_mesh = NodePath(".")
 enable_sprint_motion = true
 sprint_position_offset = Vector3(0.08, -0.665, 0.05)
@@ -744,43 +593,47 @@ sprint_exit_time = 0.3
 sprint_bob_position_amplitude = Vector3(0.006, 0.01, 0.01)
 sprint_bob_rotation_amplitude_deg = Vector3(0.4, 0.05, 1.2)
 
-[node name="usp9 15rnd empty" type="MeshInstance3D" parent="." unique_id=675922354]
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="EmptyMagazine" type="MeshInstance3D" parent="Rig" unique_id=675922354]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)
 visible = false
 mesh = SubResource("ArrayMesh_c3s7o")
 skeleton = NodePath("")
 
-[node name="usp9 15rnd mag" type="MeshInstance3D" parent="." unique_id=1033116116]
+[node name="Magazine" type="MeshInstance3D" parent="Rig" unique_id=1033116116]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)
 mesh = SubResource("ArrayMesh_dn5r7")
 skeleton = NodePath("")
 
-[node name="usp9 barrel" type="MeshInstance3D" parent="." unique_id=1521258298]
+[node name="Barrel" type="MeshInstance3D" parent="Rig" unique_id=1521258298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062426552, 0.49709177, 0)
 mesh = SubResource("ArrayMesh_yen03")
 skeleton = NodePath("")
 
-[node name="usp9 slide" type="MeshInstance3D" parent="." unique_id=286936041]
+[node name="Slide" type="MeshInstance3D" parent="Rig" unique_id=286936041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, 0.469, 0)
 mesh = SubResource("ArrayMesh_rlvis")
 skeleton = NodePath("")
 
-[node name="usp9 frame" type="MeshInstance3D" parent="." unique_id=1416813772]
+[node name="Frame" type="MeshInstance3D" parent="Body" unique_id=1416813772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030279905, -0.102692045, 0)
 mesh = SubResource("ArrayMesh_i1umd")
 skeleton = NodePath("")
 
-[node name="usp9 safety" type="MeshInstance3D" parent="." unique_id=204597246]
+[node name="Safety" type="MeshInstance3D" parent="Body" unique_id=204597246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76399094, 0.29698247, 0)
 mesh = SubResource("ArrayMesh_j8ibf")
 skeleton = NodePath("")
 
-[node name="usp9 slide catch" type="MeshInstance3D" parent="." unique_id=1918639273]
+[node name="SlideCatch" type="MeshInstance3D" parent="Body" unique_id=1918639273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075543135, 0.28364673, 0)
 mesh = SubResource("ArrayMesh_5tsfk")
 skeleton = NodePath("")
 
-[node name="usp9 hammer" type="MeshInstance3D" parent="." unique_id=358736110]
+[node name="Hammer" type="MeshInstance3D" parent="Rig" unique_id=358736110]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.76399094, 0.29698247, 0)
 mesh = SubResource("ArrayMesh_akuo2")
 skeleton = NodePath("")
@@ -791,7 +644,7 @@ mesh = SubResource("ArrayMesh_xdpuh")
 skeleton = NodePath("")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=335488003]
-libraries/ = SubResource("AnimationLibrary_2ekfw")
+libraries/ = ExtResource("usp_core_anims")
 
 [node name="Bullet_Point" type="Marker3D" parent="." unique_id=384887079]
 unique_name_in_owner = true
@@ -805,9 +658,108 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.636086, -0.08860648, 0)
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.615, 0.0035840273)
 
+[node name="AimCamera" type="Marker3D" parent="."]
+position = Vector3(-2.73, 0.6533333, 0)
+
 [node name="shell_eject_point" type="Marker3D" parent="." unique_id=490805178]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10300088, 0.541898, 0.0035840273)
+position = Vector3(0.10300088, 0.541898, 0.0035840273)
+rotation = Vector3(0, -1.5707963, 0)
+scale = Vector3(9.7130663, 9.7130663, 9.7130663)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=305694095]
 transform = Transform3D(3.3333333, 0, 0, 0, 3.3333335, 0, 0, 0, 3.3333333, 0.92361784, 0.5067443, 0.0026365519)
+
+[node name="Hands" type="Node3D" parent="."]
+visible = false
+
+[node name="RightHandGrip" type="Marker3D" parent="Hands"]
+transform = Transform3D(0.938239, -0.243363, -0.245932, 0.276247, 0.954888, 0.108978, 0.208316, -0.170185, 0.963141, -1.55734, -0.520548, 0.0746448)
+
+[node name="ClipMotion" type="Node3D" parent="Hands/RightHandGrip"]
+
+[node name="Hand" type="Marker3D" parent="Hands/RightHandGrip/ClipMotion"]
+
+[node name="GripReference" type="Marker3D" parent="Hands/RightHandGrip"]
+
+[node name="LeftHandGrip" type="Marker3D" parent="Hands"]
+transform = Transform3D(0.994698, 0.016827, 0.101453, 0.0418246, -0.967443, -0.249609, 0.0939503, 0.252529, -0.963017, -1.22375, -0.586699, -0.538785)
+
+[node name="ReloadMotion" type="Node3D" parent="Hands/LeftHandGrip"]
+
+[node name="Hand" type="Marker3D" parent="Hands/LeftHandGrip/ReloadMotion"]
+
+[node name="GripReference" type="Marker3D" parent="Hands/LeftHandGrip"]
+
+[node name="FirstPersonArms" parent="." instance=ExtResource("fpa_scene") node_paths=PackedStringArray("right_hand", "left_hand", "left_grip_reference", "right_grip_reference")]
+transform = Transform3D(0, 0, 9.71307, 0, 9.71307, 0, -9.71307, 0, 0, -5.1661, -13.4117, -1.52347)
+right_hand = NodePath("../Hands/RightHandGrip/ClipMotion/Hand")
+left_hand = NodePath("../Hands/LeftHandGrip/ReloadMotion/Hand")
+left_grip_reference = NodePath("../Hands/LeftHandGrip/GripReference")
+right_grip_reference = NodePath("../Hands/RightHandGrip/GripReference")
+blend_weapon_grips = true
+
+[node name="RightTarget" parent="FirstPersonArms"]
+transform = Transform3D(-0.208316, 0.170185, -0.963141, 0.276247, 0.954888, 0.108978, 0.938239, -0.243363, -0.245932, -0.164532, 1.3272, 0.371536)
+
+[node name="Palm" parent="FirstPersonArms/RightTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LeftTarget" parent="FirstPersonArms"]
+transform = Transform3D(-0.0939503, -0.252529, 0.963017, 0.0418246, -0.967443, -0.249609, 0.994698, 0.016827, 0.101453, -0.101377, 1.32039, 0.405882)
+
+[node name="Palm" parent="FirstPersonArms/LeftTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="RightElbowMotion" type="Node3D" parent="FirstPersonArms"]
+
+[node name="RightElbow" type="Marker3D" parent="FirstPersonArms/RightElbowMotion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.365206, 1.16375, 0.206676)
+
+[node name="LeftElbowMotion" type="Node3D" parent="FirstPersonArms"]
+
+[node name="LeftElbow" type="Marker3D" parent="FirstPersonArms/LeftElbowMotion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12693, 1.01789, 0.348809)
+
+[node name="LeftInteractionTarget" parent="FirstPersonArms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0705934, 1.30625, 0.351154)
+
+[node name="Skeleton3D" parent="FirstPersonArms/Model/FirstPersonArms"]
+bones/0/rotation = Quaternion(-0.0565898, -0.073761, -0.261724, 0.960655)
+bones/21/rotation = Quaternion(-0.227379, -0.00357812, 0.972567, -0.0489876)
+
+[node name="ArmsIK" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D"]
+settings/0/target_node = NodePath("../../../../RightTarget/Palm")
+settings/0/pole_node = NodePath("../../../../RightElbowMotion/RightElbow")
+settings/0/root_bone = 22
+settings/0/middle_bone = 23
+settings/0/pole_direction = 6
+settings/0/end_bone = 26
+settings/1/target_node = NodePath("../../../../LeftTarget/Palm")
+settings/1/pole_node = NodePath("../../../../LeftElbowMotion/LeftElbow")
+settings/1/root_bone = 1
+settings/1/middle_bone = 2
+settings/1/pole_direction = 0
+settings/1/end_bone = 5
+
+[node name="LeftHandPoser" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D"]
+grip_pose = ExtResource("usp_left_support")
+second_grip_pose = ExtResource("usp_left_mag")
+grip_weight = 1.0
+ik_pose = ExtResource("usp_left_mag")
+ik_target = NodePath("../../../../LeftInteractionTarget")
+
+[node name="RightHandPoser" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D"]
+hand = 1
+grip_pose = ExtResource("usp_right_grip")
+grip_weight = 1.0
+ignore_index_finger = true
+
+[node name="WristRotation" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D"]
+settings/0/apply_bone = 26
+settings/1/apply_bone = 5
+
+[node name="ForearmTwist" type="SkeletonModifier3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D"]
+script = ExtResource("forearm_twist_script")
+
+[editable path="FirstPersonArms"]

@@ -3,12 +3,12 @@
 [ext_resource type="Texture2D" uid="uid://bc536g8kahgmu" path="res://addons/kenney_prototype_textures/light/texture_04.png" id="1_iiwd3"]
 [ext_resource type="Texture2D" uid="uid://bb2xvpi5xga8y" path="res://addons/kenney_prototype_textures/light/texture_01.png" id="2_oqwwa"]
 [ext_resource type="AudioStream" uid="uid://dje0ryitb2437" path="res://Assets/SFX/SlideDoor/DoorSlideOpen.ogg" id="3_fatix"]
-[ext_resource type="Script" uid="uid://cismjpvxmsbf2" path="res://addons/cogito/CogitoObjects/cogito_door.gd" id="3_lgqu4"]
-[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="4_lgqu4"]
+[ext_resource type="Script" uid="uid://cismjpvxmsbf2" path="res://Scripts/Props/cogito_door.gd" id="3_lgqu4"]
+[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="4_lgqu4"]
 [ext_resource type="AudioStream" uid="uid://de4nh86bta3vc" path="res://Assets/SFX/SlideDoor/DoorSlideClose.ogg" id="4_qjye1"]
-[ext_resource type="Script" uid="uid://dohpdn3hnc12v" path="res://addons/cogito/CogitoObjects/cogito_button.gd" id="6_62jy6"]
+[ext_resource type="Script" uid="uid://dohpdn3hnc12v" path="res://Scripts/Props/cogito_button.gd" id="6_62jy6"]
 [ext_resource type="Texture2D" uid="uid://dh6gd1mh35b0o" path="res://addons/kenney_prototype_textures/light/texture_08.png" id="7_7lbyg"]
-[ext_resource type="PackedScene" uid="uid://c2r7ib4rrrdfj" path="res://addons/cogito/DemoScenes/DemoPrefabs/ksi_table_long.tscn" id="12_sp2ue"]
+[ext_resource type="PackedScene" uid="uid://c2r7ib4rrrdfj" path="res://Scene/Props/ksi_table_long.tscn" id="12_sp2ue"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kl144"]
 albedo_color = Color(0.52, 0.51, 0.49, 1)

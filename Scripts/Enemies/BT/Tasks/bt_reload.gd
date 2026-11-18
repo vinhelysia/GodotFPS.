@@ -74,13 +74,13 @@ func _move_while_reloading(npc: HostileNPC, delta: float) -> void:
 	var target: Variant = blackboard.get_var(&"target", null, false)
 	var move_dir := Vector3.ZERO
 	if is_instance_valid(target) and target is Node3D:
-		move_dir = npc.global_position - (target as Node3D).global_position
+		move_dir = npc.global_position - npc.observed_target_position()
 		move_dir.y = 0.0
 		if move_dir.length_squared() > 0.0001:
 			move_dir = move_dir.normalized()
 		else:
 			move_dir = Vector3.ZERO
-		npc.face_direction((target as Node3D).global_position)
+		npc.face_direction(npc.observed_target_position())
 
 	if not npc.is_on_floor():
 		npc.velocity += npc.get_gravity() * delta

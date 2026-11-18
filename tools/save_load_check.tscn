@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/save_load_check.gd" id="1"]
+
+[node name="SaveLoadCheck" type="Node"]
+
+[node name="SaveLoadRunner" type="Node" parent="."]
+process_mode = 3
+script = ExtResource("1")

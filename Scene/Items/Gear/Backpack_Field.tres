@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GearItemPD" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/GearItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+gear_slot = 5
+name = "Field Backpack"
+description = "A plain field backpack. Placeholder grid container for inventory testing."
+icon = ExtResource("2_icon")
+slot_background_preset = 1
+is_stackable = false
+drop_scene = "res://Scene/Items/Pickups/pickup_backpack.tscn"
+item_drop_size = 0.5
+item_size = Vector2(2, 3)
+container_size = Vector2i(4, 4)

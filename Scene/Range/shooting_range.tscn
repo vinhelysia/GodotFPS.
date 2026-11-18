@@ -1,0 +1,606 @@
+[gd_scene format=3 uid="uid://u2jy8dgqxu7g"]
+
+[ext_resource type="Script" uid="uid://c1kdvafbuebpx" path="res://Scripts/Range/shooting_range.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://kicjwmh02uwf" path="res://Scene/Player/cogito_player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scene/Range/range_target.tscn" id="3"]
+[ext_resource type="Script" uid="uid://chwfqmqk8wj62" path="res://Scripts/Range/range_pause_menu.gd" id="4"]
+[ext_resource type="Material" path="res://Scene/Range/prototype_dark.tres" id="5"]
+[ext_resource type="Material" path="res://Scene/Range/prototype_light.tres" id="6"]
+[ext_resource type="Material" path="res://Scene/Range/prototype_orange.tres" id="7"]
+[ext_resource type="Material" path="res://Scene/Range/prototype_green.tres" id="8"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="8_lefn4"]
+[ext_resource type="Script" uid="uid://cmt86kjfbkdge" path="res://Scripts/Inventory/pocket_inventory.gd" id="9_ktkmw"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="17_8gjrm"]
+[ext_resource type="NavigationMesh" uid="uid://kfn6vsl3qmqr" path="res://Scene/Range/arena_navigation.tres" id="arena_nav"]
+[ext_resource type="Script" uid="uid://cs2vpd6ragh4l" path="res://Scripts/Range/range_ai_arena.gd" id="arena_script"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="attachment_item"]
+[ext_resource type="PackedScene" path="res://Scene/Items/Attachments/pickup_attachment.tscn" id="attachment_pickup"]
+[ext_resource type="PackedScene" uid="uid://cpoyxgguqsn3m" path="res://Scene/Weapons/Firearms/AR/AK47/pickup_ak47.tscn" id="bench_ak"]
+[ext_resource type="PackedScene" uid="uid://bebw6gvua3ljl" path="res://Scene/Weapons/Firearms/Bolt-action/M700/pickup_m700.tscn" id="bench_m700"]
+[ext_resource type="PackedScene" uid="uid://b84u1q17cr860" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/pickup_spear.tscn" id="bench_spear"]
+[ext_resource type="PackedScene" uid="uid://ckukvw522vy6q" path="res://Scene/Weapons/Firearms/Pistol/USP/pickup_usp.tscn" id="bench_usp"]
+[ext_resource type="PackedScene" uid="uid://g2jik8xisby2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearMagazine.glb" id="mag_model"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/slx.tres" id="slx_item"]
+[ext_resource type="PackedScene" uid="uid://bbwt6fccv74dc" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SLX.glb" id="slx_model"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres" id="spear_ammo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.24, 0.4, 0.57, 1)
+sky_horizon_color = Color(0.67, 0.75, 0.81, 1)
+ground_bottom_color = Color(0.22, 0.25, 0.28, 1)
+ground_horizon_color = Color(0.67, 0.75, 0.81, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.86, 1, 1)
+reflected_light_source = 2
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="mesh_Floor"]
+material = ExtResource("5")
+size = Vector3(28, 0.5, 120)
+
+[sub_resource type="BoxShape3D" id="shape_Floor"]
+size = Vector3(28, 0.5, 120)
+
+[sub_resource type="BoxMesh" id="mesh_LeftWall"]
+material = ExtResource("6")
+size = Vector3(0.5, 6, 114)
+
+[sub_resource type="BoxShape3D" id="shape_LeftWall"]
+size = Vector3(0.5, 6, 114)
+
+[sub_resource type="BoxMesh" id="mesh_RightWall"]
+material = ExtResource("6")
+size = Vector3(0.5, 6, 114)
+
+[sub_resource type="BoxShape3D" id="shape_RightWall"]
+size = Vector3(0.5, 6, 114)
+
+[sub_resource type="BoxMesh" id="mesh_Backstop"]
+material = ExtResource("7")
+size = Vector3(28, 6, 1)
+
+[sub_resource type="BoxShape3D" id="shape_Backstop"]
+size = Vector3(28, 6, 1)
+
+[sub_resource type="BoxMesh" id="mesh_RearWall"]
+material = ExtResource("6")
+size = Vector3(28, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="shape_RearWall"]
+size = Vector3(28, 3, 0.5)
+
+[sub_resource type="BoxMesh" id="mesh_FiringLine"]
+material = ExtResource("7")
+size = Vector3(28, 0.012, 0.18)
+
+[sub_resource type="BoxMesh" id="mesh_LowCover"]
+material = ExtResource("8")
+size = Vector3(2, 1.1, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_LowCover"]
+size = Vector3(2, 1.1, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_TallCover"]
+material = ExtResource("7")
+size = Vector3(1, 2, 0.6)
+
+[sub_resource type="BoxShape3D" id="shape_TallCover"]
+size = Vector3(1, 2, 0.6)
+
+[sub_resource type="BoxMesh" id="mesh_Mark10"]
+material = ExtResource("8")
+size = Vector3(28, 0.01, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_Mark25"]
+material = ExtResource("8")
+size = Vector3(28, 0.01, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_Mark50"]
+material = ExtResource("8")
+size = Vector3(28, 0.01, 0.1)
+
+[sub_resource type="BoxMesh" id="mesh_Mark100"]
+material = ExtResource("8")
+size = Vector3(28, 0.01, 0.1)
+
+[sub_resource type="BoxMesh" id="benchmesh_WeaponTable"]
+material = ExtResource("6")
+size = Vector3(4.8, 0.2, 1.15)
+
+[sub_resource type="BoxShape3D" id="benchshape_WeaponTable"]
+size = Vector3(4.8, 0.2, 1.15)
+
+[sub_resource type="BoxMesh" id="benchmesh_TableLeg0"]
+material = ExtResource("7")
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxShape3D" id="benchshape_TableLeg0"]
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxMesh" id="benchmesh_TableLeg1"]
+material = ExtResource("7")
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxShape3D" id="benchshape_TableLeg1"]
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaFloor"]
+material = ExtResource("5")
+size = Vector3(24, 0.5, 40)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaFloor"]
+size = Vector3(24, 0.5, 40)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaEast"]
+material = ExtResource("6")
+size = Vector3(0.5, 4, 40)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaEast"]
+size = Vector3(0.5, 4, 40)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaNorth"]
+material = ExtResource("7")
+size = Vector3(24, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaNorth"]
+size = Vector3(24, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaRear"]
+material = ExtResource("6")
+size = Vector3(24, 4, 0.5)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaRear"]
+size = Vector3(24, 4, 0.5)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaCoverA"]
+material = ExtResource("8")
+size = Vector3(3, 1.3, 1)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaCoverA"]
+size = Vector3(3, 1.3, 1)
+
+[sub_resource type="BoxMesh" id="benchmesh_ArenaCoverB"]
+material = ExtResource("7")
+size = Vector3(1, 2.2, 3)
+
+[sub_resource type="BoxShape3D" id="benchshape_ArenaCoverB"]
+size = Vector3(1, 2.2, 3)
+
+[sub_resource type="Resource" id="Resource_8gjrm"]
+resource_local_to_scene = true
+script = ExtResource("9_ktkmw")
+grid = true
+inventory_size = Vector2i(4, 2)
+inventory_slots = Array[ExtResource("8_lefn4")]([null, null, null, null, null, null, null, null])
+
+[sub_resource type="SystemFont" id="font"]
+font_names = PackedStringArray("Segoe UI")
+subpixel_positioning = 0
+
+[sub_resource type="Resource" id="Resource_37iy2"]
+resource_local_to_scene = true
+script = ExtResource("attachment_item")
+attachment_slot = 4
+magazine_capacity = 20
+magazine_ammo_item = ExtResource("spear_ammo")
+loaded_rounds = 20
+compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+name = "SPEAR 20-round magazine"
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+
+[sub_resource type="Resource" id="Resource_m3moi"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = SubResource("Resource_37iy2")
+
+[sub_resource type="Resource" id="Resource_kwufr"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("slx_item")
+
+[node name="ShootingRange" type="Node3D" unique_id=993077474]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1616715772]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=181458307]
+transform = Transform3D(0.8480481, 0.3938068, -0.35458517, 0, 0.66913056, 0.74314487, 0.52991927, -0.63022256, 0.5674549, 0, 0, 0)
+light_color = Color(1, 0.94, 0.85, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_max_distance = 140.0
+
+[node name="FiringLineFill" type="OmniLight3D" parent="." unique_id=2012659534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 2)
+light_energy = 3.0
+omni_range = 12.0
+
+[node name="Geometry" type="Node3D" parent="." unique_id=2094174009]
+
+[node name="Floor" type="StaticBody3D" parent="Geometry" unique_id=1304818380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -52)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Floor" unique_id=1858788649]
+mesh = SubResource("mesh_Floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Floor" unique_id=2128836773]
+shape = SubResource("shape_Floor")
+
+[node name="LeftWall" type="StaticBody3D" parent="Geometry" unique_id=511657488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.25, 3, -52)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LeftWall" unique_id=1691376264]
+mesh = SubResource("mesh_LeftWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/LeftWall" unique_id=1928757440]
+shape = SubResource("shape_LeftWall")
+
+[node name="RightWall" type="StaticBody3D" parent="Geometry" unique_id=709800555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.25, 3, -55)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RightWall" unique_id=1649024662]
+mesh = SubResource("mesh_RightWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/RightWall" unique_id=1822690216]
+shape = SubResource("shape_RightWall")
+
+[node name="Backstop" type="StaticBody3D" parent="Geometry" unique_id=1746722958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -112.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Backstop" unique_id=909250062]
+mesh = SubResource("mesh_Backstop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/Backstop" unique_id=940168206]
+shape = SubResource("shape_Backstop")
+
+[node name="RearWall" type="StaticBody3D" parent="Geometry" unique_id=901459516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 8.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/RearWall" unique_id=187347717]
+mesh = SubResource("mesh_RearWall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/RearWall" unique_id=423893754]
+shape = SubResource("shape_RearWall")
+
+[node name="FiringLine" type="Node3D" parent="Geometry" unique_id=1639830656]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/FiringLine" unique_id=172422568]
+mesh = SubResource("mesh_FiringLine")
+
+[node name="LowCover" type="StaticBody3D" parent="Geometry" unique_id=1391113892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.55, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/LowCover" unique_id=1146652181]
+mesh = SubResource("mesh_LowCover")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/LowCover" unique_id=1290033311]
+shape = SubResource("shape_LowCover")
+
+[node name="TallCover" type="StaticBody3D" parent="Geometry" unique_id=1846781823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 1, -2)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/TallCover" unique_id=268625316]
+mesh = SubResource("mesh_TallCover")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TallCover" unique_id=155348342]
+shape = SubResource("shape_TallCover")
+
+[node name="Mark10" type="Node3D" parent="Geometry" unique_id=2024743709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Mark10" unique_id=1929552989]
+mesh = SubResource("mesh_Mark10")
+
+[node name="Mark25" type="Node3D" parent="Geometry" unique_id=430937736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Mark25" unique_id=2137026830]
+mesh = SubResource("mesh_Mark25")
+
+[node name="Mark50" type="Node3D" parent="Geometry" unique_id=1607049032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -50)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Mark50" unique_id=27518558]
+mesh = SubResource("mesh_Mark50")
+
+[node name="Mark100" type="Node3D" parent="Geometry" unique_id=899331007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -100)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/Mark100" unique_id=148884263]
+mesh = SubResource("mesh_Mark100")
+
+[node name="WeaponTable" type="StaticBody3D" parent="Geometry" unique_id=1390812436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.85, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WeaponTable" unique_id=2121363985]
+mesh = SubResource("benchmesh_WeaponTable")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WeaponTable" unique_id=592268485]
+shape = SubResource("benchshape_WeaponTable")
+
+[node name="TableLeg0" type="StaticBody3D" parent="Geometry" unique_id=1007334870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.05, 0.4, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/TableLeg0" unique_id=916827790]
+mesh = SubResource("benchmesh_TableLeg0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TableLeg0" unique_id=1095142962]
+shape = SubResource("benchshape_TableLeg0")
+
+[node name="TableLeg1" type="StaticBody3D" parent="Geometry" unique_id=1426018675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 0.4, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/TableLeg1" unique_id=560911510]
+mesh = SubResource("benchmesh_TableLeg1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TableLeg1" unique_id=278535761]
+shape = SubResource("benchshape_TableLeg1")
+
+[node name="ArenaFloor" type="StaticBody3D" parent="Geometry" unique_id=116458130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, -0.25, -12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaFloor" unique_id=1926963509]
+mesh = SubResource("benchmesh_ArenaFloor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaFloor" unique_id=1057217098]
+shape = SubResource("benchshape_ArenaFloor")
+
+[node name="ArenaEast" type="StaticBody3D" parent="Geometry" unique_id=357099100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.25, 2, -12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaEast" unique_id=419343770]
+mesh = SubResource("benchmesh_ArenaEast")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaEast" unique_id=1840304793]
+shape = SubResource("benchshape_ArenaEast")
+
+[node name="ArenaNorth" type="StaticBody3D" parent="Geometry" unique_id=1984927055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2, -32.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaNorth" unique_id=893489786]
+mesh = SubResource("benchmesh_ArenaNorth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaNorth" unique_id=972064728]
+shape = SubResource("benchshape_ArenaNorth")
+
+[node name="ArenaRear" type="StaticBody3D" parent="Geometry" unique_id=863191574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2, 8.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaRear" unique_id=1252433860]
+mesh = SubResource("benchmesh_ArenaRear")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaRear" unique_id=922167275]
+shape = SubResource("benchshape_ArenaRear")
+
+[node name="ArenaCoverA" type="StaticBody3D" parent="Geometry" unique_id=1370987536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.65, -18)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaCoverA" unique_id=2027459089]
+mesh = SubResource("benchmesh_ArenaCoverA")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaCoverA" unique_id=18876024]
+shape = SubResource("benchshape_ArenaCoverA")
+
+[node name="ArenaCoverB" type="StaticBody3D" parent="Geometry" unique_id=1788883611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31, 1.1, -5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/ArenaCoverB" unique_id=1193686517]
+mesh = SubResource("benchmesh_ArenaCoverB")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/ArenaCoverB" unique_id=2041924324]
+shape = SubResource("benchshape_ArenaCoverB")
+
+[node name="Targets" type="Node3D" parent="." unique_id=2125614855]
+
+[node name="Target10" parent="Targets" unique_id=1392956999 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -10)
+
+[node name="Stand" parent="Targets/Target10" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+
+[node name="OuterRing" parent="Targets/Target10" index="3"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
+
+[node name="Bullseye" parent="Targets/Target10" index="4"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
+
+[node name="Distance" parent="Targets/Target10" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+
+[node name="Hits" parent="Targets/Target10" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
+
+[node name="Target25" parent="Targets" unique_id=1006125110 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.55, -25)
+
+[node name="Stand" parent="Targets/Target25" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+
+[node name="OuterRing" parent="Targets/Target25" index="3"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
+
+[node name="Bullseye" parent="Targets/Target25" index="4"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
+
+[node name="Distance" parent="Targets/Target25" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+text = "25 m"
+
+[node name="Hits" parent="Targets/Target25" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
+
+[node name="Target50" parent="Targets" unique_id=126800700 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.55, -50)
+
+[node name="Stand" parent="Targets/Target50" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+
+[node name="OuterRing" parent="Targets/Target50" index="3"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
+
+[node name="Bullseye" parent="Targets/Target50" index="4"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
+
+[node name="Distance" parent="Targets/Target50" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+text = "50 m"
+
+[node name="Hits" parent="Targets/Target50" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
+
+[node name="Target100" parent="Targets" unique_id=1121644653 instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.55, -100)
+
+[node name="Stand" parent="Targets/Target100" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
+
+[node name="OuterRing" parent="Targets/Target100" index="3"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
+
+[node name="Bullseye" parent="Targets/Target100" index="4"]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
+
+[node name="Distance" parent="Targets/Target100" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+text = "100 m"
+
+[node name="Hits" parent="Targets/Target100" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
+
+[node name="Player" parent="." unique_id=1301505665 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.82, 5.1)
+inventory_data = SubResource("Resource_8gjrm")
+
+[node name="Head" parent="Player/Body/Neck" parent_id_path=PackedInt32Array(1301505665, 1219214619) index="0" unique_id=2041357283]
+transform = Transform3D(1, 0, 0, 0, 0.9393727, 0.3428978, 0, -0.3428978, 0.9393727, 0, 0, 0)
+
+[node name="PauseMenu" parent="Player/GUI/Panel/AspectRatioContainer" parent_id_path=PackedInt32Array(1301505665, 1461260213) index="1" unique_id=791464710]
+script = ExtResource("4")
+
+[node name="RangeHUD" type="CanvasLayer" parent="." unique_id=487027646]
+
+[node name="Instructions" type="Label" parent="RangeHUD" unique_id=1467346694]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 700.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/line_spacing = 4
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = SubResource("font")
+theme_override_font_sizes/font_size = 18
+text = "SHOOTING RANGE  /  10 · 25 · 50 · 100 m
+F Pick up / Hold F Wield  |  1/2/3 Quickslots
+SPEAR spare magazine and SLX are on the table.
+LMB Fire / RMB Aim / R Reload  |  HOME Reset  |  ESC Pause"
+
+[node name="ArenaStatus" type="Label" parent="RangeHUD" unique_id=1319888345]
+offset_left = 24.0
+offset_top = 148.0
+offset_right = 850.0
+offset_bottom = 172.0
+theme_override_font_sizes/font_size = 18
+text = "AI: idle | F5 Player vs Scav | F6 NPC vs NPC | F7 Reset"
+
+[node name="WeaponBench" type="Node3D" parent="." unique_id=1013080164]
+
+[node name="AK47" parent="WeaponBench" unique_id=1705546641 instance=ExtResource("bench_ak")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -6.8, 0.99, 2.93)
+freeze = true
+
+[node name="AK47Label" type="Label3D" parent="WeaponBench" unique_id=743188750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 1.13, 3.18)
+pixel_size = 0.002
+billboard = 1
+text = "AK47"
+font_size = 36
+
+[node name="M700" parent="WeaponBench" unique_id=529319607 instance=ExtResource("bench_m700")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -5.48, 1.015, 2.93)
+freeze = true
+
+[node name="M700Label" type="Label3D" parent="WeaponBench" unique_id=1219267983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.56, 1.13, 3.18)
+pixel_size = 0.002
+billboard = 1
+text = "M700"
+font_size = 36
+
+[node name="USP" parent="WeaponBench" unique_id=1593288017 instance=ExtResource("bench_usp")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -2.95, 0.98, 2.93)
+freeze = true
+
+[node name="USPLabel" type="Label3D" parent="WeaponBench" unique_id=498994061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.95, 1.13, 3.18)
+pixel_size = 0.002
+billboard = 1
+text = "USP"
+font_size = 36
+
+[node name="SPEAR" parent="WeaponBench" unique_id=782470602 instance=ExtResource("bench_spear")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -3.95, 0.99, 2.93)
+freeze = true
+
+[node name="SPEARLabel" type="Label3D" parent="WeaponBench" unique_id=994412295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 1.13, 3.18)
+pixel_size = 0.002
+billboard = 1
+text = "SPEAR 6.8×51"
+font_size = 36
+
+[node name="SpearSupplies" type="Node3D" parent="." unique_id=1931830388]
+
+[node name="SpareMagazine" parent="SpearSupplies" unique_id=631052408 instance=ExtResource("attachment_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 0.97, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="SpearSupplies/SpareMagazine" index="1"]
+slot_data = SubResource("Resource_m3moi")
+
+[node name="Model" parent="SpearSupplies/SpareMagazine" unique_id=1407146647 instance=ExtResource("mag_model")]
+transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SLX" parent="SpearSupplies" unique_id=1487981551 instance=ExtResource("attachment_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98, 0.971, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="SpearSupplies/SLX" index="1"]
+slot_data = SubResource("Resource_kwufr")
+
+[node name="Model" parent="SpearSupplies/SLX" unique_id=2132647421 instance=ExtResource("slx_model")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0.055, 0, 0)
+
+[node name="Arena" type="Node3D" parent="." unique_id=2000466678]
+script = ExtResource("arena_script")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="Arena" unique_id=926985922]
+navigation_mesh = ExtResource("arena_nav")
+
+[node name="ArenaSign" type="Label3D" parent="Arena" unique_id=234457903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 3, 3)
+pixel_size = 0.003
+billboard = 1
+text = "AI TEST ARENA
+F5: Scav vs Player
+F6: NPC vs NPC
+F7: Reset / return to bench"
+font_size = 38
+
+[editable path="Targets/Target10"]
+[editable path="Targets/Target25"]
+[editable path="Targets/Target50"]
+[editable path="Targets/Target100"]
+[editable path="Player"]
+[editable path="SpearSupplies/SpareMagazine"]
+[editable path="SpearSupplies/SLX"]

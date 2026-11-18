@@ -1,4 +1,4 @@
-extends "res://addons/cogito/SceneManagement/cogito_scene.gd"
+extends "res://Scripts/SceneManagement/cogito_scene.gd"
 
 const RaidScene := preload("res://Scripts/Raid/raid_scene.gd")
 const RaidSaveSnapshot := preload("res://Scripts/Raid/raid_save_snapshot.gd")

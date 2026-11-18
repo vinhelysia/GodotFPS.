@@ -76,7 +76,7 @@ func _tick(delta: float) -> Status:
 	# Face the player while strafing! Crucial for combat.
 	var target = blackboard.get_var(&"target", null, false)
 	if is_instance_valid(target) and target is Node3D:
-		npc.face_direction(target.global_position)
+		npc.face_direction(npc.observed_target_position() if npc is HostileNPC else target.global_position)
 	elif direction:
 		var face_direction = Vector3(npc.global_position.x + npc.velocity.x, npc.global_position.y, npc.global_position.z + npc.velocity.z)
 		npc.face_direction(face_direction)

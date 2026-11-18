@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/xps2_mount.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+attachment_slot = 0
+compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+mount_scene = ExtResource("2")
+ads_fov_override = 65.0
+ads_position_offset = Vector3(0, -0.03758, 0)
+name = "EOTech XPS2"
+description = "1× holographic sight for the SPEAR range pilot."
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2i(2, 1)

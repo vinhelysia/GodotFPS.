@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://c0tq0ui8f5mi6"]
 
-[ext_resource type="Script" uid="uid://cismjpvxmsbf2" path="res://addons/cogito/CogitoObjects/cogito_door.gd" id="1_door"]
-[ext_resource type="AudioStream" uid="uid://bipwc8kk30bub" path="res://addons/cogito/Assets/Audio/Kenney/doorOpen_1.ogg" id="2_dooropen"]
-[ext_resource type="AudioStream" uid="uid://g8n7a73j5qqo" path="res://addons/cogito/Assets/Audio/Kenney/doorClose_4.ogg" id="3_doorclose"]
-[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://addons/cogito/Components/Interactions/BasicInteraction.tscn" id="4_interact"]
+[ext_resource type="Script" uid="uid://cismjpvxmsbf2" path="res://Scripts/Props/cogito_door.gd" id="1_door"]
+[ext_resource type="AudioStream" uid="uid://bipwc8kk30bub" path="res://Assets/SFX/Kenney/doorOpen_1.ogg" id="2_dooropen"]
+[ext_resource type="AudioStream" uid="uid://g8n7a73j5qqo" path="res://Assets/SFX/Kenney/doorClose_4.ogg" id="3_doorclose"]
+[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="4_interact"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0nnt0"]
 resource_name = "Material.005"

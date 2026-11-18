@@ -25,7 +25,7 @@ class_name CorpseContainer extends CogitoContainer
 
 ## Group tag set on mannequin_ragdoll.tscn's root — see _ensure_ragdoll().
 const RAGDOLL_GROUP := "corpse_ragdoll"
-const RAGDOLL_SCENE := preload("res://addons/cogito/CogitoNPC/mannequin_ragdoll.tscn")
+const RAGDOLL_SCENE := preload("res://Scene/Enemies/mannequin_ragdoll.tscn")
 ## Topmost PhysicalBone3D in the rig: there is no "DEF-head" physical bone (the
 ## skeleton has that bone, the simulator does not), so the head volume rides the neck.
 const BONE_HEAD := "DEF-neck"
@@ -60,6 +60,9 @@ func _ready() -> void:
 	interaction_nodes = find_children("", "InteractionComponent", true)
 	interaction_text = tr(text_when_closed)
 	object_state_updated.emit(interaction_text)
+	# A live corpse owns the NPC's real equipment/pockets from now on.
+	CogitoSceneManager.bind_inventory_contents(inventory_data, self)
+	CogitoSceneManager.bind_equipment_contents(equipment, self)
 	call_deferred("_set_up_references")
 
 
@@ -209,5 +212,6 @@ func set_state() -> void:
 	pockets = inventory_data
 	if equipment == null:
 		push_warning("CorpseContainer (%s): 'equipment' came back null after a save/load cycle — this corpse's equipped weapon/gear did not survive (pockets should still be intact)." % name)
+	CogitoSceneManager.bind_equipment_contents(equipment, self)
 	_ensure_ragdoll()
 	_try_connect_hud()

@@ -75,11 +75,23 @@ func _sync_weapon_ammo(npc: HostileNPC) -> void:
 	var mech := FirearmMechanicalState.new()
 	var mag := npc.equipped_wieldable.get_magazine()
 	var mag_cap: int = mag.magazine_capacity if mag else 0
+	var default_ammo := mag.get_default_ammo_path() if mag != null else ""
 	mech.configure({
 		"magazine_capacity": mag_cap,
 		"chamber_capacity": npc.equipped_wieldable.chamber_capacity(),
 		"auto_chambers_on_empty_reload": true,
 		"locks_open_on_empty": false,
+		"default_ammo_path": default_ammo,
 	})
-	mech.reconstruct_from_total(current_ammo)
+	if npc.equipped_wieldable.has_firearm_mechanical_state():
+		mech.restore_from_save_dict(npc.equipped_wieldable.get_firearm_mechanical_state())
+		if mech.get_loaded_total() != current_ammo:
+			var chamber_cnt := mini(current_ammo, mech.chamber_capacity)
+			mech.chamber_rounds = chamber_cnt
+			mech.magazine_rounds = maxi(current_ammo - chamber_cnt, 0)
+	else:
+		mech.reconstruct_from_total(current_ammo)
+		if mag != null and not mag.cartridge_stack.is_empty():
+			mech.set_magazine_stack_array(mag.get_cartridge_stack(), mag_cap)
+			mech.magazine_rounds = maxi(current_ammo - mech.chamber_rounds, 0)
 	npc.equipped_wieldable.set_firearm_mechanical_state(mech.to_save_dict())

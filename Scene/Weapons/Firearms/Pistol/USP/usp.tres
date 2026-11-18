@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Pistol_Resource" format=3 uid="uid://c0a1piy7rpc46"]
 
 [ext_resource type="Script" uid="uid://cwcu7wbttkbeu" path="res://Scripts/Weapons/Types/Pistol_Resource.gd" id="1_qc354"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/ProjectilesAndShells/45. ACP/45acp projectile.tscn" id="2_bullet"]
 
 [resource]
 script = ExtResource("1_qc354")
@@ -12,7 +13,8 @@ weaponName = "USP"
 recoilVertical = 0.1
 recoilHorizontal = 0.05
 recoilRecovery = 8.0
-Type = 1
+Type = 2
+bulletProjectileToLoad = ExtResource("2_bullet")
 weaponVelocity = 350
 locks_open_on_empty = true
 metadata/_custom_type_script = "uid://cwcu7wbttkbeu"

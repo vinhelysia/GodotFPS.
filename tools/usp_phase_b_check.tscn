@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scene/Range/shooting_range.tscn" id="1"]
+[ext_resource type="Script" path="res://tools/usp_phase_b_check.gd" id="2"]
+
+[node name="USPPhaseBCheck" instance=ExtResource("1")]
+script = ExtResource("2")

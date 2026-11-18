@@ -3,12 +3,19 @@ class_name AttachmentItemPD
 
 # Append-only: the int values are the keys of WieldableItemPD.attachments and
 # ride save files. Never reorder or insert.
-enum AttachmentSlot { OPTIC, MUZZLE, GRIP, STOCK, MAGAZINE }
+enum AttachmentSlot { OPTIC, MUZZLE, GRIP, STOCK, MAGAZINE, MOUNT }
+
+@export var part_slots: Array[PartSlotPD] = []
+## Runtime subtree; only per-instance parts may be edited.
+@export var child_parts: Dictionary = {}
+var installed_owner: WeakRef
 
 @export var attachment_slot: AttachmentSlot
 
 @export_group("Stat Modifiers")
 @export var recoil_multiplier: float = 1.0
+## Signed percentage points added to the weapon's muzzle velocity modifier.
+@export var velocity_modifier_percent: float = 0.0
 @export var ads_time_multiplier: float = 1.0
 ## Scales the gunshot loudness heard by NPC perception (suppressor < 1).
 @export var loudness_multiplier: float = 1.0
@@ -48,6 +55,10 @@ enum AttachmentSlot { OPTIC, MUZZLE, GRIP, STOCK, MAGAZINE }
 ## ponytail: assumes the replacement shares the original's pivot and rough
 ## silhouette. A 75-round drum will need its own reload animation pass.
 @export var magazine_mesh: Mesh
+## LIFO cartridge runs (`[{"ammo_path": String, "count": int}]`) from bottom to top.
+@export var cartridge_stack: Array = []
+## True for integral/internal magazines that top-load loose cartridges directly.
+@export var is_internal_magazine: bool = false
 
 @export_group("Mounting")
 ## Scene spawned on the weapon when attached. Null = data-only stat mod (grip/stock v1).
@@ -70,17 +81,122 @@ func get_source_path() -> String:
 ## Per-instance copy. Magazines need one because their round count is instance
 ## state, while load() hands out one shared resource per .tres.
 func duplicate_instance() -> AttachmentItemPD:
+	return _duplicate_tree({}, 1)
+
+
+func _duplicate_tree(seen: Dictionary, depth: int) -> AttachmentItemPD:
+	if depth > 4 or seen.size() >= 32 or seen.has(get_instance_id()):
+		return null
+	seen[get_instance_id()] = true
 	var copy := duplicate(false) as AttachmentItemPD
 	copy.origin_path = get_source_path()
+	copy.cartridge_stack = cartridge_stack.duplicate(true)
+	copy.child_parts = {}
+	copy.installed_owner = null
+	for key in child_parts:
+		var source := child_parts[key] as AttachmentItemPD
+		if source == null:
+			return null
+		var child := source._duplicate_tree(seen, depth + 1)
+		if child == null:
+			return null
+		child.installed_owner = weakref(copy)
+		copy.child_parts[key] = child
 	return copy
 
 
 func fits(weapon_item: WieldableItemPD) -> bool:
 	if weapon_item == null:
 		return false
+	# Compound pilot parts must not flatten into a legacy path-only save.
+	if weapon_item.part_slots.is_empty() and (attachment_slot == AttachmentSlot.MOUNT or not child_parts.is_empty()):
+		return false
 	if not compatible_weapons.is_empty() and not weapon_item.name in compatible_weapons:
 		return false
 	# Magazines are caliber-specific on top of the platform check.
 	if attachment_slot == AttachmentSlot.MAGAZINE and magazine_ammo_item != null:
-		return magazine_ammo_item.name == weapon_item.ammo_item_name
+		return magazine_ammo_item.matches_caliber(weapon_item.ammo_item_name)
 	return true
+
+
+func get_default_ammo_path() -> String:
+	if magazine_ammo_item != null and not magazine_ammo_item.resource_path.is_empty():
+		return magazine_ammo_item.resource_path
+	return ""
+
+
+func fits_ammo(ammo: InventoryItemPD) -> bool:
+	if attachment_slot != AttachmentSlot.MAGAZINE or magazine_ammo_item == null:
+		return false
+	var ammo_pd := ammo as AmmoItemPD
+	if ammo_pd == null:
+		return false
+	return ammo_pd.matches_caliber(magazine_ammo_item.get_effective_caliber())
+
+
+func _build_rust_stack() -> RustCartridgeStack:
+	var stack := RustCartridgeStack.new()
+	stack.configure(maxi(magazine_capacity, 0))
+	if not cartridge_stack.is_empty():
+		stack.from_array(cartridge_stack, maxi(magazine_capacity, 0))
+	if loaded_rounds >= 0:
+		stack.sync_to_count(loaded_rounds, get_default_ammo_path())
+	return stack
+
+
+func get_cartridge_stack() -> Array:
+	if attachment_slot != AttachmentSlot.MAGAZINE or magazine_capacity <= 0:
+		return []
+	if loaded_rounds < 0 and cartridge_stack.is_empty():
+		return []
+	var stack := _build_rust_stack()
+	return stack.to_array()
+
+
+func set_cartridge_stack(new_stack: Array) -> void:
+	if attachment_slot != AttachmentSlot.MAGAZINE:
+		return
+	var stack := RustCartridgeStack.new()
+	var cap := maxi(magazine_capacity, 0)
+	stack.configure(cap)
+	if not new_stack.is_empty() and stack.from_array(new_stack, cap):
+		cartridge_stack = stack.to_array()
+		loaded_rounds = stack.get_count()
+	elif new_stack.is_empty():
+		cartridge_stack = []
+		if loaded_rounds > 0:
+			loaded_rounds = 0
+
+
+func push_cartridges(ammo: AmmoItemPD, count: int) -> int:
+	if not fits_ammo(ammo) or count <= 0:
+		return 0
+	if loaded_rounds < 0:
+		loaded_rounds = 0
+	var stack := _build_rust_stack()
+	var ammo_path := ammo.resource_path if not ammo.resource_path.is_empty() else get_default_ammo_path()
+	var added := stack.push_rounds(ammo_path, count)
+	cartridge_stack = stack.to_array()
+	loaded_rounds = stack.get_count()
+	return added
+
+
+func pop_top_cartridge() -> String:
+	if loaded_rounds == 0 and cartridge_stack.is_empty():
+		return ""
+	var stack := _build_rust_stack()
+	var popped := stack.pop_top_round()
+	cartridge_stack = stack.to_array()
+	loaded_rounds = stack.get_count()
+	return popped
+
+
+func peek_top_cartridge() -> String:
+	var stack := _build_rust_stack()
+	return stack.peek_top_round()
+
+
+func get_bullet_at_position(index: int) -> String:
+	var stack := _build_rust_stack()
+	return stack.get_bullet_at_position(index)
+

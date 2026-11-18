@@ -1,0 +1,7 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://Scene/Range/shooting_range.tscn" id="1"]
+[ext_resource type="Script" path="res://Scripts/Range/parts_pilot.gd" id="2"]
+[node name="PartsPilot" instance=ExtResource("1")]
+script = ExtResource("2")
+[node name="Instructions" parent="RangeHUD"]
+text = "AK47 PARTS PILOT (project design)\nInventory > hover AK47 > M. Install rail, then child optic.\n1: equip/holster | HOME: reset | campaign saves disabled\nPBS-1 is a TEST INTERLOCK; rail/muzzle are data-only."
