@@ -89,13 +89,6 @@ public partial class InventoryGridRules : RefCounted
     public StringName resolve_auto_equip_slot(Resource? equipment, Resource? slotData) =>
         ResolveAutoEquipSlot(equipment, slotData);
 
-    public bool can_pick_up_into_pockets(
-        Resource? pocketInventory,
-        Resource? slotData,
-        Resource? equipment,
-        Resource? backpackContents
-    ) => CanPickUpIntoPockets(pocketInventory, slotData, equipment, backpackContents);
-
     public static Vector2I GetEffectiveSize(Resource? slotData, bool grid)
     {
         if (!grid || slotData is null)
@@ -456,31 +449,6 @@ public partial class InventoryGridRules : RefCounted
         }
 
         return SlotEmpty;
-    }
-
-    public static bool CanPickUpIntoPockets(
-        Resource? pocketInventory,
-        Resource? slotData,
-        Resource? equipment,
-        Resource? backpackContents
-    )
-    {
-        if (pocketInventory is null || slotData is null)
-            return false;
-
-        if (slotData.Get(PropInventoryItem).AsGodotObject() is null || VariantToInt(slotData.Get(PropQuantity), 0) <= 0)
-            return false;
-
-        if (slotData.Call(MethodHasAmbiguousContainerQuantity).AsBool())
-            return false;
-
-        if (!ResolveAutoEquipSlot(equipment, slotData).IsEmpty)
-            return true;
-
-        if (CanPickUpSlotData(pocketInventory, slotData))
-            return true;
-
-        return backpackContents is not null && backpackContents.Call(MethodCanPickUpSlotData, slotData).AsBool();
     }
 
     private static bool IsEquipSlotEmpty(Resource equipment, StringName slotId)

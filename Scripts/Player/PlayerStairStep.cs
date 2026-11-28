@@ -11,19 +11,13 @@ public partial class PlayerStairStep : Node
     private const int StepCheckCount = 2;
     private const float SpeedClampAfterJumpCoefficient = 0.3f;
 
-    private static readonly StringName PropStepHeightDefault = new("STEP_HEIGHT_DEFAULT");
-    private static readonly StringName PropStepHeightInAirDefault = new("STEP_HEIGHT_IN_AIR_DEFAULT");
-    private static readonly StringName PropStepMaxSlopeDegree = new("STEP_MAX_SLOPE_DEGREE");
-    private static readonly StringName PropStepHeightCameraLerp = new("step_height_camera_lerp");
-    private static readonly StringName PropLerpSpeed = new("LERP_SPEED");
-
     [Export] public Node3D? HeadNode { get; set; }
     [Export] public PlayerMovement? MovementNode { get; set; }
 
     public Vector3 HeadOffset { get; set; } = Vector3.Zero;
     public bool IsEnabledStairSteppingInAir { get; set; } = true;
 
-    private CharacterBody3D? _player;
+    private CogitoPlayer? _player;
     private readonly PhysicsTestMotionParameters3D _testMotionParams = new();
     private readonly PhysicsTestMotionResult3D _testMotionResult = new();
 
@@ -46,8 +40,8 @@ public partial class PlayerStairStep : Node
             return;
 
         float dt = (float)delta;
-        float stepHeightCameraLerp = GetPlayerFloat(PropStepHeightCameraLerp, 2.5f);
-        float lerpSpeed = GetPlayerFloat(PropLerpSpeed, 10.0f);
+        float stepHeightCameraLerp = _player.step_height_camera_lerp;
+        float lerpSpeed = _player.LERP_SPEED;
 
         bool isStep = StepCheck(dt, MovementNode.IsJumping, out StepResult stepResult);
 
@@ -102,9 +96,9 @@ public partial class PlayerStairStep : Node
             return false;
 
         bool isStep = false;
-        Vector3 stepHeightDefault = GetPlayerVector3(PropStepHeightDefault, new Vector3(0.0f, 0.5f, 0.0f));
-        Vector3 stepHeightInAirDefault = GetPlayerVector3(PropStepHeightInAirDefault, stepHeightDefault);
-        float stepMaxSlopeRad = Mathf.DegToRad(GetPlayerFloat(PropStepMaxSlopeDegree, 0.0f));
+        Vector3 stepHeightDefault = _player.STEP_HEIGHT_DEFAULT;
+        Vector3 stepHeightInAirDefault = _player.STEP_HEIGHT_IN_AIR_DEFAULT;
+        float stepMaxSlopeRad = Mathf.DegToRad(_player.STEP_MAX_SLOPE_DEGREE);
 
         Vector3 stepHeightMain = stepHeightDefault;
         Vector3 stepIncrementalCheckHeight = stepHeightDefault / StepCheckCount;
@@ -242,30 +236,9 @@ public partial class PlayerStairStep : Node
         return isStep;
     }
 
-    private float GetPlayerFloat(StringName prop, float fallback)
-    {
-        if (_player is null)
-            return fallback;
-        Variant value = _player.Get(prop);
-        return value.VariantType switch
-        {
-            Variant.Type.Float => (float)value.AsDouble(),
-            Variant.Type.Int => (float)value.AsInt64(),
-            _ => fallback,
-        };
-    }
-
-    private Vector3 GetPlayerVector3(StringName prop, Vector3 fallback)
-    {
-        if (_player is null)
-            return fallback;
-        Variant value = _player.Get(prop);
-        return value.VariantType == Variant.Type.Vector3 ? value.AsVector3() : fallback;
-    }
-
     private void ResolveNodes()
     {
-        _player ??= GetParent() as CharacterBody3D;
+        _player ??= GetParent() as CogitoPlayer;
         if (_player is null)
             return;
 

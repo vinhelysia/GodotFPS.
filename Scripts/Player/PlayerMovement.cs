@@ -16,57 +16,9 @@ public partial class PlayerMovement : Node
     private static readonly StringName AnimJump = new("jump");
 
     private static readonly StringName MethodPlayInteraction = new("_play_interaction");
-    private static readonly StringName MethodDecreaseAttribute = new("decrease_attribute");
     private static readonly StringName MethodPlaySound = new("play_sound");
     private static readonly StringName MethodDebugLog = new("debug_log");
 
-    private static readonly StringName PropIsLogging = new("is_logging");
-    private static readonly StringName PropIsMovementPaused = new("is_movement_paused");
-    private static readonly StringName PropIsShowingUi = new("is_showing_ui");
-    private static readonly StringName PropIsDead = new("is_dead");
-    private static readonly StringName PropOnLadder = new("on_ladder");
-    private static readonly StringName PropFreeFallSpeed = new("free_fall_speed");
-    private static readonly StringName PropLandingThreshold = new("landing_threshold");
-    private static readonly StringName PropMinLandingVelocity = new("min_landing_velocity");
-    private static readonly StringName PropMaxLandingVelocity = new("max_landing_velocity");
-    private static readonly StringName PropMinVolumeDb = new("min_volume_db");
-    private static readonly StringName PropMaxVolumeDb = new("max_volume_db");
-    private static readonly StringName PropMinPitch = new("min_pitch");
-    private static readonly StringName PropMaxPitch = new("max_pitch");
-    private static readonly StringName PropFallDamage = new("fall_damage");
-    private static readonly StringName PropFallDamageThreshold = new("fall_damage_threshold");
-    private static readonly StringName PropRollImpactSpeed = new("roll_impact_speed");
-    private static readonly StringName PropDisableRollAnim = new("disable_roll_anim");
-    private static readonly StringName PropToggleCrouch = new("TOGGLE_CROUCH");
-    private static readonly StringName PropCrouchingSpeed = new("CROUCHING_SPEED");
-    private static readonly StringName PropCrouchingDepth = new("CROUCHING_DEPTH");
-    private static readonly StringName PropLerpSpeed = new("LERP_SPEED");
-    private static readonly StringName PropAirLerpSpeed = new("AIR_LERP_SPEED");
-    private static readonly StringName PropWalkingSpeed = new("WALKING_SPEED");
-    private static readonly StringName PropSprintingSpeed = new("SPRINTING_SPEED");
-    private static readonly StringName PropMinSpeed = new("MIN_SPEED");
-    private static readonly StringName PropMaxSpeed = new("MAX_SPEED");
-    private static readonly StringName PropSlidingSpeed = new("SLIDING_SPEED");
-    private static readonly StringName PropCanBunnyhop = new("CAN_BUNNYHOP");
-    private static readonly StringName PropBunnyHopAcceleration = new("BUNNY_HOP_ACCELERATION");
-    private static readonly StringName PropHeadbobble = new("HEADBOBBLE");
-    private static readonly StringName PropWiggleWalkingIntensity = new("WIGGLE_ON_WALKING_INTENSITY");
-    private static readonly StringName PropWiggleWalkingSpeed = new("WIGGLE_ON_WALKING_SPEED");
-    private static readonly StringName PropWiggleSprintingIntensity = new("WIGGLE_ON_SPRINTING_INTENSITY");
-    private static readonly StringName PropWiggleSprintingSpeed = new("WIGGLE_ON_SPRINTING_SPEED");
-    private static readonly StringName PropWiggleCrouchingIntensity = new("WIGGLE_ON_CROUCHING_INTENSITY");
-    private static readonly StringName PropWiggleCrouchingSpeed = new("WIGGLE_ON_CROUCHING_SPEED");
-    private static readonly StringName PropAdsHeadbobMultiplier = new("ads_headbob_multiplier");
-    private static readonly StringName PropCanCrouchJump = new("CAN_CROUCH_JUMP");
-    private static readonly StringName PropJumpVelocity = new("JUMP_VELOCITY");
-    private static readonly StringName PropCrouchJumpVelocity = new("CROUCH_JUMP_VELOCITY");
-    private static readonly StringName PropSlideJumpMod = new("SLIDE_JUMP_MOD");
-    private static readonly StringName PropJumpSound = new("jump_sound");
-    private static readonly StringName PropPlayerPushForce = new("PLAYER_PUSH_FORCE");
-    private static readonly StringName PropWalkVolumeDb = new("walk_volume_db");
-    private static readonly StringName PropCrouchVolumeDb = new("crouch_volume_db");
-    private static readonly StringName PropSprintVolumeDb = new("sprint_volume_db");
-    private static readonly StringName PropStaminaAttribute = new("stamina_attribute");
     private static readonly StringName PropValueCurrent = new("value_current");
     private static readonly StringName PropJumpExhaustion = new("jump_exhaustion");
 
@@ -107,7 +59,7 @@ public partial class PlayerMovement : Node
     public float LandingPitch { get; set; } = 1.0f;
     public float LandingVolume { get; set; } = 0.8f;
 
-    private CharacterBody3D? _player;
+    private CogitoPlayer? _player;
 
     public override void _Ready()
     {
@@ -121,7 +73,8 @@ public partial class PlayerMovement : Node
             ? gravityVectorSetting.AsVector3()
             : Vector3.Down;
 
-        BunnyHopSpeed = GetPlayerFloat(PropSprintingSpeed, 8.0f);
+        if (_player is not null)
+            BunnyHopSpeed = _player.SPRINTING_SPEED;
     }
 
     public bool IsLandingRollActive()
@@ -144,7 +97,7 @@ public partial class PlayerMovement : Node
         if (_player is null)
             return;
 
-        IsFreeFalling = !_player.IsOnFloor() && MainVelocity.Y <= -GetPlayerFloat(PropFreeFallSpeed, 15.0f);
+        IsFreeFalling = !_player.IsOnFloor() && MainVelocity.Y <= -_player.free_fall_speed;
     }
 
     public void ResetForMantle()
@@ -153,7 +106,8 @@ public partial class PlayerMovement : Node
         SlidingTimer?.Stop();
         JumpTimer?.Start();
         BunnyHopAirborne = false;
-        BunnyHopSpeed = GetPlayerFloat(PropSprintingSpeed, 8.0f);
+        if (_player is not null)
+            BunnyHopSpeed = _player.SPRINTING_SPEED;
         Direction = Vector3.Zero;
         MainVelocity = Vector3.Zero;
         GravityVec = Vector3.Zero;
@@ -169,40 +123,40 @@ public partial class PlayerMovement : Node
 
         if (_player.IsOnFloor())
         {
-            float landingThreshold = GetPlayerFloat(PropLandingThreshold, -2.0f);
+            float landingThreshold = _player.landing_threshold;
             if (WasInAir && LastVelocity.Y < landingThreshold)
             {
-                float minLandingVel = GetPlayerFloat(PropMinLandingVelocity, -2.0f);
-                float maxLandingVel = GetPlayerFloat(PropMaxLandingVelocity, -8.0f);
+                float minLandingVel = _player.min_landing_velocity;
+                float maxLandingVel = _player.max_landing_velocity;
                 float denom = maxLandingVel - minLandingVel;
                 float velocityRatio = Mathf.IsZeroApprox(denom)
                     ? 0.0f
                     : Mathf.Clamp((LastVelocity.Y - minLandingVel) / denom, 0.0f, 1.0f);
 
-                float minVolDb = GetPlayerFloat(PropMinVolumeDb, -40.0f);
-                float maxVolDb = GetPlayerFloat(PropMaxVolumeDb, 0.0f);
-                float minPitch = GetPlayerFloat(PropMinPitch, 0.7f);
-                float maxPitch = GetPlayerFloat(PropMaxPitch, 0.8f);
+                float minVolDb = _player.min_volume_db;
+                float maxVolDb = _player.max_volume_db;
+                float minPitch = _player.min_pitch;
+                float maxPitch = _player.max_pitch;
 
                 LandingVolume = Mathf.Lerp(minVolDb, maxVolDb, velocityRatio);
                 LandingPitch = Mathf.Lerp(maxPitch, minPitch, velocityRatio);
                 FootstepPlayer?.Call(MethodPlayInteraction, "landing");
             }
 
-            bool onLadder = GetPlayerBool(PropOnLadder, false);
-            int fallDamage = GetPlayerInt(PropFallDamage, 0);
-            float fallDamageThreshold = GetPlayerFloat(PropFallDamageThreshold, -5.0f);
+            bool onLadder = _player.on_ladder;
+            int fallDamage = _player.fall_damage;
+            float fallDamageThreshold = _player.fall_damage_threshold;
             if (WasInAir && !onLadder && fallDamage > 0 && LastVelocity.Y <= fallDamageThreshold)
             {
-                _player.Call(MethodDecreaseAttribute, "health", (float)fallDamage);
+                _player.decrease_attribute("health", fallDamage);
             }
 
-            bool isDead = GetPlayerBool(PropIsDead, false);
+            bool isDead = _player.is_dead;
             if (WasInAir && !onLadder && !isDead)
             {
-                float rollImpactSpeed = GetPlayerFloat(PropRollImpactSpeed, 7.5f);
-                bool disableRollAnim = GetPlayerBool(PropDisableRollAnim, false);
-                bool isShowingUi = GetPlayerBool(PropIsShowingUi, false);
+                float rollImpactSpeed = _player.roll_impact_speed;
+                bool disableRollAnim = _player.disable_roll_anim;
+                bool isShowingUi = _player.is_showing_ui;
                 if (LastVelocity.Y <= -rollImpactSpeed && !disableRollAnim && !IsCrouching && !isShowingUi)
                 {
                     AnimationPlayerNode?.Play(AnimRoll);
@@ -228,17 +182,17 @@ public partial class PlayerMovement : Node
             return;
 
         float dt = (float)delta;
-        bool isMovementPaused = GetPlayerBool(PropIsMovementPaused, false);
-        bool isShowingUi = GetPlayerBool(PropIsShowingUi, false);
-        bool toggleCrouch = GetPlayerBool(PropToggleCrouch, false);
+        bool isMovementPaused = _player.is_movement_paused;
+        bool isShowingUi = _player.is_showing_ui;
+        bool toggleCrouch = _player.TOGGLE_CROUCH;
 
-        float lerpSpeed = GetPlayerFloat(PropLerpSpeed, 10.0f);
-        float crouchingSpeed = GetPlayerFloat(PropCrouchingSpeed, 3.0f);
-        float crouchingDepth = GetPlayerFloat(PropCrouchingDepth, -0.9f);
-        float walkingSpeed = GetPlayerFloat(PropWalkingSpeed, 5.0f);
-        float sprintingSpeed = GetPlayerFloat(PropSprintingSpeed, 8.0f);
-        bool canBunnyhop = GetPlayerBool(PropCanBunnyhop, true);
-        int headbobble = GetPlayerInt(PropHeadbobble, 1);
+        float lerpSpeed = _player.LERP_SPEED;
+        float crouchingSpeed = _player.CROUCHING_SPEED;
+        float crouchingDepth = _player.CROUCHING_DEPTH;
+        float walkingSpeed = _player.WALKING_SPEED;
+        float sprintingSpeed = _player.SPRINTING_SPEED;
+        bool canBunnyhop = _player.CAN_BUNNYHOP;
+        int headbobble = _player.HEADBOBBLE;
 
         bool crouchedJump = false;
         if (_player.IsOnFloor())
@@ -292,8 +246,8 @@ public partial class PlayerMovement : Node
             if (CrouchingCollisionShape is not null)
                 CrouchingCollisionShape.Disabled = false;
 
-            WiggleCurrentIntensity = GetPlayerFloat(PropWiggleCrouchingIntensity, 0.08f);
-            WiggleIndex += GetPlayerFloat(PropWiggleCrouchingSpeed, 8.0f) * dt;
+            WiggleCurrentIntensity = _player.WIGGLE_ON_CROUCHING_INTENSITY;
+            WiggleIndex += _player.WIGGLE_ON_CROUCHING_SPEED * dt;
             IsWalking = false;
             IsSprinting = false;
             IsCrouching = true;
@@ -327,7 +281,7 @@ public partial class PlayerMovement : Node
             SlidingTimer?.Stop();
         }
 
-        GodotObject? staminaAttr = _player.Get(PropStaminaAttribute).AsGodotObject();
+        GodotObject? staminaAttr = _player.stamina_attribute;
         if (Input.IsActionPressed(ActionSprint) && staminaAttr is not null && GetObjectFloat(staminaAttr, PropValueCurrent, 0.0f) > 0.0f)
         {
             if (!Input.IsActionPressed(ActionJump) && canBunnyhop)
@@ -340,8 +294,8 @@ public partial class PlayerMovement : Node
                 CurrentSpeed = Mathf.Lerp(CurrentSpeed, sprintingSpeed, dt * lerpSpeed);
             }
 
-            WiggleCurrentIntensity = GetPlayerFloat(PropWiggleSprintingIntensity, 0.05f) * headbobble;
-            WiggleIndex += GetPlayerFloat(PropWiggleSprintingSpeed, 16.0f) * dt;
+            WiggleCurrentIntensity = _player.WIGGLE_ON_SPRINTING_INTENSITY * headbobble;
+            WiggleIndex += _player.WIGGLE_ON_SPRINTING_SPEED * dt;
             IsWalking = false;
             if (_player.IsOnFloor())
                 IsSprinting = true;
@@ -363,8 +317,8 @@ public partial class PlayerMovement : Node
                 CurrentSpeed = Mathf.Lerp(CurrentSpeed, sprintingSpeed, dt * lerpSpeed);
             }
 
-            WiggleCurrentIntensity = GetPlayerFloat(PropWiggleSprintingIntensity, 0.05f) * headbobble;
-            WiggleIndex += GetPlayerFloat(PropWiggleSprintingSpeed, 16.0f) * dt;
+            WiggleCurrentIntensity = _player.WIGGLE_ON_SPRINTING_INTENSITY * headbobble;
+            WiggleIndex += _player.WIGGLE_ON_SPRINTING_SPEED * dt;
             IsWalking = false;
             IsSprinting = true;
             if (IsCrouching)
@@ -377,8 +331,8 @@ public partial class PlayerMovement : Node
         {
             DebugLog("606 standing up...");
             CurrentSpeed = Mathf.Lerp(CurrentSpeed, walkingSpeed, dt * lerpSpeed);
-            WiggleCurrentIntensity = GetPlayerFloat(PropWiggleWalkingIntensity, 0.03f) * headbobble;
-            WiggleIndex += GetPlayerFloat(PropWiggleWalkingSpeed, 12.0f) * dt;
+            WiggleCurrentIntensity = _player.WIGGLE_ON_WALKING_INTENSITY * headbobble;
+            WiggleIndex += _player.WIGGLE_ON_WALKING_SPEED * dt;
             IsWalking = true;
             IsSprinting = false;
             if (IsCrouching)
@@ -421,7 +375,7 @@ public partial class PlayerMovement : Node
             return;
 
         float dt = (float)delta;
-        float lerpSpeed = GetPlayerFloat(PropLerpSpeed, 10.0f);
+        float lerpSpeed = _player.LERP_SPEED;
         var eyesPos = EyesNode.Position;
 
         if ((SlidingTimer is null || SlidingTimer.IsStopped()) && inputDir != Vector2.Zero)
@@ -431,7 +385,7 @@ public partial class PlayerMovement : Node
             WiggleVector = new Vector2(wiggleX, wiggleY);
 
             float bobIntensity = isAdsActive
-                ? WiggleCurrentIntensity * GetPlayerFloat(PropAdsHeadbobMultiplier, 0.2f)
+                ? WiggleCurrentIntensity * _player.ads_headbob_multiplier
                 : WiggleCurrentIntensity;
 
             eyesPos.Y = Mathf.Lerp(eyesPos.Y, wiggleY * (bobIntensity / 2.0f), dt * lerpSpeed);
@@ -440,8 +394,8 @@ public partial class PlayerMovement : Node
         }
         else
         {
-            bool isMovementPaused = GetPlayerBool(PropIsMovementPaused, false);
-            bool isShowingUi = GetPlayerBool(PropIsShowingUi, false);
+            bool isMovementPaused = _player.is_movement_paused;
+            bool isShowingUi = _player.is_showing_ui;
             if (!isMovementPaused || !isShowingUi)
             {
                 eyesPos.Y = Mathf.Lerp(eyesPos.Y, 0.0f, dt * lerpSpeed);
@@ -457,7 +411,7 @@ public partial class PlayerMovement : Node
         if (_player is null)
             return;
 
-        bool isMovementPaused = GetPlayerBool(PropIsMovementPaused, false);
+        bool isMovementPaused = _player.is_movement_paused;
         if (!Input.IsActionPressed(ActionJump)
             || isMovementPaused
             || !_player.IsOnFloor()
@@ -471,30 +425,30 @@ public partial class PlayerMovement : Node
         IsJumping = true;
         IsInAir = false;
 
-        GodotObject? staminaAttr = _player.Get(PropStaminaAttribute).AsGodotObject();
+        GodotObject? staminaAttr = _player.stamina_attribute;
         float jumpExhaustion = staminaAttr is not null ? GetObjectFloat(staminaAttr, PropJumpExhaustion, 0.0f) : 0.0f;
         bool doesntNeedStamina = staminaAttr is null || GetObjectFloat(staminaAttr, PropValueCurrent, 0.0f) >= jumpExhaustion;
-        bool crouchJump = !IsCrouching || GetPlayerBool(PropCanCrouchJump, true);
+        bool crouchJump = !IsCrouching || _player.CAN_CROUCH_JUMP;
 
-        float jumpVelocity = GetPlayerFloat(PropJumpVelocity, 4.5f);
-        float crouchJumpVelocity = GetPlayerFloat(PropCrouchJumpVelocity, 3.0f);
+        float jumpVelocity = _player.JUMP_VELOCITY;
+        float crouchJumpVelocity = _player.CROUCH_JUMP_VELOCITY;
         float jumpVel = IsCrouching ? crouchJumpVelocity : jumpVelocity;
 
         if (doesntNeedStamina && crouchJump)
         {
             if (staminaAttr is not null)
-                _player.Call(MethodDecreaseAttribute, "stamina", jumpExhaustion);
+                _player.decrease_attribute("stamina", jumpExhaustion);
 
             AnimationPlayerNode?.Play(AnimJump);
 
-            GodotObject? jumpSound = _player.Get(PropJumpSound).AsGodotObject();
+            GodotObject? jumpSound = _player.jump_sound;
             if (jumpSound is not null)
                 GetNodeOrNull("/root/Audio")?.Call(MethodPlaySound, jumpSound);
 
             var vel = MainVelocity;
             if (SlidingTimer is not null && !SlidingTimer.IsStopped())
             {
-                vel.Y = jumpVelocity * GetPlayerFloat(PropSlideJumpMod, 1.5f);
+                vel.Y = jumpVelocity * _player.SLIDE_JUMP_MOD;
                 JumpedFromSlide = true;
                 SlidingTimer.Stop();
             }
@@ -512,11 +466,11 @@ public partial class PlayerMovement : Node
                 MainVelocity += platformVelocity;
             }
 
-            if (IsSprinting && GetPlayerBool(PropCanBunnyhop, true))
+            if (IsSprinting && _player.CAN_BUNNYHOP)
             {
                 BunnyHopAirborne = true;
-                float bunnyAccel = GetPlayerFloat(PropBunnyHopAcceleration, 0.1f);
-                float maxSpeed = GetPlayerFloat(PropMaxSpeed, 12.0f);
+                float bunnyAccel = _player.BUNNY_HOP_ACCELERATION;
+                float maxSpeed = _player.MAX_SPEED;
                 BunnyHopSpeed = Mathf.Min(BunnyHopSpeed + bunnyAccel, maxSpeed);
             }
 
@@ -541,8 +495,8 @@ public partial class PlayerMovement : Node
             return;
 
         float dt = (float)delta;
-        float lerpSpeed = GetPlayerFloat(PropLerpSpeed, 10.0f);
-        float airLerpSpeed = GetPlayerFloat(PropAirLerpSpeed, 6.0f);
+        float lerpSpeed = _player.LERP_SPEED;
+        float airLerpSpeed = _player.AIR_LERP_SPEED;
         Basis bodyBasis = BodyNode.GlobalTransform.Basis;
 
         if (SlidingTimer is null || SlidingTimer.IsStopped())
@@ -563,14 +517,14 @@ public partial class PlayerMovement : Node
             Direction = (bodyBasis * new Vector3(SlideVector.X, 0.0f, SlideVector.Y)).Normalized();
             float waitTime = (float)SlidingTimer.WaitTime;
             float ratio = Mathf.IsZeroApprox(waitTime) ? 0.0f : (float)SlidingTimer.TimeLeft / waitTime;
-            CurrentSpeed = (ratio + 0.5f) * GetPlayerFloat(PropSlidingSpeed, 5.0f);
+            CurrentSpeed = (ratio + 0.5f) * _player.SLIDING_SPEED;
         }
 
         if (BunnyHopAirborne && IsSprinting && (SlidingTimer is null || SlidingTimer.IsStopped()))
             CurrentSpeed = Mathf.Max(CurrentSpeed, BunnyHopSpeed);
 
-        float minSpeed = GetPlayerFloat(PropMinSpeed, 0.5f);
-        float maxSpeed = GetPlayerFloat(PropMaxSpeed, 12.0f);
+        float minSpeed = _player.MIN_SPEED;
+        float maxSpeed = _player.MAX_SPEED;
         CurrentSpeed = Mathf.Clamp(CurrentSpeed, Mathf.Min(minSpeed, maxSpeed), maxSpeed);
 
         var vel = MainVelocity;
@@ -593,7 +547,7 @@ public partial class PlayerMovement : Node
         if (_player is null)
             return;
 
-        float pushForce = GetPlayerFloat(PropPlayerPushForce, 1.3f);
+        float pushForce = _player.PLAYER_PUSH_FORCE;
         int count = _player.GetSlideCollisionCount();
         for (int i = 0; i < count; i++)
         {
@@ -652,7 +606,7 @@ public partial class PlayerMovement : Node
         GetNodeOrNull("/root/CogitoGlobals")?.Call(
             MethodDebugLog,
             true,
-            "cogito_player.gd",
+            nameof(PlayerMovement),
             "override gravity with " + externalGravityForce + ", " + externalGravityVector);
 
         Gravity = externalGravityForce;
@@ -664,17 +618,17 @@ public partial class PlayerMovement : Node
 
     private void ProcessLocalFootsteps()
     {
-        if (FootstepPlayer is null)
+        if (_player is null || FootstepPlayer is null)
             return;
 
         if (CanPlayFootstep && WiggleVector.Y > 0.9f)
         {
             if (IsWalking)
-                FootstepPlayer.VolumeDb = GetPlayerFloat(PropWalkVolumeDb, -38.0f);
+                FootstepPlayer.VolumeDb = _player.walk_volume_db;
             else if (IsCrouching)
-                FootstepPlayer.VolumeDb = GetPlayerFloat(PropCrouchVolumeDb, -60.0f);
+                FootstepPlayer.VolumeDb = _player.crouch_volume_db;
             else if (IsSprinting)
-                FootstepPlayer.VolumeDb = GetPlayerFloat(PropSprintVolumeDb, -30.0f);
+                FootstepPlayer.VolumeDb = _player.sprint_volume_db;
 
             FootstepPlayer.Call(MethodPlayInteraction, "footstep");
             CanPlayFootstep = false;
@@ -686,38 +640,9 @@ public partial class PlayerMovement : Node
 
     private void DebugLog(string message)
     {
-        bool isLogging = GetPlayerBool(PropIsLogging, false);
-        if (!isLogging)
+        if (_player?.is_logging != true)
             return;
-        GetNodeOrNull("/root/CogitoGlobals")?.Call(MethodDebugLog, true, "cogito_player.gd", message);
-    }
-
-    private float GetPlayerFloat(StringName prop, float fallback)
-    {
-        if (_player is null)
-            return fallback;
-        return VariantToFloat(_player.Get(prop), fallback);
-    }
-
-    private int GetPlayerInt(StringName prop, int fallback)
-    {
-        if (_player is null)
-            return fallback;
-        Variant value = _player.Get(prop);
-        return value.VariantType switch
-        {
-            Variant.Type.Int => (int)value.AsInt64(),
-            Variant.Type.Float => (int)value.AsDouble(),
-            _ => fallback,
-        };
-    }
-
-    private bool GetPlayerBool(StringName prop, bool fallback)
-    {
-        if (_player is null)
-            return fallback;
-        Variant value = _player.Get(prop);
-        return value.VariantType == Variant.Type.Bool ? value.AsBool() : fallback;
+        GetNodeOrNull("/root/CogitoGlobals")?.Call(MethodDebugLog, true, nameof(PlayerMovement), message);
     }
 
     private static float GetObjectFloat(GodotObject obj, StringName prop, float fallback)
@@ -737,7 +662,7 @@ public partial class PlayerMovement : Node
 
     private void ResolveNodes()
     {
-        _player ??= GetParent() as CharacterBody3D;
+        _player ??= GetParent() as CogitoPlayer;
         if (_player is null)
             return;
 

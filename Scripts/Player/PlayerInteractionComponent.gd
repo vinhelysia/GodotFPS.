@@ -167,6 +167,12 @@ func change_wieldable_to(next_wieldable: InventoryItemPD):
 	_get_actions().call(&"ChangeWieldableTo", next_wieldable)
 
 
+func _await_wield_transition(wieldable: Node, completed: Callable) -> void:
+	if is_instance_valid(wieldable) and wieldable.has_method(&"wait_for_wield_transition"):
+		await wieldable.call(&"wait_for_wield_transition")
+	completed.call()
+
+
 func attempt_action_primary(is_released: bool):
 	_get_actions().call(&"AttemptActionPrimary", is_released)
 

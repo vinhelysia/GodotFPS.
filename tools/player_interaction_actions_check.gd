@@ -52,6 +52,30 @@ class MockWieldable:
 		secondary_calls.append(is_released)
 
 
+class TransitionWieldable:
+	extends Node3D
+	signal transition_completed
+	var item_reference: WieldableItemPD
+	var transition_waits := 0
+
+	func equip(_pic: PlayerInteractionComponent) -> void:
+		pass
+
+	func unequip() -> void:
+		pass
+
+	func wait_for_wield_transition() -> void:
+		transition_waits += 1
+		await transition_completed
+
+
+class TransitionItem:
+	extends WieldableItemPD
+
+	func build_wieldable_scene():
+		return TransitionWieldable.new()
+
+
 func _ready() -> void:
 	_run.call_deferred()
 
@@ -247,7 +271,29 @@ func _run() -> void:
 		"save() returns expected interaction component keys"
 	)
 
+	await _check_wield_transitions(pic)
 	_finish(player, floor_body)
+
+
+func _check_wield_transitions(pic: PlayerInteractionComponent) -> void:
+	var item := TransitionItem.new()
+	item.name = "Transition fixture"
+	pic.change_wieldable_to(item)
+	var wieldable := pic.equipped_wieldable_node as TransitionWieldable
+	_check(wieldable != null and wieldable.transition_waits == 1 and pic.is_changing_wieldables,
+		"Equip waits for the wieldable's own completion signal")
+	if wieldable == null:
+		return
+	wieldable.transition_completed.emit()
+	await _ticks(2)
+	_check(not pic.is_changing_wieldables, "Equip releases input after the wieldable signals completion")
+	pic.change_wieldable_to(null)
+	_check(wieldable.transition_waits == 2 and pic.is_changing_wieldables and pic.equipped_wieldable_node == wieldable,
+		"Unequip keeps the equipped node until its transition completes")
+	wieldable.transition_completed.emit()
+	await _ticks(2)
+	_check(not pic.is_changing_wieldables and pic.equipped_wieldable_node == null,
+		"Unequip clears the node and releases input after completion")
 
 
 func _finish(player: Node, floor_body: Node) -> void:

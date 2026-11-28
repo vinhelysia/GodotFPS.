@@ -26,14 +26,12 @@ public partial class PlayerInteractionActions : Node
     private static readonly StringName SignalUpdatedWieldableData = new("updated_wieldable_data");
     private static readonly StringName SignalInteractionComplete = new("interaction_complete");
 
-    private static readonly StringName MethodIsTraversalInputBlocked = new("is_traversal_input_blocked");
-    private static readonly StringName MethodIsLedgeClimbing = new("is_ledge_climbing");
-    private static readonly StringName MethodDecreaseAttribute = new("decrease_attribute");
     private static readonly StringName MethodInteract = new("interact");
     private static readonly StringName MethodCancel = new("cancel");
     private static readonly StringName MethodThrow = new("throw");
     private static readonly StringName MethodEquip = new("equip");
     private static readonly StringName MethodUnequip = new("unequip");
+    private static readonly StringName MethodAwaitWieldTransition = new("_await_wield_transition");
     private static readonly StringName MethodActionPrimary = new("action_primary");
     private static readonly StringName MethodActionSecondary = new("action_secondary");
     private static readonly StringName MethodReload = new("reload");
@@ -85,10 +83,6 @@ public partial class PlayerInteractionActions : Node
     private static readonly StringName PropInputMapAction = new("input_map_action");
     private static readonly StringName PropIsDisabled = new("is_disabled");
     private static readonly StringName PropIgnoreOpenGui = new("ignore_open_gui");
-    private static readonly StringName PropIsMovementPaused = new("is_movement_paused");
-    private static readonly StringName PropIsShowingUi = new("is_showing_ui");
-    private static readonly StringName PropIsDead = new("is_dead");
-    private static readonly StringName PropInventoryData = new("inventory_data");
     private static readonly StringName PropNoReload = new("no_reload");
     private static readonly StringName PropPlayerInteractionComponent = new("player_interaction_component");
     private static readonly StringName PropFirearmState = new("_state");
@@ -101,18 +95,14 @@ public partial class PlayerInteractionActions : Node
     private static readonly StringName PropIsOn = new("is_on");
     private static readonly StringName PropIsActive = new("is_active");
     private static readonly StringName PropCurrentSceneRoot = new("_current_scene_root_node");
-    private static readonly StringName PropItemDropShapeCast = new("item_drop_shapecast");
-    private static readonly StringName PropRadius = new("radius");
-    private static readonly StringName PropBody = new("body");
     private static readonly StringName PropInventoryItem = new("inventory_item");
     private static readonly StringName PropDropScene = new("drop_scene");
     private static readonly StringName PropItemDropSize = new("item_drop_size");
     private static readonly StringName PropSoundDrop = new("sound_drop");
     private static readonly StringName PropSlotData = new("slot_data");
-    private static readonly StringName PropWieldTween = new("_wield_tween");
 
     private Node3D? _pic;
-    private Node3D? _player;
+    private CogitoPlayer? _player;
 
     public override void _Ready()
     {
@@ -168,7 +158,7 @@ public partial class PlayerInteractionActions : Node
         if (_pic is null || _player is null)
             return;
 
-        if (VariantToBool(_player.Call(MethodIsTraversalInputBlocked), false))
+        if (_player.is_traversal_input_blocked())
             return;
 
         if (@event.IsActionPressed(ActionInteract) || @event.IsActionPressed(ActionInteract2))
@@ -178,7 +168,7 @@ public partial class PlayerInteractionActions : Node
         }
 
         bool isWielding = VariantToBool(_pic.Get(PropIsWielding), false);
-        bool isMovementPaused = VariantToBool(_player.Get(PropIsMovementPaused), false);
+        bool isMovementPaused = _player.is_movement_paused;
         GodotObject? interactable = _pic.Get(PropInteractable).AsGodotObject();
         if (isWielding && !isMovementPaused && interactable is null)
         {
@@ -207,11 +197,11 @@ public partial class PlayerInteractionActions : Node
         if (_pic is null || _player is null)
             return;
 
-        if (VariantToBool(_player.Call(MethodIsLedgeClimbing), false))
+        if (_player.is_ledge_climbing())
             return;
 
         bool isCarrying = VariantToBool(_pic.Get(PropIsCarrying), false);
-        bool isMovementPaused = VariantToBool(_player.Get(PropIsMovementPaused), false);
+        bool isMovementPaused = _player.is_movement_paused;
         GodotObject? carriedObj = _pic.Get(PropCarriedObject).AsGodotObject();
         if (isCarrying && !isMovementPaused && carriedObj is not null && IsInstanceValid(carriedObj))
         {
@@ -225,8 +215,8 @@ public partial class PlayerInteractionActions : Node
         if (VariantToBool(_pic.Get(PropIsWielding), false))
         {
             bool inputBlocked = isMovementPaused
-                || VariantToBool(_player.Get(PropIsShowingUi), false)
-                || VariantToBool(_player.Get(PropIsDead), false)
+                || _player.is_showing_ui
+                || _player.is_dead
                 || IsConsumableActionActive();
             if (inputBlocked)
                 return;
@@ -454,7 +444,7 @@ public partial class PlayerInteractionActions : Node
         if (wieldableNode is null || !IsInstanceValid(wieldableNode) || wieldableItem is null)
             return;
 
-        GodotObject? inventory = _player.Get(PropInventoryData).AsGodotObject();
+        GodotObject? inventory = _player.inventory_data;
         if (inventory is null)
         {
             GD.Print("Player inventory was null!");
@@ -670,7 +660,7 @@ public partial class PlayerInteractionActions : Node
                 return;
             }
 
-            _player.Call(MethodDecreaseAttribute, stamina.Get(PropAttributeName), drain);
+            _player.decrease_attribute(stamina.Get(PropAttributeName).AsString(), drain);
         }
 
         carriedObj?.Call(MethodThrow, throwForce);
@@ -696,7 +686,7 @@ public partial class PlayerInteractionActions : Node
             return false;
         }
 
-        ShapeCast3D? shapeCast = _player.Get(PropItemDropShapeCast).AsGodotObject() as ShapeCast3D;
+        ShapeCast3D? shapeCast = _player.item_drop_shapecast;
         if (shapeCast is null || !IsInstanceValid(shapeCast))
             return false;
 
@@ -722,12 +712,11 @@ public partial class PlayerInteractionActions : Node
 
         Vector3 originalTargetPos = shapeCast.TargetPosition;
         float dropRadius = Mathf.Max(VariantToFloat(invItem.Get(PropItemDropSize), 0.05f), 0.05f);
-        float playerRadius = VariantToFloat(_player.Get(PropRadius), 0.0f);
+        float playerRadius = _player.radius;
         float minimumCenterDistance = playerRadius + dropRadius;
 
         shapeCast.Call(MethodConfigureDropProbe, dropRadius);
-        if (_player is CollisionObject3D playerCollider)
-            shapeCast.AddException(playerCollider);
+        shapeCast.AddException(_player);
 
         shapeCast.TargetPosition = new Vector3(0.0f, 0.0f, -0.001f);
         shapeCast.ForceShapecastUpdate();
@@ -757,7 +746,7 @@ public partial class PlayerInteractionActions : Node
         shapeCast.TargetPosition = originalTargetPos;
 
         world.AddChild(dropped3D);
-        if (_player.Get(PropBody).AsGodotObject() is Node3D playerBody)
+        if (_player.body is Node3D playerBody)
             dropped3D.GlobalRotation = playerBody.GlobalRotation;
         dropped3D.Position = finalDropPos;
 
@@ -842,22 +831,15 @@ public partial class PlayerInteractionActions : Node
         }
     }
 
-    private async Task WaitForWieldTransitionAsync(Node wieldableNode)
+    private Task WaitForWieldTransitionAsync(Node wieldableNode)
     {
-        if (!IsInstanceValid(wieldableNode))
-            return;
+        if (!IsInstanceValid(_pic) || !IsInstanceValid(wieldableNode))
+            return Task.CompletedTask;
 
-        if (wieldableNode.Get(PropWieldTween).AsGodotObject() is Tween tween && tween.IsValid() && tween.IsRunning())
-        {
-            await ToSignal(tween, Tween.SignalName.Finished);
-            return;
-        }
-
-        if (wieldableNode.Get(PropAnimationPlayer).AsGodotObject() is AnimationPlayer anim && anim.IsPlaying())
-        {
-            SceneTreeTimer timer = GetTree().CreateTimer(anim.CurrentAnimationLength);
-            await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
-        }
+        // The wieldable owns completion. GDScript awaits its coroutine and wakes this task.
+        TaskCompletionSource completion = new();
+        _pic!.Call(MethodAwaitWieldTransition, wieldableNode, Callable.From(() => { completion.TrySetResult(); }));
+        return completion.Task;
     }
 
     private void TriggerMatchingInteraction(GodotObject target, string action, bool filterPickupTake)
@@ -866,7 +848,7 @@ public partial class PlayerInteractionActions : Node
             return;
 
         Godot.Collections.Array nodes = target.Get(PropInteractionNodes).AsGodotArray();
-        bool isShowingUi = VariantToBool(_player.Get(PropIsShowingUi), false);
+        bool isShowingUi = _player.is_showing_ui;
 
         foreach (Variant nodeVar in nodes)
         {
@@ -928,7 +910,7 @@ public partial class PlayerInteractionActions : Node
         if (_pic is null)
             return;
 
-        _player = _pic.Get(PropPlayer).AsGodotObject() as Node3D ?? _pic.GetParent() as Node3D;
+        _player = _pic.Get(PropPlayer).AsGodotObject() as CogitoPlayer ?? _pic.GetParent() as CogitoPlayer;
     }
 
     private static bool IsScriptClass(GodotObject? obj, StringName targetName)

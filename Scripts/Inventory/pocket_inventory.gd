@@ -46,7 +46,33 @@ func use_slot_data(index: int):
 
 
 func can_pick_up_slot_data(slot_data: InventorySlotPD) -> bool:
-	return _get_grid_rules().call("can_pick_up_into_pockets", self, slot_data, _get_equipment(), _get_backpack_contents())
+	if not slot_data or not slot_data.inventory_item or slot_data.quantity <= 0:
+		return false
+	if slot_data.has_ambiguous_container_quantity():
+		return false
+	var equipment := _get_equipment()
+	if equipment != null:
+		var chosen_slot: StringName = _get_grid_rules().call("resolve_auto_equip_slot", equipment, slot_data)
+		if not chosen_slot.is_empty():
+			return true
+	if super(slot_data):
+		return true
+	if equipment == null or slot_data.is_container():
+		return false
+	var backpack := equipment.get_equipped(&"backpack")
+	if backpack == null or not backpack.is_container() or backpack.contents == self:
+		return false
+	if backpack.contents != null:
+		var contents := backpack.contents
+		if not contents.grid:
+			# Older bag resources can still be missing the grid flag.
+			contents = contents.duplicate(false) as CogitoInventory
+			contents.grid = true
+		return contents.can_pick_up_slot_data(slot_data)
+	# Check an empty bag without creating a grid or rebinding a live inventory.
+	var size := (backpack.inventory_item as GearItemPD).container_size
+	var footprint := slot_data.get_effective_size()
+	return footprint.x > 0 and footprint.y > 0 and footprint.x <= size.x and footprint.y <= size.y
 
 
 func pick_up_slot_data(slot_data: InventorySlotPD) -> bool:

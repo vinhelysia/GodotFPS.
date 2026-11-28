@@ -25,15 +25,6 @@ public partial class PlayerSeat : Node
     private static readonly StringName PropEjectOnFall = new("eject_on_fall");
     private static readonly StringName PropEjectAngle = new("eject_angle");
 
-    private static readonly StringName PropIsMovementPaused = new("is_movement_paused");
-    private static readonly StringName PropJoystickHEvent = new("joystick_h_event");
-    private static readonly StringName PropJoystickVEvent = new("joystick_v_event");
-    private static readonly StringName PropJoyDeadzone = new("JOY_DEADZONE");
-    private static readonly StringName PropJoyHSens = new("JOY_H_SENS");
-    private static readonly StringName PropJoyVSens = new("JOY_V_SENS");
-    private static readonly StringName PropInvertYAxis = new("INVERT_Y_AXIS");
-    private static readonly StringName PropInteractionComponent = new("player_interaction_component");
-
     [Export] public Node3D? NeckNode { get; set; }
     [Export] public CollisionShape3D? StandingCollisionShape { get; set; }
     [Export] public CollisionShape3D? CrouchingCollisionShape { get; set; }
@@ -50,7 +41,7 @@ public partial class PlayerSeat : Node
     public bool IsEjected { get; set; }
     public bool CurrentlyTweening { get; set; }
 
-    private CharacterBody3D? _player;
+    private CogitoPlayer? _player;
 
     public override void _Ready()
     {
@@ -177,16 +168,16 @@ public partial class PlayerSeat : Node
         if (sittable is null)
             return;
 
-        if (!GetPlayerBool(PropIsMovementPaused, false) && LookNode is not null)
+        if (!_player.is_movement_paused && LookNode is not null)
         {
             float horizontalAngle = GetObjectFloat(sittable, PropHorizontalLookAngle, 120.0f);
             LookNode.ApplySittingGamepadLook(
-                _player.Get(PropJoystickHEvent).AsGodotObject() as InputEventJoypadMotion,
-                _player.Get(PropJoystickVEvent).AsGodotObject() as InputEventJoypadMotion,
-                GetPlayerFloat(PropJoyDeadzone, 0.25f),
-                GetPlayerFloat(PropJoyHSens, 2.0f),
-                GetPlayerFloat(PropJoyVSens, 2.0f),
-                GetPlayerBool(PropInvertYAxis, true),
+                _player.joystick_h_event,
+                _player.joystick_v_event,
+                _player.JOY_DEADZONE,
+                _player.JOY_H_SENS,
+                _player.JOY_V_SENS,
+                _player.INVERT_Y_AXIS,
                 horizontalAngle,
                 180.0f);
         }
@@ -202,8 +193,8 @@ public partial class PlayerSeat : Node
             if (angleToUp > ejectAngle)
             {
                 IsEjected = true;
-                GodotObject? interactionComponent = _player.Get(PropInteractionComponent).AsGodotObject();
-                sittable.Call(MethodInteract, interactionComponent);
+                Node3D? interactionComponent = _player.player_interaction_component;
+                sittable.Call(MethodInteract, interactionComponent is null ? default : Variant.From(interactionComponent));
             }
         }
     }
@@ -378,16 +369,6 @@ public partial class PlayerSeat : Node
         GetNodeOrNull("/root/CogitoGlobals")?.Call(MethodDebugLog, true, source, message);
     }
 
-    private float GetPlayerFloat(StringName prop, float fallback)
-    {
-        return _player is null ? fallback : GetObjectFloat(_player, prop, fallback);
-    }
-
-    private bool GetPlayerBool(StringName prop, bool fallback)
-    {
-        return _player is null ? fallback : GetObjectBool(_player, prop, fallback);
-    }
-
     private static float GetObjectFloat(GodotObject obj, StringName prop, float fallback)
     {
         Variant value = obj.Get(prop);
@@ -418,7 +399,7 @@ public partial class PlayerSeat : Node
 
     private void ResolveNodes()
     {
-        _player ??= GetParent() as CharacterBody3D;
+        _player ??= GetParent() as CogitoPlayer;
         if (_player is null)
             return;
 

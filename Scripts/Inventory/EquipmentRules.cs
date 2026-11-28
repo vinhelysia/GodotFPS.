@@ -240,8 +240,8 @@ public partial class EquipmentRules : RefCounted
         Resource? weaponItem = GetResource(attachmentEquipment, PropWeaponItem);
         if (weaponItem is not null && HasNonEmptyPartSlots(weaponItem))
         {
-            Godot.Collections.Array addresses = weaponItem.Call(MethodPartAddresses).AsGodotArray();
-            foreach (Variant addressVar in addresses)
+            var addresses = weaponItem.Call(MethodPartAddresses).AsGodotDictionary();
+            foreach (Variant addressVar in addresses.Keys)
             {
                 string addressStr = addressVar.AsString();
                 Resource? part = AsResource(weaponItem.Call(MethodGetPart, addressStr));
@@ -349,8 +349,8 @@ public partial class EquipmentRules : RefCounted
         Resource? weaponItem = attachmentEquipment is not null ? GetResource(attachmentEquipment, PropWeaponItem) : null;
         if (weaponItem is not null && HasNonEmptyPartSlots(weaponItem))
         {
-            Godot.Collections.Array addresses = weaponItem.Call(MethodPartAddresses).AsGodotArray();
-            foreach (Variant addressVar in addresses)
+            var addresses = weaponItem.Call(MethodPartAddresses).AsGodotDictionary();
+            foreach (Variant addressVar in addresses.Keys)
             {
                 string addressStr = addressVar.AsString();
                 if (weaponItem.Call(MethodCanAttachPart, addressStr, attachmentItem).AsBool())

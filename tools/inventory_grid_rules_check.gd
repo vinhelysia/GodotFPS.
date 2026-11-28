@@ -24,6 +24,7 @@ func _ready() -> void:
 	_check_pocket_boundaries_and_pickup()
 	_check_container_and_combined_preview_rules()
 	_check_pocket_auto_equip_and_backpack_overflow()
+	_check_backpack_preview_is_read_only()
 
 	var result := {
 		"checks": _checks,
@@ -235,4 +236,30 @@ func _check_pocket_auto_equip_and_backpack_overflow() -> void:
 	_check(pockets.can_pick_up_slot_data(food),
 		"Wearing backpack allows food pickup overflow when pockets are full")
 
+	host.queue_free()
+
+
+func _check_backpack_preview_is_read_only() -> void:
+	var host := FakePocketHost.new()
+	host.equipment = CogitoEquipment.new()
+	add_child(host)
+	var pockets := PocketInventory.new()
+	pockets.owner = host
+	var bag := _slot(BACKPACK_PATH)
+	host.equipment.slots[&"backpack"] = bag
+	var food := _slot(CANNED_FOOD_PATH)
+	_check(not pockets.can_pick_up_slot_data(null) and bag.contents == null,
+		"Rejecting a missing pickup leaves the backpack uninitialized")
+	_check(pockets.can_pick_up_slot_data(food) and bag.contents == null,
+		"A pocket fit does not initialize the backpack")
+	for column in 4:
+		_place(pockets, _slot(WATER_BOTTLE_PATH), column)
+	_check(pockets.can_pick_up_slot_data(food) and bag.contents == null,
+		"A preview into an empty backpack does not create its grid")
+	var previous_host := Node.new()
+	add_child(previous_host)
+	var contents := bag.ensure_contents(previous_host)
+	_check(pockets.can_pick_up_slot_data(food) and contents.owner == previous_host,
+		"Previewing an existing bag does not rebind the grid owner")
+	previous_host.queue_free()
 	host.queue_free()

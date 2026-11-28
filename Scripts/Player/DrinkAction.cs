@@ -26,16 +26,13 @@ public partial class DrinkAction : Node
     private static readonly StringName PropInventorySlots = new("inventory_slots");
     private static readonly StringName PropInventoryData = new("inventory_data");
     private static readonly StringName PropOwner = new("owner");
-    private static readonly StringName PropEquipment = new("equipment");
     private static readonly StringName PropContents = new("contents");
-    private static readonly StringName PropPlayerAttributes = new("player_attributes");
     private static readonly StringName PropAttributeName = new("attribute_name");
     private static readonly StringName PropValueToChange = new("value_to_change");
     private static readonly StringName PropAttributeChangeAmount = new("attribute_change_amount");
     private static readonly StringName PropIsLocked = new("is_locked");
     private static readonly StringName PropValueCurrent = new("value_current");
     private static readonly StringName PropValueMax = new("value_max");
-    private static readonly StringName PropIsDead = new("is_dead");
     private static readonly StringName PropIsCarrying = new("is_carrying");
     private static readonly StringName PropIsChangingWieldables = new("is_changing_wieldables");
     private static readonly StringName PropEquippedWieldableNode = new("equipped_wieldable_node");
@@ -49,7 +46,7 @@ public partial class DrinkAction : Node
 
     public bool IsActive { get; private set; }
 
-    private Node? _player;
+    private CogitoPlayer? _player;
     private GodotObject? _playerInventory;
     private GodotObject? _inventory;
     private GodotObject? _sourceOwner;
@@ -156,7 +153,7 @@ public partial class DrinkAction : Node
         _item = item;
         _inventory = inventory;
         _sourceOwner = inventory.Get(PropOwner).AsGodotObject();
-        _playerInventory = _player?.Get(PropInventoryData).AsGodotObject();
+        _playerInventory = _player?.inventory_data;
         _slot = slot;
         _view = view;
         IsActive = true;
@@ -197,7 +194,7 @@ public partial class DrinkAction : Node
 
     private bool ContextIsValid()
     {
-        if (!IsAlive() || _player is null || _player.Get(PropInventoryData).AsGodotObject() != _playerInventory)
+        if (!IsAlive() || _player is null || _player.inventory_data != _playerInventory)
             return false;
 
         if (_inventory is null || !IsInstanceValid(_inventory) || _slot is null || !IsInstanceValid(_slot))
@@ -216,7 +213,7 @@ public partial class DrinkAction : Node
 
         if (invOwner == _player)
         {
-            GodotObject? equipment = _player.Get(PropEquipment).AsGodotObject();
+            GodotObject? equipment = _player.equipment;
             if (equipment is not null)
             {
                 GodotObject? backpack = equipment.Call(MethodGetEquipped, BackpackSlot).AsGodotObject();
@@ -239,7 +236,7 @@ public partial class DrinkAction : Node
         if (_player is null)
             return false;
 
-        Godot.Collections.Dictionary attributes = _player.Get(PropPlayerAttributes).AsGodotDictionary();
+        Godot.Collections.Dictionary attributes = _player.player_attributes;
         Variant attrName = item.Get(PropAttributeName);
         if (!attributes.TryGetValue(attrName, out Variant attrVar))
             return false;
@@ -265,7 +262,7 @@ public partial class DrinkAction : Node
             || !IsInstanceValid(_player)
             || !_player.IsInsideTree()
             || _player.IsQueuedForDeletion()
-            || VariantToBool(_player.Get(PropIsDead), false))
+            || _player.is_dead)
         {
             return false;
         }
@@ -306,7 +303,7 @@ public partial class DrinkAction : Node
 
     private void ResolveReferences()
     {
-        _player ??= GetParent();
+        _player ??= GetParent() as CogitoPlayer;
         if (_player is not null)
         {
             Camera ??= _player.GetNodeOrNull<Camera3D>("Body/Neck/Head/Eyes/Camera");

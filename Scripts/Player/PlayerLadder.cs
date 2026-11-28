@@ -14,20 +14,7 @@ public partial class PlayerLadder : Node
     private static readonly StringName ActionSprint = new("sprint");
     private static readonly StringName ActionJump = new("jump");
 
-    private static readonly StringName PropIsMovementPaused = new("is_movement_paused");
-    private static readonly StringName PropCanSprintOnLadder = new("CAN_SPRINT_ON_LADDER");
-    private static readonly StringName PropLadderSpeed = new("LADDER_SPEED");
-    private static readonly StringName PropLadderSprintSpeed = new("LADDER_SPRINT_SPEED");
-    private static readonly StringName PropLadderCooldown = new("LADDER_COOLDOWN");
-    private static readonly StringName PropJumpVelocity = new("JUMP_VELOCITY");
-    private static readonly StringName PropStaminaAttribute = new("stamina_attribute");
     private static readonly StringName PropValueCurrent = new("value_current");
-    private static readonly StringName PropJoystickHEvent = new("joystick_h_event");
-    private static readonly StringName PropJoystickVEvent = new("joystick_v_event");
-    private static readonly StringName PropJoyDeadzone = new("JOY_DEADZONE");
-    private static readonly StringName PropJoyHSens = new("JOY_H_SENS");
-    private static readonly StringName PropJoyVSens = new("JOY_V_SENS");
-    private static readonly StringName PropInvertYAxis = new("INVERT_Y_AXIS");
 
     [Export] public Node3D? BodyNode { get; set; }
     [Export] public Camera3D? CameraNode { get; set; }
@@ -37,7 +24,7 @@ public partial class PlayerLadder : Node
     public bool OnLadder { get; set; }
     public bool LadderOnCooldown { get; set; }
 
-    private CharacterBody3D? _player;
+    private CogitoPlayer? _player;
 
     public override void _Ready()
     {
@@ -64,7 +51,7 @@ public partial class PlayerLadder : Node
             if (offset.Dot(ladderDir) < -0.1f)
                 _player.GlobalTranslate(ladderDir * offset.Length() / 4.0f);
 
-            SceneTreeTimer timer = GetTree().CreateTimer(GetPlayerFloat(PropLadderCooldown, 0.5f));
+            SceneTreeTimer timer = GetTree().CreateTimer(_player.LADDER_COOLDOWN);
             timer.Timeout += ClearCooldown;
             LadderOnCooldown = true;
             OnLadder = true;
@@ -77,19 +64,19 @@ public partial class PlayerLadder : Node
         if (_player is null || BodyNode is null || CameraNode is null || MovementNode is null)
             return;
 
-        bool isMovementPaused = GetPlayerBool(PropIsMovementPaused, false);
+        bool isMovementPaused = _player.is_movement_paused;
         Vector2 inputDir = !isMovementPaused
             ? Input.GetVector(ActionLeft, ActionRight, ActionForward, ActionBack)
             : Vector2.Zero;
 
-        float ladderSpeed = GetPlayerFloat(PropLadderSpeed, 2.0f);
-        bool canSprintOnLadder = GetPlayerBool(PropCanSprintOnLadder, false);
+        float ladderSpeed = _player.LADDER_SPEED;
+        bool canSprintOnLadder = _player.CAN_SPRINT_ON_LADDER;
         if (canSprintOnLadder && Input.IsActionPressed(ActionSprint) && inputDir.LengthSquared() > 0.1f)
         {
             MovementNode.IsSprinting = true;
-            GodotObject? staminaAttr = _player.Get(PropStaminaAttribute).AsGodotObject();
+            GodotObject? staminaAttr = _player.stamina_attribute;
             if (staminaAttr is not null && VariantToFloat(staminaAttr.Get(PropValueCurrent), 0.0f) > 0.0f)
-                ladderSpeed = GetPlayerFloat(PropLadderSprintSpeed, 3.3f);
+                ladderSpeed = _player.LADDER_SPRINT_SPEED;
         }
         else
         {
@@ -101,12 +88,12 @@ public partial class PlayerLadder : Node
         if (!isMovementPaused && LookNode is not null)
         {
             LookNode.ApplyGamepadLook(
-                _player.Get(PropJoystickHEvent).AsGodotObject() as InputEventJoypadMotion,
-                _player.Get(PropJoystickVEvent).AsGodotObject() as InputEventJoypadMotion,
-                GetPlayerFloat(PropJoyDeadzone, 0.25f),
-                GetPlayerFloat(PropJoyHSens, 2.0f),
-                GetPlayerFloat(PropJoyVSens, 2.0f),
-                GetPlayerBool(PropInvertYAxis, true));
+                _player.joystick_h_event,
+                _player.joystick_v_event,
+                _player.JOY_DEADZONE,
+                _player.JOY_H_SENS,
+                _player.JOY_V_SENS,
+                _player.INVERT_Y_AXIS);
         }
 
         Basis lookVector = CameraNode.GetCameraTransform().Basis;
@@ -118,7 +105,7 @@ public partial class PlayerLadder : Node
 
         if (jump)
         {
-            float jumpVel = GetPlayerFloat(PropJumpVelocity, 4.5f) * LadderJumpScale;
+            float jumpVel = _player.JUMP_VELOCITY * LadderJumpScale;
             MovementNode.MainVelocity += lookVector * new Vector3(jumpVel, jumpVel, jumpVel);
         }
 
@@ -127,21 +114,6 @@ public partial class PlayerLadder : Node
 
         if (_player.IsOnFloor() && !LadderOnCooldown)
             OnLadder = false;
-    }
-
-    private float GetPlayerFloat(StringName prop, float fallback)
-    {
-        if (_player is null)
-            return fallback;
-        return VariantToFloat(_player.Get(prop), fallback);
-    }
-
-    private bool GetPlayerBool(StringName prop, bool fallback)
-    {
-        if (_player is null)
-            return fallback;
-        Variant value = _player.Get(prop);
-        return value.VariantType == Variant.Type.Bool ? value.AsBool() : fallback;
     }
 
     private static float VariantToFloat(Variant value, float fallback)
@@ -156,7 +128,7 @@ public partial class PlayerLadder : Node
 
     private void ResolveNodes()
     {
-        _player ??= GetParent() as CharacterBody3D;
+        _player ??= GetParent() as CogitoPlayer;
         if (_player is null)
             return;
 
