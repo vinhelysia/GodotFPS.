@@ -28,9 +28,6 @@ MenuTemplateManager="*res://Scene/UI/Menus/Nodes/menu_template_manager.tscn"
 InputHelper="*res://addons/input_helper/input_helper.gd"
 Audio="*res://addons/quick_audio/Audio.gd"
 InputRouter="*res://Scripts/Core/input_router.gd"
-MCPScreenshot="*res://addons/godot_mcp/mcp_screenshot_service.gd"
-MCPInputService="*res://addons/godot_mcp/mcp_input_service.gd"
-MCPGameInspector="*res://addons/godot_mcp/mcp_game_inspector_service.gd"
 
 [display]
 
