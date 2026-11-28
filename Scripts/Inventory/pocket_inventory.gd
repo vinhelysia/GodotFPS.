@@ -33,16 +33,7 @@ func _get_backpack_contents() -> CogitoInventory:
 func use_slot_data(index: int):
 	# Check if index is a sentinel value
 	if index < 0:
-		var matched_slot_id: StringName = &""
-		# We look up CogitoEquipment via class name or load it
-		var cogito_equipment_script = load("res://Scripts/Inventory/cogito_equipment.gd")
-		if cogito_equipment_script:
-			var origins = cogito_equipment_script.EQUIPMENT_ORIGIN
-			for slot_id in origins:
-				if origins[slot_id] == index:
-					matched_slot_id = slot_id
-					break
-		
+		var matched_slot_id: StringName = CogitoEquipment._get_equipment_rules().call("resolve_slot_id_by_origin", index)
 		if matched_slot_id != &"":
 			var player_equip := _get_equipment()
 			if player_equip:

@@ -57,7 +57,7 @@ func _exercise_save_flow() -> void:
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
 	var quickslots := hud.inventory_interface.quick_slots as CogitoQuickslots
 	_check_quickslot_owner(quickslots, player)
-	var primary_quickslot := quickslots.quickslot_containers[0]
+	var primary_quickslot: CogitoQuickslotContainer = quickslots.quickslot_containers[0]
 	_check(player.equipment.unequip(&"primary_1") == weapon_slot and player.inventory_data.assigned_quickslots[0] == null
 		and primary_quickslot.inventory_slot_reference == null, "Unequipping clears the primary quickslot in data and HUD")
 	_check(player.equipment.equip(&"primary_1", weapon_slot) == null

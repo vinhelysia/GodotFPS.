@@ -25,7 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://0j3gwj62g2eb" path="res://Scene/Components/UI/UI_HintComponent.tscn" id="17_bidre"]
 [ext_resource type="PackedScene" uid="uid://b1lnep4d7uqq3" path="res://Scene/Components/UI/UI_AttributeDisplay.tscn" id="20_3jei3"]
 [ext_resource type="PackedScene" uid="uid://d2dt6mcv83j64" path="res://Scene/Components/UI/UI_AttributeComponent.tscn" id="20_lscav"]
-[ext_resource type="Script" uid="uid://b7ro3ulh4hp5j" path="res://Scripts/Inventory/CogitoQuickSlots.gd" id="20_xe82q"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CogitoQuickslots.cs" id="20_xe82q"]
 [ext_resource type="PackedScene" uid="uid://cd3f50eloxr7h" path="res://Scene/UI/Inventory/CogitoQuickslotContainer.tscn" id="21_q2hxa"]
 [ext_resource type="PackedScene" uid="uid://dygtu0wos4337" path="res://Scene/UI/Menus/death_screen.tscn" id="23_4avie"]
 [ext_resource type="Script" uid="uid://c656a651xkd0c" path="res://Scripts/UI/Menus/tab_menu.gd" id="24_3jei3"]
