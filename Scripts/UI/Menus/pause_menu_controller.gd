@@ -21,9 +21,9 @@ var is_pausemenu_open : bool:
 	set(value):
 		is_pausemenu_open = value
 		if is_pausemenu_open:
-			InputRouter.push(_route_pause_input)
+			InputRouter.Push(_route_pause_input, Callable())
 		else:
-			InputRouter.remove(_route_pause_input)
+			InputRouter.Remove(_route_pause_input)
 
 @onready var resume_game_button: Button = %ResumeGameButton
 @onready var save_button: CogitoUiButton = %SaveButton

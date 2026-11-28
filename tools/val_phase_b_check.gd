@@ -53,7 +53,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.set_physics_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -98,7 +98,7 @@ func _on_gun_anim_started(anim_name: StringName) -> void:
 
 
 func _equip_fresh_val(with_mag: bool = true, rounds: int = 20, mag_path: String = VAL_MAG_20_PATH, ammo_path: String = VAL_SP5_AMMO_PATH) -> CogitoFirearm:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	if pic.equipped_wieldable_item != null and pic.equipped_wieldable_item.is_being_wielded:
 		pic.equipped_wieldable_item.put_away()
 		await _settle()
@@ -336,7 +336,7 @@ func _check_trigger_and_finger_curl(gun: Node) -> void:
 	var rest_trigger_x: float = trig_node.rotation_degrees.x
 	var rest_d22: Quaternion = skel.get_bone_pose_rotation(d22)
 
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	gun._fire_cooldown = 0.0
 	gun.action_primary(item, false)
 	await get_tree().create_timer(0.09).timeout
@@ -362,7 +362,7 @@ func _check_fire_auto_burst_and_no_bolt_lock(gun: Node) -> void:
 	gun._mechanics.reconstruct_from_total(6)
 	gun._commit_mechanics_to_item()
 	var start_total: int = gun._mechanics.get_loaded_total()
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	var bolt := gun.get_node(gun.fire_part_node) as Node3D
 
 	_last_started_clip = &""
@@ -393,7 +393,7 @@ func _check_fire_auto_burst_and_no_bolt_lock(gun: Node) -> void:
 
 
 func _check_dry_fire_and_selector(gun: Node) -> void:
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	_last_started_clip = &""
 	gun._fire_cooldown = 0.0
 	gun.action_primary(item, false)
@@ -489,7 +489,7 @@ func _check_reload_variants() -> void:
 
 
 func _check_player_reload_handler_and_visuals() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var expected_30_mesh := (load(VAL_MAG_30_PATH) as AttachmentItemPD).magazine_mesh
 
 	# 1. Empty 20-rd ready pose shows EmptyMagazine, caliber lookup counts SP-5,
@@ -624,7 +624,7 @@ func _check_manual_rack_patrol_and_ads() -> void:
 	var gun := await _equip_fresh_val(true, 4)
 	gun._mechanics.reconstruct_from_total(4)
 	gun._commit_mechanics_to_item()
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 
 	# Manual bolt rack via weapon_chamber input action helper
 	_check(InputMap.has_action("weapon_chamber"), "InputMap defines 'weapon_chamber' action")
@@ -691,7 +691,7 @@ func _give_loose_ammo(ammo_path: String, qty: int) -> void:
 
 
 func _clear_pockets() -> void:
-	var inv := player.inventory_data
+	var inv: CogitoInventory = player.inventory_data
 	for i in inv.inventory_slots.size():
 		inv.inventory_slots[i] = null
 	inv.inventory_updated.emit(inv)
@@ -776,7 +776,7 @@ func _point_to_tri_sq(p: Vector3, a: Vector3, b: Vector3, c: Vector3) -> float:
 func _settle() -> void:
 	for _frame in 180:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun = pic.equipped_wieldable_node
 		var wield_busy: bool = is_instance_valid(gun) and gun.get("_wield_tween") != null and gun._wield_tween.is_running()
 		var anim_busy: bool = is_instance_valid(gun) and gun.animation_player != null and gun.animation_player.is_playing()

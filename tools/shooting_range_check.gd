@@ -10,7 +10,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.set_physics_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -20,7 +20,7 @@ func _ready() -> void:
 	_check(player.inventory_data != load("res://Scripts/Inventory/PlayerPockets.tres"), "Fresh pockets")
 	_check(quickslots.inventory_reference == player.inventory_data, "Quickslots bound to practice pockets")
 	for i in WEAPONS.size():
-		var slot := player.equipment.get_equipped(WEAPONS[i][0])
+		var slot: InventorySlotPD = player.equipment.get_equipped(WEAPONS[i][0])
 		_check(slot != null and slot.inventory_item != load(WEAPONS[i][1]), "Isolated weapon %d" % i)
 		_check(player.inventory_data.assigned_quickslots[i] == slot, "Equipment quickslot %d" % i)
 	for path: String in AMMO:
@@ -78,7 +78,7 @@ func _ready() -> void:
 func _settle() -> void:
 	for frame in 160:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun = pic.equipped_wieldable_node
 		if not pic.is_changing_wieldables and is_instance_valid(gun) and not gun.animation_player.is_playing():
 			return

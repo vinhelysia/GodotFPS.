@@ -56,7 +56,7 @@ func _find_pick(player: CogitoPlayer) -> Dictionary:
 	var item := required_lockpick_item if required_lockpick_item != null else door.lockpick
 	if item == null:
 		return {}
-	var backpack := player.equipment.get_backpack_contents() if player.equipment != null else null
+	var backpack: CogitoInventory = player.equipment.get_backpack_contents() if player.equipment != null else null
 	for inventory: CogitoInventory in [player.inventory_data, backpack]:
 		if inventory == null:
 			continue

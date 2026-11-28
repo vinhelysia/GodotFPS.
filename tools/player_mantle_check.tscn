@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/player_mantle_check.gd" id="1_check"]
+[ext_resource type="PackedScene" path="res://Scene/Player/cogito_player.tscn" id="2_player"]
+
+[node name="PlayerMantleCheck" type="Node3D"]
+script = ExtResource("1_check")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.83, 0)

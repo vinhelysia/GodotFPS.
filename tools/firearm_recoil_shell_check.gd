@@ -11,7 +11,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.get_node("Body/Neck/Head/Wieldables").set_process(false)
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	interaction.set_process_input(false)
 	interaction.set_process_unhandled_input(false)
 
@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 func _check_weapon(path: String) -> void:
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	var item := InventorySlotPD.clone_wieldable_item(load(path) as WieldableItemPD)
 	item.player_interaction_component = interaction
 	item.take_out()

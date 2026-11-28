@@ -46,9 +46,9 @@ var is_inventory_open : bool:
 	set(value):
 		is_inventory_open = value
 		if is_inventory_open:
-			InputRouter.push(_route_inventory_input)
+			InputRouter.Push(_route_inventory_input, Callable())
 		else:
-			InputRouter.remove(_route_inventory_input)
+			InputRouter.Remove(_route_inventory_input)
 		inventory_open.emit(is_inventory_open)
 var grabbed_slot_data: InventorySlotPD:
 	set(value):

@@ -15,7 +15,7 @@ func _ready() -> void:
 	player.set_process_input(false)
 	player.set_physics_process(false)
 	player.get_node("Body/Neck/Head/Wieldables").set_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -268,7 +268,7 @@ func _check_camera_limits(gun: CogitoFirearm) -> void:
 func _settle() -> void:
 	for i in 160:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		if not pic.is_changing_wieldables and is_instance_valid(pic.equipped_wieldable_node) \
 				and not pic.equipped_wieldable_node.animation_player.is_playing():
 			return

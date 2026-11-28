@@ -81,7 +81,7 @@ func _check_ui_and_fire() -> void:
 	ui._on_equipment_slot_pressed(panel._equipment, &"mount/optic", "inventory_move_item")
 	_check(ui.grabbed_slot_data == null and pilot_item.get_part("mount/optic") != null, "UI child reattach succeeds")
 	# Full-inventory quick-detach must roll back using the real inventory owner.
-	var inventory := player.inventory_data
+	var inventory: CogitoInventory = player.inventory_data
 	var original_slots := inventory.inventory_slots.duplicate()
 	for slot in original_slots:
 		if slot != null:
@@ -105,7 +105,7 @@ func _check_ui_and_fire() -> void:
 	var interlock := pilot_item.detach_part("muzzle")
 	pilot_item.use(player)
 	await _settle()
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var before := pilot_item.charge_current
 	pic.attempt_action_primary(false)
 	await get_tree().create_timer(0.2).timeout
@@ -179,7 +179,7 @@ func _check_ui_and_fire() -> void:
 func _settle() -> void:
 	for frame in 160:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun: Node = pic.equipped_wieldable_node
 		if not pic.is_changing_wieldables and (gun == null or not gun.animation_player.is_playing()):
 			return

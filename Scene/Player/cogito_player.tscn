@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://kicjwmh02uwf"]
 
-[ext_resource type="Script" uid="uid://dyitnpyhwiqx7" path="res://Scripts/Player/cogito_player.gd" id="1_87we8"]
+[ext_resource type="Script" path="res://Scripts/Player/CogitoPlayer.cs" id="1_87we8"]
 [ext_resource type="Resource" path="res://Scripts/Inventory/PlayerPockets.tres" id="2_iyhv4"]
 [ext_resource type="AudioStream" uid="uid://ba8gpptnnapyh" path="res://Assets/SFX/Kenney/cloth2.ogg" id="3_7ds3n"]
 [ext_resource type="AudioStream" uid="uid://b7wmxwvtbpfu1" path="res://Assets/SFX/537275__laughingfish78__dirt-sliding.ogg" id="4_1i2kv"]
@@ -31,11 +31,16 @@
 [ext_resource type="PackedScene" uid="uid://bnlt0es031dsf" path="res://Scene/Components/AutoConsumes/HealthAutoConsume.tscn" id="32_s725a"]
 [ext_resource type="PackedScene" uid="uid://txkg0abvpsj7" path="res://Scene/Components/AutoConsumes/StaminaAutoConsume.tscn" id="35_wx2rv"]
 [ext_resource type="Script" uid="uid://dw0bupxm1mn0q" path="res://Scripts/Weapons/weapon_recoil.gd" id="36_recoil"]
-[ext_resource type="Script" uid="uid://bvma48wp2tabr" path="res://Scripts/Player/player_lean.gd" id="37_lean"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLean.cs" id="37_lean"]
 [ext_resource type="Texture2D" uid="uid://b5fiiscvfbsnl" path="res://Assets/UI/Icons/hunger.svg" id="38_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://vdhrlip0hf4n" path="res://Assets/UI/Icons/thirst.svg" id="39_thirst_icon"]
-[ext_resource type="Script" uid="uid://vpmwgs54qb7q" path="res://Scripts/Player/drink_action.gd" id="40_drink"]
-[ext_resource type="Script" path="res://Scripts/Player/player_ledge_climb.gd" id="41_ledge"]
+[ext_resource type="Script" path="res://Scripts/Player/DrinkAction.cs" id="40_drink"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLedgeClimb.cs" id="41_ledge"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLook.cs" id="42_look"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerMovement.cs" id="43_movement"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerStairStep.cs" id="44_stairs"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLadder.cs" id="45_ladder"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerSeat.cs" id="46_seat"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -127,10 +132,10 @@ disabled = true
 enabled = false
 shape = SubResource("BoxShape3D_8vem4")
 
-[node name="PlayerLedgeClimb" type="Node" parent="." node_paths=PackedStringArray("clearance_cast", "standing_shape")]
+[node name="PlayerLedgeClimb" type="Node" parent="." node_paths=PackedStringArray("ClearanceCast", "StandingShape")]
 script = ExtResource("41_ledge")
-clearance_cast = NodePath("../LedgeClimbingShapeCast")
-standing_shape = NodePath("../StandingCollisionShape")
+ClearanceCast = NodePath("../LedgeClimbingShapeCast")
+StandingShape = NodePath("../StandingCollisionShape")
 
 [node name="StaircheckRayCast3D" type="RayCast3D" parent="." unique_id=1704556019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
@@ -207,6 +212,46 @@ one_shot = true
 [node name="PlayerLean" type="Node" parent="." unique_id=1186405643]
 script = ExtResource("37_lean")
 
+[node name="PlayerLook" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "NeckNode", "HeadNode", "EyesNode")]
+script = ExtResource("42_look")
+BodyNode = NodePath("../Body")
+NeckNode = NodePath("../Body/Neck")
+HeadNode = NodePath("../Body/Neck/Head")
+EyesNode = NodePath("../Body/Neck/Head/Eyes")
+
+[node name="PlayerMovement" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "HeadNode", "EyesNode", "AnimationPlayerNode", "StandingCollisionShape", "CrouchingCollisionShape", "CrouchRayCast", "SlidingTimer", "JumpTimer", "FootstepPlayer")]
+script = ExtResource("43_movement")
+BodyNode = NodePath("../Body")
+HeadNode = NodePath("../Body/Neck/Head")
+EyesNode = NodePath("../Body/Neck/Head/Eyes")
+AnimationPlayerNode = NodePath("../Body/Neck/Head/Eyes/AnimationPlayer")
+StandingCollisionShape = NodePath("../StandingCollisionShape")
+CrouchingCollisionShape = NodePath("../CrouchingCollisionShape")
+CrouchRayCast = NodePath("../CrouchRayCast")
+SlidingTimer = NodePath("../SlidingTimer")
+JumpTimer = NodePath("../JumpCooldownTimer")
+FootstepPlayer = NodePath("../FootstepPlayer")
+
+[node name="PlayerStairStep" type="Node" parent="." node_paths=PackedStringArray("HeadNode", "MovementNode")]
+script = ExtResource("44_stairs")
+HeadNode = NodePath("../Body/Neck/Head")
+MovementNode = NodePath("../PlayerMovement")
+
+[node name="PlayerLadder" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "CameraNode", "LookNode", "MovementNode")]
+script = ExtResource("45_ladder")
+BodyNode = NodePath("../Body")
+CameraNode = NodePath("../Body/Neck/Head/Eyes/Camera")
+LookNode = NodePath("../PlayerLook")
+MovementNode = NodePath("../PlayerMovement")
+
+[node name="PlayerSeat" type="Node" parent="." node_paths=PackedStringArray("NeckNode", "StandingCollisionShape", "CrouchingCollisionShape", "NavigationAgent", "LookNode")]
+script = ExtResource("46_seat")
+NeckNode = NodePath("../Body/Neck")
+StandingCollisionShape = NodePath("../StandingCollisionShape")
+CrouchingCollisionShape = NodePath("../CrouchingCollisionShape")
+NavigationAgent = NodePath("../NavigationAgent3D")
+LookNode = NodePath("../PlayerLook")
+
 [node name="PlayerInteractionComponent" parent="." unique_id=1376914453 node_paths=PackedStringArray("interaction_raycast", "carryable_position", "stamina_attribute", "wieldable_container", "consumable_action") instance=ExtResource("20_4f25o")]
 interaction_raycast = NodePath("../Body/Neck/Head/Eyes/Camera/InteractionRaycast")
 carryable_position = NodePath("../Body/Neck/Head/Eyes/Camera/CarryablePosition")
@@ -214,10 +259,10 @@ stamina_attribute = NodePath("../StaminaAttribute")
 wieldable_container = NodePath("../Body/Neck/Head/Wieldables")
 consumable_action = NodePath("../DrinkAction")
 
-[node name="DrinkAction" type="Node" parent="." unique_id=1612641194 node_paths=PackedStringArray("camera", "interaction_component")]
+[node name="DrinkAction" type="Node" parent="." unique_id=1612641194 node_paths=PackedStringArray("Camera", "InteractionComponent")]
 script = ExtResource("40_drink")
-camera = NodePath("../Body/Neck/Head/Eyes/Camera")
-interaction_component = NodePath("../PlayerInteractionComponent")
+Camera = NodePath("../Body/Neck/Head/Eyes/Camera")
+InteractionComponent = NodePath("../PlayerInteractionComponent")
 
 [node name="GUI" type="Control" parent="." unique_id=947008994]
 layout_mode = 3
@@ -266,6 +311,6 @@ _player_interaction_component = NodePath("../PlayerInteractionComponent")
 
 [connection signal="mouse_movement" from="." to="Body/Neck/Head/Wieldables" method="sway"]
 [connection signal="player_state_loaded" from="." to="." method="_on_player_state_loaded"]
-[connection signal="interactable_seen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
-[connection signal="interactable_unseen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
+[connection signal="InteractableSeen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
+[connection signal="InteractableUnseen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
 [connection signal="timeout" from="SlidingTimer" to="." method="_on_sliding_timer_timeout"]

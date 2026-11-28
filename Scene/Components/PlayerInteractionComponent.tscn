@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dy3tudla5p2nc"]
 
 [ext_resource type="Script" uid="uid://b8mj1lg1wruus" path="res://Scripts/Player/PlayerInteractionComponent.gd" id="1_8fdwf"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerInteractionActions.cs" id="2_actions"]
 
 [node name="PlayerInteractionComponent" type="Node3D" unique_id=132907038]
 script = ExtResource("1_8fdwf")
@@ -8,3 +9,6 @@ script = ExtResource("1_8fdwf")
 [node name="Timer" type="Timer" parent="." unique_id=1543713911]
 wait_time = 0.4
 one_shot = true
+
+[node name="Actions" type="Node" parent="."]
+script = ExtResource("2_actions")

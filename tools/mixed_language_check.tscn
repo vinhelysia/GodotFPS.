@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/mixed_language_check.gd" id="1_check"]
+[ext_resource type="Script" path="res://tools/MixedLanguageProbe.cs" id="2_probe"]
+
+[node name="MixedLanguageCheck" type="Node"]
+script = ExtResource("1_check")
+
+[node name="MixedLanguageProbe" type="Node" parent="."]
+script = ExtResource("2_probe")
+Factor = 7

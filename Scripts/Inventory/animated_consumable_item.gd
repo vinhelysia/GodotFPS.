@@ -11,9 +11,13 @@ func begin_inventory_use(inventory: CogitoInventory, slot: InventorySlotPD, targ
 	if not is_instance_valid(target) or not (target is CogitoPlayer):
 		return false
 	var action := target.get_node_or_null("DrinkAction")
-	if action == null or not action.has_method("begin"):
+	if action == null:
 		return false
-	return action.begin(self, inventory, slot)
+	if action.has_method(&"Begin"):
+		return action.call(&"Begin", self, inventory, slot)
+	if action.has_method("begin"):
+		return action.begin(self, inventory, slot)
+	return false
 
 
 func use(_target) -> bool:

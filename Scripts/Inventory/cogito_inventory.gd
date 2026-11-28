@@ -29,6 +29,17 @@ var owner : Node:
 @export var first_slot : InventorySlotPD
 
 
+const _GRID_RULES_SCRIPT := preload("res://Scripts/Inventory/InventoryGridRules.cs")
+
+static var _grid_rules: RefCounted = null
+
+
+static func _get_grid_rules() -> RefCounted:
+	if _grid_rules == null:
+		_grid_rules = _GRID_RULES_SCRIPT.new()
+	return _grid_rules
+
+
 func _init():
 	if inventory_slots.size() > 0:
 		first_slot = inventory_slots[0]
@@ -88,18 +99,7 @@ func on_slot_button_pressed(index: int, action: String):
 
 
 func null_out_slots(slot_data):
-	if not slot_data:
-		return
-	# Equipment/quickslot sentinels use negative origin_index — never wipe the grid with those.
-	if slot_data.origin_index < 0:
-		return
-	var size = slot_data.get_effective_size() if grid else Vector2i(1,1)
-	for x in size.x:
-		for y in size.y:
-			var idx: int = slot_data.origin_index + x + (y * inventory_size.x)
-			if idx < 0 or idx >= inventory_slots.size():
-				continue
-			inventory_slots[idx] = null
+	_get_grid_rules().call("null_out_slots", self, slot_data)
 
 
 # Returns slot data without actually changing the slot
@@ -417,39 +417,7 @@ func drop_single_slot_data(grabbed_slot_data: InventorySlotPD, index: int) -> In
 ## Preview the freed target and complete output without touching live slot data,
 ## emitting pickup signals or equipping preview items. Native fit rules still apply.
 func _can_place_combined_result(result: InventorySlotPD, target: InventorySlotPD) -> bool:
-	if result.inventory_item == null or result.quantity <= 0:
-		return false
-	var preview := duplicate(false) as CogitoInventory
-	preview.inventory_slots = inventory_slots.duplicate()
-	# PocketInventory.can_pick_up_slot_data needs game context to see empty
-	# equipment/backpack slots. Assigning the same host is a no-op for live
-	# contents because their owner is already this host.
-	preview.owner = owner
-	preview.null_out_slots(target)
-	if not result.can_stack():
-		return preview.can_pick_up_slot_data(result)
-	if result.inventory_item.stack_size <= 0:
-		return false
-	var remaining := result.quantity
-	var seen: Array[InventorySlotPD] = []
-	for slot in preview.inventory_slots:
-		if slot == null or slot.inventory_item == null or seen.has(slot):
-			continue
-		seen.append(slot)
-		if slot.can_stack() and slot.is_same_item(result):
-			remaining -= maxi(0, slot.inventory_item.stack_size - slot.quantity)
-			if remaining <= 0:
-				return true
-	for index in preview.inventory_slots.size():
-		if preview.inventory_slots[index] == null and preview.is_enough_space(result, index, true):
-			var placed := result.duplicate() as InventorySlotPD
-			placed.origin_index = index
-			preview.inventory_slots[index] = placed
-			preview.add_adjacent_slots(index)
-			remaining -= result.inventory_item.stack_size
-			if remaining <= 0:
-				return true
-	return false
+	return _get_grid_rules().call("can_place_combined_result", self, result, target)
 
 
 func pick_up_slot_data(slot_data: InventorySlotPD) -> bool:
@@ -598,76 +566,16 @@ func force_inventory_update():
 
 
 func add_adjacent_slots(index: int):
-	if not grid:
-		return
-	if index < 0 or index >= inventory_slots.size():
-		return
-	var slot = inventory_slots[index]
-	if slot == null:
-		return
-	var size = slot.get_effective_size()
-	for x in size.x:
-		for y in size.y:
-			var idx: int = index + x + (y * inventory_size.x)
-			if idx < 0 or idx >= inventory_slots.size():
-				continue
-			inventory_slots[idx] = slot
+	_get_grid_rules().call("add_adjacent_slots", self, index)
 
 
 # check if an item either has free slots to occupy or can swap one item out
 func is_enough_space(grabbed_slot_data: InventorySlotPD, to_place_index: int, pickup: bool) -> bool:
-	var swap_origin = -1
-	if grabbed_slot_data == null or inventory_size.x <= 0:
-		return false
-	if grabbed_slot_data.has_ambiguous_container_quantity():
-		return false
-	# A bag cannot go inside another bag.
-	if is_container_contents and grabbed_slot_data.is_container():
-		return false
-	if to_place_index < 0 or to_place_index >= inventory_slots.size():
-		return false
-	var size = grabbed_slot_data.get_effective_size() if grid else Vector2i(1,1)
-	if size.x <= 0 or size.y <= 0:
-		return false
-	# check outside of y bounds
-	if (to_place_index + (size.x-1) + ((size.y-1)*inventory_size.x)) >= inventory_slots.size():
-		return false
-	var right_edge: int = to_place_index + size.x-1
-	# check row does not shift
-	if (int(to_place_index / inventory_size.x) != int(right_edge / inventory_size.x)):
-		return false
-	for x in size.x:
-		for y in size.y:
-			var idx: int = to_place_index + x + (y*inventory_size.x)
-			if idx < 0 or idx >= inventory_slots.size():
-				return false
-			var adj_item = inventory_slots[idx]
-			if not adj_item:
-				continue
-			elif pickup: # if picking up an item, swap logic should not be invoked
-				return false
-			elif swap_origin == -1 and adj_item.origin_index != -1:
-				swap_origin = adj_item.origin_index	
-			elif adj_item.origin_index != swap_origin and adj_item.origin_index != -1:
-				return false
-	return true
+	return _get_grid_rules().call("is_enough_space", self, grabbed_slot_data, to_place_index, pickup)
 
 
 func get_item_to_swap(grabbed_slot_data: InventorySlotPD, to_place_index: int) -> InventorySlotPD:
-	if grabbed_slot_data == null or to_place_index < 0 or to_place_index >= inventory_slots.size():
-		return null
-	var size = grabbed_slot_data.get_effective_size() if grid else Vector2i(1,1)
-	for x in size.x:
-		for y in size.y:
-			var idx: int = to_place_index + x + (y*inventory_size.x)
-			if idx < 0 or idx >= inventory_slots.size():
-				continue
-			var adj_item = inventory_slots[idx]
-			if not adj_item:
-				continue
-			if adj_item.origin_index != -1:
-				return adj_item
-	return null
+	return _get_grid_rules().call("get_item_to_swap", self, grabbed_slot_data, to_place_index) as InventorySlotPD
 
 
 ## Returns whether this inventory can take ANY part of the incoming slot. Partial
@@ -675,20 +583,7 @@ func get_item_to_swap(grabbed_slot_data: InventorySlotPD, to_place_index: int) -
 ## Callers that need the whole stack placed must use their own full-fit check
 ## (see _can_place_combined_result), and must keep the source remainder.
 func can_pick_up_slot_data(slot_data: InventorySlotPD) -> bool:
-	if not slot_data or not slot_data.inventory_item or slot_data.quantity <= 0:
-		return false
-	if slot_data.has_ambiguous_container_quantity():
-		return false
-	if is_container_contents and slot_data.is_container():
-		return false
-	# can_merge_with() is true while the target stack has room for at least one.
-	for index in inventory_slots.size():
-		if inventory_slots[index] and inventory_slots[index].can_merge_with(slot_data):
-			return true
-	for index in inventory_slots.size():
-		if not inventory_slots[index] and is_enough_space(slot_data, index, true):
-			return true
-	return false
+	return _get_grid_rules().call("can_pick_up_slot_data", self, slot_data)
 
 
 ## Deep copy used for save/gamestate snapshots. Each unique slot is cloned once,
