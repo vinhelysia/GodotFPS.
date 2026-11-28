@@ -92,7 +92,7 @@ func begin_view(player: CogitoPlayer, destination_name: String) -> bool:
 	panel.show_destination(destination_name)
 	screen_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	InputRouter.push(_route_terminal_input)
+	InputRouter.Push(_route_terminal_input, Callable())
 	_move_camera(view_pose.global_transform, view_fov, _finish_open)
 	return true
 
@@ -138,7 +138,7 @@ func _finish_close() -> void:
 
 
 func _restore_player_view() -> void:
-	InputRouter.remove(_route_terminal_input)
+	InputRouter.Remove(_route_terminal_input)
 	var root_viewport := get_viewport()
 	if root_viewport != null and is_instance_valid(_previous_camera) and _previous_camera.is_inside_tree():
 		var current_camera := root_viewport.get_camera_3d()

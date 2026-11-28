@@ -18,11 +18,11 @@ func _ready() -> void:
 	%CancelButton.pressed.connect(cancel)
 	_update_feedback(_angle.value)
 	_angle.grab_focus.call_deferred()
-	InputRouter.push(_route_input)
+	InputRouter.Push(_route_input, Callable())
 
 
 func _exit_tree() -> void:
-	InputRouter.remove(_route_input)
+	InputRouter.Remove(_route_input)
 
 
 func _route_input(event: InputEvent) -> void:
@@ -50,6 +50,6 @@ func _finish(result: Result) -> void:
 	if _finished:
 		return
 	_finished = true
-	InputRouter.remove(_route_input)
+	InputRouter.Remove(_route_input)
 	hide()
 	finished.emit(result)

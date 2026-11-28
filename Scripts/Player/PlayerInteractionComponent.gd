@@ -70,12 +70,12 @@ var can_cycle_quickslots: bool = true
 
 func _ready():
 	player = get_parent() as CogitoPlayer
-	InputRouter.input_observed.connect(_release_held_actions)
+	InputRouter.connect(&"InputObserved", _release_held_actions)
 	cycle_quickslots_interrupt_timer.connect("timeout", Callable(self, "_on_can_cycle_quickslots_timeout"))
 
 
 func _exit_tree() -> void:
-	InputRouter.input_observed.disconnect(_release_held_actions)
+	InputRouter.disconnect(&"InputObserved", _release_held_actions)
 
 
 func exclude_player(rid: RID):

@@ -224,8 +224,8 @@ var radius : float
 #endregion
 
 func _ready():
-	InputRouter.push(_route_gameplay_input, player_interaction_component.route_unhandled_input)
-	InputRouter.input_observed.connect(_cache_look_input)
+	InputRouter.Push(_route_gameplay_input, player_interaction_component.route_unhandled_input)
+	InputRouter.connect(&"InputObserved", _cache_look_input)
 	#Some Setup steps
 	CogitoSceneManager._current_player_node = self
 	if equipment == null:
@@ -395,8 +395,8 @@ func _notification(what: int) -> void:
 
 
 func _exit_tree() -> void:
-	InputRouter.remove(_route_gameplay_input)
-	InputRouter.input_observed.disconnect(_cache_look_input)
+	InputRouter.Remove(_route_gameplay_input)
+	InputRouter.disconnect(&"InputObserved", _cache_look_input)
 
 
 func _route_gameplay_input(event: InputEvent) -> void:
