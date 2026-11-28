@@ -47,7 +47,7 @@ func _ready() -> void:
 	await _ticks(40)
 	_record("walk")
 	_check(player.position.z < origin.z - 1.0 and player.is_on_floor(), "Production walk advances on floor")
-	var walk_speed := player.current_speed
+	var walk_speed: float = player.current_speed
 	Input.action_press("sprint")
 	await _ticks(30)
 	_record("sprint")
@@ -84,7 +84,7 @@ func _ready() -> void:
 	await _ticks(6)
 	_record("gamepad")
 	_check(absf(player.head.rotation.x) > 0.01 and absf(player.neck.rotation.y) < 0.001, "Injected gamepad look updates head; free-look exit transfers neck")
-	var pitch := player.head.rotation.x
+	var pitch: float = player.head.rotation.x
 	player.is_movement_paused = true
 	await _ticks(3)
 	_check(is_equal_approx(player.head.rotation.x, pitch), "Paused gamepad look does not change pitch")
@@ -299,7 +299,7 @@ func _check_special_movement_routes() -> void:
 	_check(seat.is_occupied and player.is_sitting, "Real CogitoSittable interaction enters seat through project signals")
 	player.last_velocity = Vector3(3, 4, 5)
 	player.main_velocity = Vector3.ZERO
-	var before_last := player.last_velocity
+	var before_last: Vector3 = player.last_velocity
 	await _ticks(3)
 	_check(player.global_position.is_equal_approx(sit.global_position) and player.last_velocity == before_last,
 		"Seated tick follows authored marker and exits before last_velocity write")

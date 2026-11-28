@@ -37,7 +37,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.set_physics_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -62,7 +62,7 @@ func _ready() -> void:
 
 
 func _equip_fresh_weapon(item_path: String) -> CogitoFirearm:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	if pic.equipped_wieldable_item != null and pic.equipped_wieldable_item.is_being_wielded:
 		pic.equipped_wieldable_item.put_away()
 		await _settle()
@@ -75,7 +75,7 @@ func _equip_fresh_weapon(item_path: String) -> CogitoFirearm:
 
 func _check_m700_spent_case_and_two_phase_bolt_cycle() -> void:
 	var gun := await _equip_fresh_weapon(M700_ITEM_PATH)
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	_check(gun != null and item != null, "M700 equips cleanly")
 	if gun == null or item == null:
 		return
@@ -124,7 +124,7 @@ func _check_m700_spent_case_and_two_phase_bolt_cycle() -> void:
 
 
 func _check_m700_unequip_mid_cycle_and_fire_closes_bolt() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 
@@ -182,7 +182,7 @@ func _check_m700_unequip_mid_cycle_and_fire_closes_bolt() -> void:
 
 
 func _check_m700_internal_round_by_round_and_interruption() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 	var bolt_res := gun.weapon_data as BoltAction_Resource
@@ -259,7 +259,7 @@ func _check_m700_internal_round_by_round_and_interruption() -> void:
 
 
 func _check_m700_live_round_extracted_to_inventory_and_persistence() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 	var bolt_res := gun.weapon_data as BoltAction_Resource
@@ -336,7 +336,7 @@ func _check_m700_live_round_extracted_to_inventory_and_persistence() -> void:
 
 
 func _check_m700_aics_detachable_mag_swap() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 	var bolt_res := gun.weapon_data as BoltAction_Resource
@@ -390,7 +390,7 @@ func _check_m700_aics_detachable_mag_swap() -> void:
 
 func _check_usp_slide_release_tactical_and_legacy() -> void:
 	var gun := await _equip_fresh_weapon(USP_ITEM_PATH)
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	_check(gun != null and item != null, "USP .45 ACP equips cleanly")
 	if gun == null or item == null:
 		return
@@ -505,7 +505,7 @@ func _get_projectiles() -> Array[Node]:
 func _settle() -> void:
 	for frame in 160:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun = pic.equipped_wieldable_node
 		if not pic.is_changing_wieldables and (not is_instance_valid(gun) or not gun.animation_player.is_playing()):
 			return
@@ -521,7 +521,7 @@ func _ammo_count(ammo_name: String) -> int:
 
 
 func _clear_pockets() -> void:
-	var inv := player.inventory_data
+	var inv: CogitoInventory = player.inventory_data
 	for i in inv.inventory_slots.size():
 		inv.inventory_slots[i] = null
 	inv.inventory_updated.emit(inv)

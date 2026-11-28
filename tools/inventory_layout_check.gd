@@ -80,7 +80,7 @@ func _seed_gear() -> void:
 		player.equipment.equip(slot_id, _slot(gear_paths[slot_id]))
 	player.inventory_data.pick_up_slot_data(_slot("res://Scene/Items/Consumables/canned_food_item.tres", 3))
 	player.inventory_data.pick_up_slot_data(_slot("res://Scene/Items/Consumables/water_bottle_item.tres"))
-	var contents := player.equipment.get_backpack_contents(player)
+	var contents: CogitoInventory = player.equipment.get_backpack_contents(player)
 	contents.pick_up_slot_data(_slot("res://Scene/Items/Attachments/ak_mag_30.tres"))
 	contents.pick_up_slot_data(_slot("res://Scene/Items/Attachments/usp_mag_12.tres"))
 	contents.pick_up_slot_data(_slot("res://Scene/Items/Consumables/water_bottle_item.tres", 2))
@@ -113,8 +113,8 @@ func _check_layout() -> void:
 
 
 func _check_drag_and_rebind() -> void:
-	var source := player.inventory_data.inventory_slots[0]
-	var bag := player.equipment.get_backpack_contents(player)
+	var source: InventorySlotPD = player.inventory_data.inventory_slots[0]
+	var bag: CogitoInventory = player.equipment.get_backpack_contents(player)
 	ui._begin_mouse_drag({"owner": player.inventory_data, "index": 0}, source)
 	var preview: int = ui.backpack_inventory_ui.placement_preview.call(15)
 	_check(ui.grabbed_slot_node.size == Vector2(48, 48), "Drag preview uses the scene-authored compact cell size")
@@ -132,7 +132,7 @@ func _check_drag_and_rebind() -> void:
 	ui._begin_mouse_drag({"owner": bag, "index": 15}, source)
 	ui._commit_mouse_drag({"owner": player.inventory_data, "index": 0})
 	ui.cancel_mouse_drag()
-	var bag_slot := player.equipment.get_equipped(&"backpack")
+	var bag_slot: InventorySlotPD = player.equipment.get_equipped(&"backpack")
 	ui._begin_mouse_drag({"owner": player.equipment, "index": &"backpack"}, bag_slot)
 	_check(ui.grabbed_slot_node.size == Vector2(96, 144), "Equipment drag uses a 2x3 compact footprint")
 	ui.rotate_item()
@@ -155,7 +155,7 @@ func _check_tabs_and_close() -> void:
 	ui.clear_external_inventory()
 	_check(ui.empty_loot_hint.is_visible_in_tree() and not ui.external_inventory_ui.is_visible_in_tree(), "Standalone gear view shows the empty loot state")
 	ui.set_external_inventory(stash)
-	var bag := player.equipment.unequip(&"backpack")
+	var bag: InventorySlotPD = player.equipment.unequip(&"backpack")
 	_check(ui.no_backpack_hint.is_visible_in_tree() and not ui.backpack_inventory_ui.visible, "Unequipping the backpack shows its empty state")
 	player.equipment.equip(&"backpack", bag)
 	_check(ui.backpack_inventory_ui.loaded_inventory_data == bag.contents and not ui.no_backpack_hint.visible, "Re-equipping restores the same contents view")
@@ -274,8 +274,8 @@ func _check_interaction_contracts() -> void:
 	_check(ui.grabbed_slot_data == null and external.get_equipped(&"primary_1") == external_weapon, "External equipment cursor placement allowed")
 	var failing_weapon := external_weapon.inventory_item.duplicate(false) as WieldableItemPD
 	failing_weapon.drop_scene = "res://Scene/Range/range_target.tscn"
-	var original_holster := player.equipment.unequip(&"holster")
-	var original_primary := player.equipment.unequip(&"primary_1")
+	var original_holster: InventorySlotPD = player.equipment.unequip(&"holster")
+	var original_primary: InventorySlotPD = player.equipment.unequip(&"primary_1")
 	var failing_slot := InventorySlotPD.new()
 	failing_slot.inventory_item = failing_weapon
 	failing_slot.quantity = 1

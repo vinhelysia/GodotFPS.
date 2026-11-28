@@ -47,7 +47,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.set_physics_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -77,7 +77,7 @@ func _ready() -> void:
 
 
 func set_qa_pose(mode: String) -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun = pic.equipped_wieldable_node
 	if gun == null:
 		return
@@ -126,7 +126,7 @@ func _on_gun_anim_started(anim_name: StringName) -> void:
 
 
 func _equip_fresh_usp(with_mag: bool = true, rounds: int = 12) -> CogitoFirearm:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	if pic.equipped_wieldable_item != null and pic.equipped_wieldable_item.is_being_wielded:
 		pic.equipped_wieldable_item.put_away()
 		await _settle()
@@ -310,7 +310,7 @@ func _check_live_fire_blowback_and_slide_lock(gun: Node) -> void:
 
 
 func _check_dry_fire_variants(gun: Node) -> void:
-	var item := player.player_interaction_component.equipped_wieldable_item
+	var item: WieldableItemPD = player.player_interaction_component.equipped_wieldable_item
 	# 1. Locked open -> dry_fire_catch
 	_last_started_clip = &""
 	gun._fire_cooldown = 0.0
@@ -422,7 +422,7 @@ func _check_reload_variants() -> void:
 func _check_active_manual_slide_manipulation() -> void:
 	_check(InputMap.has_action("weapon_chamber"), "InputMap defines 'weapon_chamber' action")
 	var gun := await _equip_fresh_usp(true, 1)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	_clear_pockets()
 
 	# Fire single round to lock slide open, reload a mag with rounds (wait: swap loaded 12-rd mag via mechanics/mag)
@@ -487,12 +487,12 @@ func _give_spare_usp_mag(mag_path: String, rounds: int) -> void:
 	var slot := InventorySlotPD.new()
 	slot.inventory_item = mag
 	slot.quantity = 1
-	var fitted := player.inventory_data.pick_up_slot_data(slot)
+	var fitted: bool = player.inventory_data.pick_up_slot_data(slot)
 	assert(fitted, "Spare USP magazine must fit in test inventory")
 
 
 func _clear_pockets() -> void:
-	var inv := player.inventory_data
+	var inv: CogitoInventory = player.inventory_data
 	for i in inv.inventory_slots.size():
 		inv.inventory_slots[i] = null
 	inv.inventory_updated.emit(inv)
@@ -515,7 +515,7 @@ func _count_casings() -> int:
 func _settle() -> void:
 	for frame in 180:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun = pic.equipped_wieldable_node
 		var wield_busy: bool = is_instance_valid(gun) and gun.get("_wield_tween") != null and gun._wield_tween.is_running()
 		var anim_busy: bool = is_instance_valid(gun) and gun.animation_player != null and gun.animation_player.is_playing()

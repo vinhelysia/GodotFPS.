@@ -16,7 +16,7 @@ var _hand_output: Array[Array] = [[], []]
 func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	interaction.set_process_input(false)
 	interaction.set_process_unhandled_input(false)
 	var item := InventorySlotPD.clone_wieldable_item(load(

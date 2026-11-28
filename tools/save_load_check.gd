@@ -147,7 +147,7 @@ func _exercise_raid(hub) -> void:
 	var connector: String = hub.raid_connector
 	var saved_path: String = _manager.player_state_path(SLOT)
 	var saved_hash := FileAccess.get_sha256(saved_path)
-	var backpack := (_manager._current_player_node as CogitoPlayer).equipment.get_equipped(&"backpack")
+	var backpack: InventorySlotPD = (_manager._current_player_node as CogitoPlayer).equipment.get_equipped(&"backpack")
 	hub.raid_connector = "MissingRaidConnector"
 	hub.start_raid()
 	hub.raid_connector = connector
@@ -268,15 +268,15 @@ func _extract_and_retry_save(raid: Node) -> bool:
 
 
 func _check_carried_gear(player: CogitoPlayer) -> void:
-	var equipped := player.equipment.get_equipped(&"primary_1")
+	var equipped: InventorySlotPD = player.equipment.get_equipped(&"primary_1")
 	if _check(equipped != null and equipped == player.inventory_data.assigned_quickslots[0], "Quickslot aliases equipped rifle"):
 		var weapon := equipped.inventory_item as WieldableItemPD
 		_check(weapon != null and weapon.get_part("mount/optic") != null
 			and weapon.get_part("mount/optic").get_source_path() == OPTIC.resource_path, "Restore nested optic")
 		_check(weapon != null and weapon.get_magazine_rounds() == 17, "Restore installed magazine rounds")
-	var bag := player.equipment.get_equipped(&"backpack")
+	var bag: InventorySlotPD = player.equipment.get_equipped(&"backpack")
 	if _check(bag != null and bag.contents != null and bag.contents.owner == player, "Restore bag grid and bind it to live player"):
-		var slot := bag.contents.inventory_slots[0]
+		var slot: InventorySlotPD = bag.contents.inventory_slots[0]
 		_check(slot != null and slot.inventory_item is AttachmentItemPD
 			and slot.inventory_item.loaded_rounds == 12, "Restore spare magazine inside backpack")
 

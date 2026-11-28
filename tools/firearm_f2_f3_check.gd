@@ -24,7 +24,7 @@ func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
 	player.set_physics_process(false)
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	pic.set_process_input(false)
 	pic.set_process_unhandled_input(false)
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
@@ -107,7 +107,7 @@ func _check_rust_cartridge_stack_and_inventory_loading() -> void:
 
 
 func _check_lifo_chamber_feed_and_per_cartridge_ballistics() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 	_check(gun != null and item != null, "AK-47 is equipped for live chamber/stack verification")
@@ -164,7 +164,7 @@ func _check_lifo_chamber_feed_and_per_cartridge_ballistics() -> void:
 
 
 func _check_detach_magazine_and_hand_load_chamber() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var item := pic.equipped_wieldable_item
 	# Unequip weapon so we can detach the magazine in inventory.
 	item.use(player)
@@ -214,7 +214,7 @@ func _check_detach_magazine_and_hand_load_chamber() -> void:
 
 
 func _check_event_driven_mag_swap_and_interruptions() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var gun := pic.equipped_wieldable_node as CogitoFirearm
 	var item := pic.equipped_wieldable_item
 
@@ -333,7 +333,7 @@ func _check_event_driven_mag_swap_and_interruptions() -> void:
 
 
 func _check_persistence_world_drop_and_npc_corpse() -> void:
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var item := pic.equipped_wieldable_item
 
 	# 1. Snapshot clone & ResourceSaver roundtrip preserve mixed cartridge_stack and chamber identity.
@@ -424,7 +424,7 @@ func _get_projectiles() -> Array[Node]:
 func _settle() -> void:
 	for frame in 160:
 		await get_tree().create_timer(0.05).timeout
-		var pic := player.player_interaction_component
+		var pic: PlayerInteractionComponent = player.player_interaction_component
 		var gun = pic.equipped_wieldable_node
 		if not pic.is_changing_wieldables and (not is_instance_valid(gun) or not gun.animation_player.is_playing()):
 			return
@@ -447,14 +447,14 @@ func _check(passed: bool, message: String) -> void:
 
 
 func _clear_pockets() -> void:
-	var inv := player.inventory_data
+	var inv: CogitoInventory = player.inventory_data
 	for i in inv.inventory_slots.size():
 		inv.inventory_slots[i] = null
 	inv.inventory_updated.emit(inv)
 
 
 func _remove_all_mags_from_pockets() -> void:
-	var inv := player.inventory_data
+	var inv: CogitoInventory = player.inventory_data
 	var to_remove: Array[InventorySlotPD] = []
 	for slot in inv.inventory_slots:
 		if slot != null and slot.inventory_item is AttachmentItemPD and not to_remove.has(slot):

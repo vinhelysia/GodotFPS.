@@ -73,9 +73,9 @@ func _run() -> void:
 	CogitoSceneManager._current_player_node = player
 	await _ticks(3)
 
-	var pic := player.player_interaction_component
+	var pic: PlayerInteractionComponent = player.player_interaction_component
 	var drink := player.get_node_or_null("DrinkAction")
-	var actions := pic.get_node_or_null("Actions") if pic else null
+	var actions: Node = pic.get_node_or_null("Actions") if pic else null
 	var drink_path := (drink.get_script() as Script).resource_path if drink and drink.get_script() else ""
 	var actions_path := (actions.get_script() as Script).resource_path if actions and actions.get_script() else ""
 	_check(
@@ -224,7 +224,7 @@ func _run() -> void:
 	var drop_slot := InventorySlotPD.new()
 	drop_slot.inventory_item = water
 	drop_slot.quantity = 1
-	var drop_ok := pic.try_drop_inventory_item(drop_slot, 0.0)
+	var drop_ok: bool = pic.try_drop_inventory_item(drop_slot, 0.0)
 	var spawned_water: Node = null
 	for child in get_children():
 		if child != player and child != floor_body and child.has_method(&"find_interaction_nodes") and child.name.contains("Water"):
@@ -236,7 +236,7 @@ func _run() -> void:
 
 	var wall := _add_box("DropBlocker", Vector3(0, 1.2, -0.45), Vector3(2.0, 2.0, 0.2))
 	await _ticks(3)
-	var blocked_ok := pic.try_drop_inventory_item(drop_slot, 0.0)
+	var blocked_ok: bool = pic.try_drop_inventory_item(drop_slot, 0.0)
 	_check(not blocked_ok, "try_drop_inventory_item rejects drop when obstructed right in front of camera")
 	wall.queue_free()
 

@@ -81,12 +81,12 @@ func _run() -> void:
 	Input.action_press("forward")
 	Input.action_press("sprint")
 	await _ticks(player, 15)
-	var bhop_before := player.bunny_hop_speed
+	var bhop_before: float = player.bunny_hop_speed
 	player.jump_timer.stop()
 	Input.action_press("jump")
 	await _ticks(player, 1)
 	Input.action_release("jump")
-	var bhop_after_first := player.bunny_hop_speed
+	var bhop_after_first: float = player.bunny_hop_speed
 	_check(
 		player._bunny_hop_airborne and is_equal_approx(bhop_after_first - bhop_before, player.BUNNY_HOP_ACCELERATION),
 		"Sprint jump enables bunnyhop airborne flag and increments bunny_hop_speed"
@@ -117,10 +117,10 @@ func _run() -> void:
 	player.wiggle_index = 1.2
 	player.wiggle_current_intensity = 0.05
 	pm.call(&"UpdateHeadbob", DELTA, Vector2.UP, false)
-	var hipfire_bob := player.eyes.position.length()
+	var hipfire_bob: float = player.eyes.position.length()
 	player.eyes.position = Vector3.ZERO
 	pm.call(&"UpdateHeadbob", DELTA, Vector2.UP, true)
-	var ads_bob := player.eyes.position.length()
+	var ads_bob: float = player.eyes.position.length()
 	_check(
 		hipfire_bob > 0.001 and ads_bob < hipfire_bob and is_equal_approx(ads_bob / hipfire_bob, player.ads_headbob_multiplier),
 		"ADS headbob scales eyes offset by ads_headbob_multiplier"

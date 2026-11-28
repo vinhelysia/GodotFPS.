@@ -120,13 +120,13 @@ func _check_feature_lab() -> void:
 	await get_tree().physics_frame
 
 	var player := lab.get_node("Player") as CogitoPlayer
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
 	var inventory = hud.inventory_interface
 	var menu := player.get_node(player.pause_menu) as CogitoPauseMenu
 	_check(player.has_node("PlayerLedgeClimb"), "The actual Feature Lab player loads")
 
-	var rifle := player.equipment.get_equipped(&"primary_1")
+	var rifle: InventorySlotPD = player.equipment.get_equipped(&"primary_1")
 	if rifle:
 		rifle.inventory_item.use(player)
 		for frame in 90:

@@ -65,7 +65,7 @@ func begin_view(player: CogitoPlayer, destination_name: String) -> bool:
 	_hud = player.get_node_or_null(player.player_hud) as CanvasItem
 	_wieldables = player.player_interaction_component.wieldable_container
 	# Frozen children cannot receive releases or clear held fire on their next tick.
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	if is_instance_valid(interaction.equipped_wieldable_node):
 		interaction.attempt_action_primary(true)
 		interaction.attempt_action_secondary(true)

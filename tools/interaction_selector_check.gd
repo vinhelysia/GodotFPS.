@@ -101,8 +101,8 @@ func _check_feature_lab() -> bool:
 	var lab := FEATURE_LAB.instantiate() as Node3D
 	add_child(lab)
 	var player := lab.get_node("Player") as CogitoPlayer
-	var interactor := player.player_interaction_component
-	var selector := interactor.interaction_raycast
+	var interactor: PlayerInteractionComponent = player.player_interaction_component
+	var selector: RayCast3D = interactor.interaction_raycast
 	var door := lab.get_node("LockedDoor") as CogitoDoor
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
 	player.global_position = door.global_position + Vector3(0.75, 0.82, 1.4)

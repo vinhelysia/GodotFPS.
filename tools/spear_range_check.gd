@@ -10,7 +10,7 @@ var checks: Dictionary = {}
 func _ready() -> void:
 	await super._ready()
 	player.set_process_input(false)
-	var interaction := player.player_interaction_component
+	var interaction: PlayerInteractionComponent = player.player_interaction_component
 	interaction.set_process_input(false)
 	interaction.set_process_unhandled_input(false)
 	var hold := $WeaponBench/SPEAR/ExtendedPickupInteraction as ExtendedPickupInteraction
@@ -437,7 +437,7 @@ func _check_core_parity_features(gun: CogitoFirearm) -> void:
 
 
 func _check_ads_after_strafing(gun: CogitoFirearm, camera: Camera3D, mount: Marker3D, screen_center: Vector2) -> void:
-	var original_headbob := player.HEADBOBBLE
+	var original_headbob: int = player.HEADBOBBLE
 	player.HEADBOBBLE = 1
 	var start := player.position
 	Input.action_press("right")

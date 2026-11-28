@@ -39,13 +39,13 @@ func _ready() -> void:
 		var slot := InventorySlotPD.new()
 		slot.inventory_item = InventorySlotPD.clone_item_for_snapshot(load(entry[1]) as InventoryItemPD)
 		slot.quantity = 1
-		var rejected := player.equipment.equip(entry[0], slot)
+		var rejected: Variant = player.equipment.equip(entry[0], slot)
 		assert(rejected == null, "Practice weapon must fit its equipment slot")
 	for path: String in AMMO:
 		var slot := InventorySlotPD.new()
 		slot.inventory_item = load(path) as AmmoItemPD
 		slot.quantity = slot.inventory_item.stack_size
-		var fitted := player.inventory_data.pick_up_slot_data(slot)
+		var fitted: bool = player.inventory_data.pick_up_slot_data(slot)
 		assert(fitted, "Practice ammo must fit the pockets")
 	await get_tree().process_frame
 	if start_equipped:
