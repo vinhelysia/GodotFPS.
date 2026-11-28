@@ -3,8 +3,6 @@
 class_name CogitoPlayer
 extends CharacterBody3D
 
-const PlayerLedgeClimb = preload("res://Scripts/Player/player_ledge_climb.gd")
-
 ## Emits when ESC/Menu input map action is pressed. Can be used to exit out other interfaces, etc.
 signal menu_pressed(player_interaction_component: PlayerInteractionComponent)
 signal toggle_inventory_interface()
@@ -191,7 +189,7 @@ var radius : float
 #var external_gravity_force : Vector3 = Vector3.ZERO
 
 # Node caching
-@onready var ledge_climb := get_node_or_null("PlayerLedgeClimb") as PlayerLedgeClimb
+@onready var ledge_climb := get_node_or_null("PlayerLedgeClimb")
 @onready var player_interaction_component: PlayerInteractionComponent = $PlayerInteractionComponent
 @onready var body: Node3D = $Body
 @onready var neck: Node3D = $Body/Neck
@@ -489,7 +487,7 @@ func is_traversal_input_blocked() -> bool:
 
 
 func is_ledge_climbing() -> bool:
-	return ledge_climb != null and ledge_climb.is_active()
+	return ledge_climb != null and ledge_climb.call(&"IsActive")
 
 
 func _is_landing_roll_active() -> bool:
@@ -866,7 +864,7 @@ func _physics_process(delta):
 		is_free_falling = false
 		_bunny_hop_airborne = false
 		if ledge_climb != null:
-			ledge_climb.cancel()
+			ledge_climb.call(&"Cancel")
 		_process_on_sittable(delta)
 		return
 		
@@ -879,7 +877,7 @@ func _physics_process(delta):
 		is_free_falling = false
 		_bunny_hop_airborne = false
 		if ledge_climb != null:
-			ledge_climb.cancel()
+			ledge_climb.call(&"Cancel")
 		_process_on_ladder(delta)
 		return
 
@@ -923,9 +921,9 @@ func _advance_ledge_climb(delta: float) -> bool:
 	if ledge_climb == null:
 		return false
 	if is_dead or is_movement_paused or is_showing_ui:
-		ledge_climb.cancel()
+		ledge_climb.call(&"Cancel")
 		return false
-	if not ledge_climb.is_active():
+	if not is_ledge_climbing():
 		if (is_free_falling or _is_landing_roll_active() or standing_collision_shape.disabled
 				or not sliding_timer.is_stopped() or player_interaction_component.is_carrying
 				or player_interaction_component.is_consumable_action_active()):
@@ -936,7 +934,7 @@ func _advance_ledge_climb(delta: float) -> bool:
 			return false
 		var forward := -body.global_basis.z
 		forward.y = 0.0
-		if not ledge_climb.try_start(forward.normalized()):
+		if not ledge_climb.call(&"TryStart", forward.normalized()):
 			return false
 		if stamina_attribute:
 			decrease_attribute("stamina", stamina_attribute.jump_exhaustion)
@@ -951,7 +949,7 @@ func _advance_ledge_climb(delta: float) -> bool:
 		if is_instance_valid(player_interaction_component.equipped_wieldable_node):
 			player_interaction_component.attempt_action_primary(true)
 			player_interaction_component.attempt_action_secondary(true)
-	ledge_climb.advance(delta)
+	ledge_climb.call(&"Advance", delta)
 	was_in_air = false
 	return true
 
