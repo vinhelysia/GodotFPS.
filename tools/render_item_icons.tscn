@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://s8bxu0d87jbk"]
 
-[ext_resource type="Script" path="res://tools/render_item_icons.gd" id="1_icons"]
+[ext_resource type="Script" uid="uid://ge0d64bmpur8" path="res://tools/render_item_icons.gd" id="1_icons"]
 
-[node name="RenderItemIcons" type="Node"]
+[node name="RenderItemIcons" type="Node" unique_id=1066471791]
 script = ExtResource("1_icons")

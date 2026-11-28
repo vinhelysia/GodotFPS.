@@ -35,6 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://b5fiiscvfbsnl" path="res://Assets/UI/Icons/hunger.svg" id="38_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://vdhrlip0hf4n" path="res://Assets/UI/Icons/thirst.svg" id="39_thirst_icon"]
 [ext_resource type="Script" uid="uid://vpmwgs54qb7q" path="res://Scripts/Player/drink_action.gd" id="40_drink"]
+[ext_resource type="Script" path="res://Scripts/Player/player_ledge_climb.gd" id="41_ledge"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -121,6 +122,15 @@ shape = SubResource("BoxShape3D_8vem4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
 shape = SubResource("BoxShape3D_ut3wm")
 disabled = true
+
+[node name="LedgeClimbingShapeCast" type="ShapeCast3D" parent="."]
+enabled = false
+shape = SubResource("BoxShape3D_8vem4")
+
+[node name="PlayerLedgeClimb" type="Node" parent="." node_paths=PackedStringArray("clearance_cast", "standing_shape")]
+script = ExtResource("41_ledge")
+clearance_cast = NodePath("../LedgeClimbingShapeCast")
+standing_shape = NodePath("../StandingCollisionShape")
 
 [node name="StaircheckRayCast3D" type="RayCast3D" parent="." unique_id=1704556019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
@@ -256,7 +266,6 @@ _player_interaction_component = NodePath("../PlayerInteractionComponent")
 
 [connection signal="mouse_movement" from="." to="Body/Neck/Head/Wieldables" method="sway"]
 [connection signal="player_state_loaded" from="." to="." method="_on_player_state_loaded"]
-[connection signal="animation_finished" from="Body/Neck/Head/Eyes/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="interactable_seen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
 [connection signal="interactable_unseen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
 [connection signal="timeout" from="SlidingTimer" to="." method="_on_sliding_timer_timeout"]

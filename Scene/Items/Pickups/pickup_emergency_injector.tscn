@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://8m1mwoi5qca0"]
+[gd_scene format=3 uid="uid://8m1mwoi5qca0"]
 
 [ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_1y2da"]
 [ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_7s0yq"]
@@ -46,57 +46,55 @@ cap_bottom = false
 resource_local_to_scene = true
 script = ExtResource("4_m76o8")
 inventory_item = ExtResource("3_sap6d")
-quantity = 1
-origin_index = -1
 
-[node name="EmergencyInjector" type="RigidBody3D"]
+[node name="EmergencyInjector" type="RigidBody3D" unique_id=736471686]
 transform = Transform3D(-4.37114e-08, 1, -4.37114e-08, 0, -4.37114e-08, -1, -1, -4.37114e-08, 1.91068e-15, 0, 0, 0)
 collision_layer = 3
 sleeping = true
 script = ExtResource("1_1y2da")
 cogito_name = ""
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=893098346]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 shape = SubResource("CylinderShape3D_tvmxx")
 
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="CollisionShape3D"]
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="CollisionShape3D" unique_id=1544063360]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
 visible = false
 mesh = SubResource("CylinderMesh_jf5x7")
 material = SubResource("StandardMaterial3D_hnne2")
 
-[node name="CSGMesh3D5" type="CSGMesh3D" parent="CollisionShape3D"]
+[node name="CSGMesh3D5" type="CSGMesh3D" parent="CollisionShape3D" unique_id=1730841551]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 visible = false
 mesh = SubResource("CylinderMesh_jf5x7")
 material = SubResource("StandardMaterial3D_hnne2")
 
-[node name="CSGMesh3D3" type="CSGMesh3D" parent="CollisionShape3D"]
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="CollisionShape3D" unique_id=1631728529]
 transform = Transform3D(1, -7.10543e-15, 4.23516e-22, 0, 1, -8.35187e-23, 0, -7.10543e-15, 1, 0, 0.175, 0)
 mesh = SubResource("CylinderMesh_jf5x7")
 material = SubResource("StandardMaterial3D_hnne2")
 
-[node name="CSGMesh3D4" type="CSGMesh3D" parent="CollisionShape3D"]
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="CollisionShape3D" unique_id=2053699415]
 transform = Transform3D(1, -3.55271e-15, 2.11758e-22, 0, 1, -8.35187e-23, 0, -3.55271e-15, 1, 0, -0.175, 0)
 mesh = SubResource("CylinderMesh_jf5x7")
 material = SubResource("StandardMaterial3D_hnne2")
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="CollisionShape3D"]
+[node name="CSGMesh3D" type="CSGMesh3D" parent="CollisionShape3D" unique_id=2115695396]
 mesh = SubResource("CylinderMesh_x4wsa")
 material = SubResource("StandardMaterial3D_a6k4s")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=208894840]
 transform = Transform3D(1, -3.55271e-15, 2.11758e-22, 0, 1, -8.35187e-23, 0, -3.55271e-15, 1, 0.05, 0.263, 0)
 mesh = SubResource("CylinderMesh_1y2da")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="CollisionShape3D"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="CollisionShape3D" unique_id=632536954]
 transform = Transform3D(1, -3.55271e-15, 2.11758e-22, 0, 1, -8.35187e-23, 0, -3.55271e-15, 1, -0.05, 0.263, 0)
 mesh = SubResource("CylinderMesh_1y2da")
 skeleton = NodePath("../..")
 
-[node name="PickupComponent" parent="." instance=ExtResource("2_7s0yq")]
+[node name="PickupComponent" parent="." unique_id=1535983642 instance=ExtResource("2_7s0yq")]
 slot_data = SubResource("Resource_sap6d")
 
-[node name="CarryableComponent" parent="." instance=ExtResource("16_2cvr2")]
+[node name="CarryableComponent" parent="." unique_id=1847648811 instance=ExtResource("16_2cvr2")]

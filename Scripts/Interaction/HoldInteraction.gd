@@ -2,6 +2,7 @@ class_name HoldInteraction
 extends InteractionComponent
 
 signal is_being_held(time_left:float)
+signal holding_stopped
 
 @export var hold_time : float = 3.0
 

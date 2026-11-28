@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bx7blckhdbcih"]
+[gd_scene format=4 uid="uid://bx7blckhdbcih"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_wpbxj"]
 [ext_resource type="Material" uid="uid://ckp17uxivi87k" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_B_Mat.tres" id="2_uabqr"]
@@ -153,28 +153,25 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l835p")
 
-[node name="Stairs_2m_E_Grp" type="Node3D"]
+[node name="Stairs_2m_E_Grp" type="Node3D" unique_id=540426675]
 
-[node name="Stairs_2m_E_Stair" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_E_Stair" type="MeshInstance3D" parent="." unique_id=71277621]
 mesh = SubResource("ArrayMesh_wk51u")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_E_Stair" type="StaticBody3D" parent="Stairs_2m_E_Stair"]
+[node name="Stairs_2m_E_Stair" type="StaticBody3D" parent="Stairs_2m_E_Stair" unique_id=452965382]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_E_Stair/Stairs_2m_E_Stair"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_E_Stair/Stairs_2m_E_Stair" unique_id=528127901]
 shape = SubResource("ConcavePolygonShape3D_wmx4t")
 
-[node name="Stairs_2m_E_Wall" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_E_Wall" type="MeshInstance3D" parent="." unique_id=1574008591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.5)
 mesh = SubResource("ArrayMesh_xd1v4")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_E_Wall" type="StaticBody3D" parent="Stairs_2m_E_Wall"]
+[node name="Stairs_2m_E_Wall" type="StaticBody3D" parent="Stairs_2m_E_Wall" unique_id=1478316276]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_E_Wall/Stairs_2m_E_Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_E_Wall/Stairs_2m_E_Wall" unique_id=661270308]
 shape = SubResource("ConcavePolygonShape3D_bosrg")
 
-[node name="Stairs_2m_E_Wall_Trim" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_E_Wall_Trim" type="MeshInstance3D" parent="." unique_id=202117162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1.5)
 mesh = SubResource("ArrayMesh_qhmxv")
-skeleton = NodePath("")

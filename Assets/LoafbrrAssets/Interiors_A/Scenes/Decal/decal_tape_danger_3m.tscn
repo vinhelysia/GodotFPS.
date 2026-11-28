@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://d0s45newsihit"]
+[gd_scene format=4 uid="uid://d0s45newsihit"]
 
 [ext_resource type="Material" uid="uid://cjg55dhp2epy1" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Misc_Trim_Mat.tres" id="1_r3mul"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_e448w")
 
-[node name="Decal_Tape_Danger_3m" type="MeshInstance3D"]
+[node name="Decal_Tape_Danger_3m" type="MeshInstance3D" unique_id=1355280701]
 mesh = SubResource("ArrayMesh_g56aa")
-skeleton = NodePath("")

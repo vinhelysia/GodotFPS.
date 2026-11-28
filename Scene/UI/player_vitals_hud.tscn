@@ -1,11 +1,11 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://ckaidxvlbjh1b"]
 
-[ext_resource type="PackedScene" path="res://Scene/UI/HUD/Player_HUD.tscn" id="1_hud"]
+[ext_resource type="PackedScene" uid="uid://0c32kepv0ahx" path="res://Scene/UI/HUD/Player_HUD.tscn" id="1_hud"]
 [ext_resource type="PackedScene" path="res://Scene/UI/player_vital_bar.tscn" id="2_vital_bar"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_panel"]
 
-[node name="PlayerVitalsHUD" instance=ExtResource("1_hud")]
+[node name="PlayerVitalsHUD" unique_id=1176534694 instance=ExtResource("1_hud")]
 ui_attribute_prefab = ExtResource("2_vital_bar")
 
 [node name="MarginContainer_BottomLeft" parent="." index="6"]
@@ -34,3 +34,14 @@ theme_override_constants/margin_bottom = 0
 [node name="VBoxContainer" parent="MarginContainer_BottomLeft/PlayerAttributes/MarginContainer" index="0"]
 mouse_filter = 2
 theme_override_constants/separation = 4
+
+[node name="BackButton" parent="InventoryInterface" index="2"]
+anchors_preset = 1
+
+[node name="QuickUseHeader" parent="InventoryInterface" index="3"]
+anchors_preset = 7
+
+[editable path="FixedStaminaBar"]
+[editable path="InventoryInterface/QuickSlots/CogitoQuickslotContainer1"]
+[editable path="InventoryInterface/QuickSlots/CogitoQuickslotContainer3"]
+[editable path="InventoryInterface/QuickSlots/CogitoQuickslotContainer4"]

@@ -1,24 +1,7 @@
-[gd_resource type="Resource" script_class="FirearmGripPose" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FirearmGripPose" format=3 uid="uid://birucdmyaoko"]
 
 [ext_resource type="Script" uid="uid://cmnigt4i8lx5t" path="res://Scripts/Weapons/Helpers/firearm_grip_pose.gd" id="1_pose"]
 
 [resource]
 script = ExtResource("1_pose")
-rotations = Array[Quaternion]([
-  Quaternion(0.711063, -0.183577, -0.267046, 0.624),
-  Quaternion(-0.684012, 0.0866569, 0.244776, 0.681691),
-  Quaternion(-0.0467106, 0.111102, -0.0342185, 0.992121),
-  Quaternion(0.0263496, -0.00415577, -0.0445009, 0.998653),
-  Quaternion(0.0900427, 0.0626717, -0.168955, 0.979499),
-  Quaternion(-0.011352, 0.284503, -0.0150632, 0.95849),
-  Quaternion(-7.03929e-05, 0.485593, -0.000292385, 0.874185),
-  Quaternion(0.110703, 0.408706, -0.20619, 0.882151),
-  Quaternion(0.000568881, 0.67398, -0.00134365, 0.738748),
-  Quaternion(-0.000429025, 0.503551, 0.000613955, 0.863965),
-  Quaternion(0.140522, 0.455849, -0.181303, 0.859991),
-  Quaternion(0.0415568, 0.593742, -0.0319647, 0.802946),
-  Quaternion(5.74523e-05, 0.473412, -8.09522e-05, 0.880841),
-  Quaternion(0.19715, 0.520156, -0.152366, 0.816918),
-  Quaternion(0.0826738, 0.463286, -0.0445993, 0.881216),
-  Quaternion(0.000529449, 0.451813, -0.000559194, 0.892113)
-])
+rotations = Array[Quaternion]([Quaternion(0.711063, -0.183577, -0.267046, 0.624), Quaternion(-0.684012, 0.0866569, 0.244776, 0.681691), Quaternion(-0.0467106, 0.111102, -0.0342185, 0.992121), Quaternion(0.0263496, -0.00415577, -0.0445009, 0.998653), Quaternion(0.0900427, 0.0626717, -0.168955, 0.979499), Quaternion(-0.011352, 0.284503, -0.0150632, 0.95849), Quaternion(-7.03929e-05, 0.485593, -0.000292385, 0.874185), Quaternion(0.110703, 0.408706, -0.20619, 0.882151), Quaternion(0.000568881, 0.67398, -0.00134365, 0.738748), Quaternion(-0.000429025, 0.503551, 0.000613955, 0.863965), Quaternion(0.140522, 0.455849, -0.181303, 0.859991), Quaternion(0.0415568, 0.593742, -0.0319647, 0.802946), Quaternion(5.74523e-05, 0.473412, -8.09522e-05, 0.880841), Quaternion(0.19715, 0.520156, -0.152366, 0.816918), Quaternion(0.0826738, 0.463286, -0.0445993, 0.881216), Quaternion(0.000529449, 0.451813, -0.000559194, 0.892113)])

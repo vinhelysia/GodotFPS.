@@ -229,13 +229,13 @@ func lock_unlock_switch():
 			object.lock_unlock_switch()
 
 
-func unlock_door():
+func unlock_door(consume_key: bool = true):
 	audio_stream_player_3d.stream = unlock_sound
 	audio_stream_player_3d.play()
 	is_locked = false
 	
 #	Key Discard Logic
-	if key && key.discard_after_use:
+	if consume_key and key and key.discard_after_use and is_instance_valid(player_interaction_component):
 		var inventory = player_interaction_component.get_parent().inventory_data
 		for slot_data in inventory.inventory_slots:
 			if slot_data != null and slot_data.inventory_item == key:

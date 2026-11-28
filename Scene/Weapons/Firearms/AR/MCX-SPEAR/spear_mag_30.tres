@@ -1,7 +1,10 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://b0hk3bet6n7pq"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
-[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres" id="2"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://by52j1mvfhdds" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_mag_30_icon.png" id="1_pqycq"]
+[ext_resource type="Resource" uid="uid://u6egnpqvp8k0" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres" id="2"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_n0shs"]
+[ext_resource type="PackedScene" uid="uid://g2jik8xisby2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearMagazine.glb" id="4_n0shs"]
 
 [resource]
 script = ExtResource("1")
@@ -9,7 +12,12 @@ attachment_slot = 4
 magazine_capacity = 30
 magazine_ammo_item = ExtResource("2")
 compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+preview_scene = ExtResource("4_n0shs")
+empty_cartridge_surfaces = PackedInt32Array(2, 3)
+preview_scale = Vector3(1, 1.32, 1)
+preview_tint_surface = 0
+preview_tint_color = Color(0.32, 0.36, 0.42, 1)
 name = "SPEAR 30-round magazine"
 description = "Detachable 6.8×51 mm practice magazine."
+icon = ExtResource("1_pqycq")
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
-item_size = Vector2i(2, 1)

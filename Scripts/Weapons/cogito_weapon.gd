@@ -356,6 +356,10 @@ func _resolve_default_ammo_path() -> String:
 				return "res://Scene/Items/Bullets/76251/7_62x51mm_item.tres"
 			"7.62x39mm":
 				return "res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres"
+			"9x39mm":
+				return "res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp5_ammo.tres"
+			"12x70mm", "12/70", "12ga":
+				return "res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres"
 	return "res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres"
 
 
@@ -579,11 +583,7 @@ func reload() -> void:
 		if not _mechanics.has_reload_room() or _ammo.get_available_ammo(_item_ref) <= 0:
 			return
 
-	_shoot_motion.cancel(true)
-	_apply_rest_pose()
-	if not _play_anim(_get_reload_animation_name()):
-		return
-
+	var reload_anim := _get_reload_animation_name()
 	_reload_mechanics_snapshot = _mechanics.to_save_dict()
 	_reload_is_mag_swap = use_mag_swap
 	_reload_is_chamber_rack_only = use_chamber_rack_only
@@ -600,6 +600,14 @@ func reload() -> void:
 		_mechanics.begin_reload_operation(false)
 
 	_state = WeaponState.RELOADING
+	_shoot_motion.cancel(true)
+	_apply_rest_pose()
+	if not _play_anim(reload_anim):
+		_mechanics.restore_from_save_dict(_reload_mechanics_snapshot)
+		_clear_reload_tracking()
+		_state = WeaponState.IDLE
+		return
+
 	_play_reload_sound()
 
 

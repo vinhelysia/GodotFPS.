@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cce1jhmineu6b"]
 
-[ext_resource type="Script" path="res://tools/inventory_check.gd" id="1_check"]
+[ext_resource type="Script" uid="uid://bx67a4qiqhsxn" path="res://tools/inventory_check.gd" id="1_check"]
 
-[node name="InventoryCheck" type="Node3D"]
+[node name="InventoryCheck" type="Node3D" unique_id=332597223]
 script = ExtResource("1_check")

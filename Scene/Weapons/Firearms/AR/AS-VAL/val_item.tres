@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WieldableItemPD" format=3 uid="uid://dg8r783bpbhpg"]
+
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://do3qb0j4yrm8r" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_icon.png" id="1_uckfx"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_partslot"]
+[ext_resource type="Texture2D" uid="uid://bhytbl82axiah" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_quick.png" id="3_e2vcj"]
+[ext_resource type="PackedScene" uid="uid://drr4xkt0d60pb" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val.tscn" id="3_scene"]
+[ext_resource type="PackedScene" uid="uid://bd4h1o5q3n45c" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_drop.tscn" id="4_world"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_script")
+wieldable_scene = ExtResource("3_scene")
+wieldable_data_icon = ExtResource("3_e2vcj")
+quickslot_icon = ExtResource("3_e2vcj")
+charge_max = 21.0
+ammo_item_name = "9x39mm"
+charge_current = 21.0
+wieldable_range = 400.0
+wieldable_damage = 38.0
+world_model = ExtResource("4_world")
+attachments = {
+4: "res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_20.tres"
+}
+name = "AS VAL"
+description = "9x39mm integrally suppressed select-fire assault rifle engineered for silent close-to-medium engagements."
+icon = ExtResource("1_uckfx")
+slot_background_preset = 1
+drop_scene = "res://Scene/Weapons/Firearms/AR/AS-VAL/pickup_val.tscn"
+item_size = Vector2(4, 2)
+can_auto_slot = true

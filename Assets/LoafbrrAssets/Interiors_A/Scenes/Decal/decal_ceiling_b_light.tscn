@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://vmoa8fjghnlm"]
+[gd_scene format=4 uid="uid://vmoa8fjghnlm"]
 
 [ext_resource type="Material" uid="uid://cjg55dhp2epy1" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Misc_Trim_Mat.tres" id="1_8vv1j"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_45rwm")
 
-[node name="Decal_Ceiling_B_Light" type="MeshInstance3D"]
+[node name="Decal_Ceiling_B_Light" type="MeshInstance3D" unique_id=1524202579]
 mesh = SubResource("ArrayMesh_t6faw")
-skeleton = NodePath("")

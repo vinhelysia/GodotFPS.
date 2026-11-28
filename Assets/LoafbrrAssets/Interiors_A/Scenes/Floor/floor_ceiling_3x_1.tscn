@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://2bnq36m7b6os"]
+[gd_scene format=4 uid="uid://2bnq36m7b6os"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_xmlsi"]
 [ext_resource type="Material" uid="uid://k107765ilw3v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_B_Mat.tres" id="2_x6yib"]
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_6k7vm")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_e4p15"]
 data = PackedVector3Array(-0.5, 2.8, -1.5, -0.5, 2.8, 1.5, 0.5, 2.8, 1.5, -0.5, 2.8, -1.5, 0.5, 2.8, 1.5, 0.5, 2.8, -1.5, 0.5, 6.55671e-08, -1.5, -0.5, -1.96701e-07, 1.5, -0.5, 6.55671e-08, -1.5, 0.5, 6.55671e-08, -1.5, 0.5, -1.96701e-07, 1.5, -0.5, -1.96701e-07, 1.5)
 
-[node name="FloorCeiling_3x1" type="MeshInstance3D"]
+[node name="FloorCeiling_3x1" type="MeshInstance3D" unique_id=2044821717]
 mesh = SubResource("ArrayMesh_pietm")
-skeleton = NodePath("")
 
-[node name="FloorCeiling_3x1" type="StaticBody3D" parent="."]
+[node name="FloorCeiling_3x1" type="StaticBody3D" parent="." unique_id=779064717]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCeiling_3x1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorCeiling_3x1" unique_id=1870077732]
 shape = SubResource("ConcavePolygonShape3D_e4p15")

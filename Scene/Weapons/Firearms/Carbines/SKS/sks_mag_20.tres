@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://de4xseg5agte5"]
+
+[ext_resource type="Texture2D" uid="uid://de331ahtaxf8k" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_mag_20_icon.png" id="1_cqvet"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_njwj2"]
+[ext_resource type="PackedScene" uid="uid://b4svhm7b76wmj" path="res://Scene/Weapons/Firearms/Carbines/SKS/Models/SksMag20.glb" id="4_njwj2"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+magazine_capacity = 20
+magazine_ammo_item = ExtResource("2_ammo")
+compatible_weapons = Array[String](["SKS"])
+preview_scene = ExtResource("4_njwj2")
+empty_cartridge_surfaces = PackedInt32Array(2, 3)
+preview_mount_name = "Magazine20_Mount"
+name = "SKS Tapco 20-round Magazine"
+description = "Detachable 20-round polymer duckbill magazine for SKS 7.62x39mm carbines."
+icon = ExtResource("1_cqvet")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)

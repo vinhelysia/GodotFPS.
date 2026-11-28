@@ -17,6 +17,7 @@ var first_slot : InventorySlotPD
 var grabbed_slot : SlotPanel
 var loaded_inventory_data : CogitoInventory
 var currently_focused_slot : SlotPanel
+var _pending_icon_entries: Dictionary = {}  # icon_hash -> Array[Dictionary]
 ## Optional verdict callback supplied by the owning inventory interface, so the
 ## drag highlight uses the same InventoryMove rules as the commit instead of
 ## counting overlapping cells. Returns:
@@ -103,6 +104,7 @@ func populate_item_grid(inventory_data : CogitoInventory) -> void:
 	
 	# Clearing array for gamepad navigation.
 	slot_array.clear()
+	_pending_icon_entries.clear()
 	
 	if inventory_data.grid:
 		# set grid container columns to the width (x) of the inventory
@@ -225,6 +227,25 @@ func apply_slot_icon_regions():
 
 
 func apply_item_icons(item_data: InventoryItemPD, origin_index: int, is_rotated: bool = false):
+	var resolved_tex: Texture2D = item_data.icon
+	var icon_svc := ItemIconService.get_for(self)
+	if icon_svc != null:
+		var req := icon_svc.request_icon(item_data, &"grid")
+		var tex := req.get("texture") as Texture2D
+		if tex != null:
+			resolved_tex = tex
+		if bool(req.get("pending", false)):
+			var h := String(req.get("hash", ""))
+			if not h.is_empty():
+				if not icon_svc.icon_ready.is_connected(_on_dynamic_icon_ready):
+					icon_svc.icon_ready.connect(_on_dynamic_icon_ready)
+				var list: Array = _pending_icon_entries.get(h, [])
+				list.append({"item": item_data, "origin": origin_index, "rotated": is_rotated})
+				_pending_icon_entries[h] = list
+	_paint_item_icon_cells(item_data, origin_index, is_rotated, resolved_tex)
+
+
+func _paint_item_icon_cells(item_data: InventoryItemPD, origin_index: int, is_rotated: bool, source_texture: Texture2D) -> void:
 	var icon_slot_size := Vector2i(item_data.item_size)
 	if is_rotated:
 		icon_slot_size = Vector2i(icon_slot_size.y, icon_slot_size.x)
@@ -239,9 +260,25 @@ func apply_item_icons(item_data: InventoryItemPD, origin_index: int, is_rotated:
 			target_slot.is_rotated = is_rotated
 			CogitoGlobals.debug_log(true,"InventoryUI.gd","apply_item_icons: item_data=" + item_data.name + " set_icon_region(" + str(x) + "," + str(y) + ") rotated=" + str(is_rotated))
 			if is_rotated:
-				target_slot.set_icon_region_rotated(x, y)
+				target_slot.set_icon_region_rotated(x, y, source_texture)
 			else:
-				target_slot.set_icon_region(x, y)
+				target_slot.set_icon_region(x, y, source_texture)
+
+
+func _on_dynamic_icon_ready(icon_hash: String, texture: Texture2D) -> void:
+	if not _pending_icon_entries.has(icon_hash) or texture == null:
+		return
+	var entries: Array = _pending_icon_entries[icon_hash]
+	_pending_icon_entries.erase(icon_hash)
+	if loaded_inventory_data == null:
+		return
+	for entry in entries:
+		var origin: int = int(entry["origin"])
+		var expected_item: InventoryItemPD = entry["item"] as InventoryItemPD
+		var expected_rot: bool = bool(entry["rotated"])
+		var sd := loaded_inventory_data.get_slot_data(origin)
+		if sd != null and sd.inventory_item == expected_item and sd.is_rotated == expected_rot:
+			_paint_item_icon_cells(expected_item, origin, expected_rot, texture)
 
 
 func detach_grabbed_slot():

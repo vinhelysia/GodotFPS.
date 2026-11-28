@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Pistol_Resource" format=3 uid="uid://c0a1piy7rpc46"]
 
 [ext_resource type="Script" uid="uid://cwcu7wbttkbeu" path="res://Scripts/Weapons/Types/Pistol_Resource.gd" id="1_qc354"]
-[ext_resource type="PackedScene" path="res://Scene/Weapons/ProjectilesAndShells/45. ACP/45acp projectile.tscn" id="2_bullet"]
+[ext_resource type="PackedScene" uid="uid://c3w0rgnlmuowb" path="res://Scene/Weapons/ProjectilesAndShells/45. ACP/45acp projectile.tscn" id="2_bullet"]
 
 [resource]
 script = ExtResource("1_qc354")

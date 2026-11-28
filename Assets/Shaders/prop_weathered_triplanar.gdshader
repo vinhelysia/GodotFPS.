@@ -11,6 +11,10 @@ uniform float base_y = 0.0;
 uniform float grime_strength : hint_range(0.0, 1.0) = 0.45;
 uniform float wear_strength : hint_range(0.0, 1.0) = 0.38;
 
+uniform bool winter_enabled = true;
+uniform float snow_amount : hint_range(0.0, 1.0) = 0.82;
+uniform vec4 snow_color : source_color = vec4(0.86, 0.89, 0.93, 1.0);
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 varying vec3 local_pos;
@@ -65,7 +69,7 @@ void vertex() {
 	local_pos = VERTEX;
 	local_normal = normalize(NORMAL);
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
 void fragment() {
@@ -81,22 +85,18 @@ void fragment() {
 	float wall_mask = clamp(1.0 - abs(local_normal.y) * 1.4, 0.0, 1.0);
 	float up_mask = clamp(local_normal.y, 0.0, 1.0);
 
-	// Surface-specific micro-structure (100% world-space triplanar -> zero UV seams & zero repeat)
 	if (surface_type == 0) {
-		// Concrete / Stone / Plaster: aggregate pitting + mineral variation
 		float agg = smoothstep(0.62, 0.72, micro_n) * 0.10 - smoothstep(0.28, 0.38, 1.0 - micro_n) * 0.06;
 		col *= mix(0.84, 1.12, macro_n) * mix(0.88, 1.10, med_n);
 		col += vec3(agg * 0.45);
 		rough = clamp(rough + (med_n - 0.5) * 0.14 + abs(agg) * 0.4, 0.4, 0.98);
 	} else if (surface_type == 1) {
-		// Wood / Timber: stretched grain fibers + weathered dry highlight
 		vec3 w_warp = world_pos * vec3(2.2, 16.0, 2.2) + vec3(med_n * 2.4);
 		float fiber = sin((w_warp.x + w_warp.z) * 5.0 + fbm3(world_pos * 3.5) * 6.0) * 0.5 + 0.5;
 		col *= mix(0.82, 1.12, macro_n);
 		col *= mix(0.86, 1.08, fiber * 0.7 + micro_n * 0.3);
 		rough = clamp(rough + (1.0 - fiber) * 0.10, 0.55, 0.98);
 	} else if (surface_type == 2) {
-		// Burlap / Sandbag fabric: woven threads in 3D triplanar axes
 		vec3 tb = abs(world_normal);
 		tb /= max(tb.x + tb.y + tb.z, 0.001);
 		float w_x = sin(world_pos.z * 65.0 + micro_n * 1.8) * sin(world_pos.y * 65.0 + micro_n * 1.8);
@@ -107,7 +107,6 @@ void fragment() {
 		col += vec3(weave * 0.032);
 		rough = clamp(rough + 0.06 - weave * 0.04, 0.75, 0.99);
 	} else if (surface_type == 3) {
-		// Steel / Rusted Metal: brushed steel grain + non-repeating rust oxidation patches
 		float brush = noise3(vec3(world_pos.x * 24.0, world_pos.y * 5.0, world_pos.z * 24.0));
 		col *= mix(0.86, 1.12, macro_n) * mix(0.92, 1.08, brush);
 		float rust_field = fbm3(world_pos * 1.45 + vec3(19.3, 4.2, 8.8));
@@ -117,7 +116,6 @@ void fragment() {
 		rough = mix(rough + (brush - 0.5) * 0.12, 0.90, rust_mask);
 		metal = mix(max(metal, 0.28), 0.05, rust_mask);
 	} else {
-		// Painted marking / warning panel: chipped paint spots exposing primer/concrete beneath
 		col *= mix(0.88, 1.08, macro_n);
 		float chip_field = fbm3(world_pos * 1.9 + vec3(25.1, 6.3, 14.2));
 		float chip_mask = smoothstep(0.64 - wear_strength * 0.16, 0.69 - wear_strength * 0.16, chip_field * 0.7 + micro_n * 0.3) * wear_strength;
@@ -125,7 +123,6 @@ void fragment() {
 		rough = mix(rough, 0.92, chip_mask);
 	}
 
-	// Ground-contact mud/dirt & vertical rain streaks (zero repeat across whole town)
 	float dirt_band = (1.0 - smoothstep(0.0, 0.52, h_above)) * wall_mask * (grime_strength * 0.85);
 	float drip_n = fbm3(vec3(world_pos.x * 2.4, world_pos.y * 0.28, world_pos.z * 2.4) + vec3(31.2, 0.0, 9.4));
 	float drip = smoothstep(0.56, 0.78, drip_n + dirt_band * 0.35) * grime_strength * 0.65 * wall_mask;
@@ -138,7 +135,23 @@ void fragment() {
 	col = mix(col, dirt_col, total_dirt);
 	rough = mix(rough, 0.96, total_dirt * 0.65);
 
+	if (winter_enabled) {
+		vec3 gn = normalize(world_normal);
+		float top_snow = smoothstep(0.16, 0.50, max(gn.y, 0.0) + (macro_n - 0.5) * 0.42);
+		float frost_base = smoothstep(0.45, 0.74, macro_n * 0.6 + med_n * 0.4) * (1.0 - smoothstep(0.0, 1.35, h_above)) * 0.62;
+		float snow_mask = clamp(max(top_snow, frost_base) * snow_amount, 0.0, 1.0);
+
+		// Wet melt-line darkening right below snow cap
+		float wet_rim = smoothstep(0.05, 0.35, snow_mask) * (1.0 - smoothstep(0.35, 0.75, snow_mask));
+		col = mix(col, col * 0.62, wet_rim * 0.65);
+		rough = mix(rough, 0.22, wet_rim * 0.75);
+
+		col = mix(col, snow_color.rgb * mix(0.90, 1.04, micro_n), snow_mask * 0.93);
+		rough = mix(rough, 0.55, snow_mask);
+		metal *= (1.0 - snow_mask);
+	}
+
 	ALBEDO = col;
-	ROUGHNESS = clamp(rough, 0.10, 1.0);
+	ROUGHNESS = clamp(rough, 0.08, 1.0);
 	METALLIC = clamp(metal, 0.0, 1.0);
 }

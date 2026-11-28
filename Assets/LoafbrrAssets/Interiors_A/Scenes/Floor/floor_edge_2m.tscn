@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://clm7e6hfju5c8"]
+[gd_scene format=4 uid="uid://clm7e6hfju5c8"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_dkiom"]
 [ext_resource type="Material" uid="uid://k107765ilw3v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_B_Mat.tres" id="2_o5i2n"]
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_odppc")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_450yp"]
 data = PackedVector3Array(5.96046e-08, -4.37114e-09, 0.1, -1, -0.2, 0.100001, -1, -4.37114e-09, 0.100001, 5.96046e-08, -4.37114e-09, 0.1, 5.96046e-08, -0.2, 0.1, -1, -0.2, 0.100001, 1, -4.37114e-09, 0.0999996, 5.96046e-08, -0.2, 0.1, 5.96046e-08, -4.37114e-09, 0.1, 1, -4.37114e-09, 0.0999996, 1, -0.2, 0.0999996, 5.96046e-08, -0.2, 0.1, 5.96046e-08, -0.2, 0.1, -1, -0.2, 5.30489e-07, -1, -0.2, 0.100001, 5.96046e-08, -0.2, 0.1, 2.98023e-08, -0.2, -1.21193e-07, -1, -0.2, 5.30489e-07, 1, -0.2, 0.0999996, 2.98023e-08, -0.2, -1.21193e-07, 5.96046e-08, -0.2, 0.1, 1, -0.2, 0.0999996, 1, -0.2, -7.72876e-07, 2.98023e-08, -0.2, -1.21193e-07, 5.96046e-08, -4.37114e-09, 0.1, -1, 0, 5.30489e-07, 2.98023e-08, 0, -1.21193e-07, 5.96046e-08, -4.37114e-09, 0.1, -1, -4.37114e-09, 0.100001, -1, 0, 5.30489e-07, 1, -4.37114e-09, 0.0999996, 2.98023e-08, 0, -1.21193e-07, 1, 0, -7.72876e-07, 1, -4.37114e-09, 0.0999996, 5.96046e-08, -4.37114e-09, 0.1, 2.98023e-08, 0, -1.21193e-07)
 
-[node name="Floor_Edge_2m" type="MeshInstance3D"]
+[node name="Floor_Edge_2m" type="MeshInstance3D" unique_id=1757144939]
 mesh = SubResource("ArrayMesh_sptg1")
-skeleton = NodePath("")
 
-[node name="Floor_Edge_2m" type="StaticBody3D" parent="."]
+[node name="Floor_Edge_2m" type="StaticBody3D" parent="." unique_id=1231593915]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_2m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_2m" unique_id=406491261]
 shape = SubResource("ConcavePolygonShape3D_450yp")

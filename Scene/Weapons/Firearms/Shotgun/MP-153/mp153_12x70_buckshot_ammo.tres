@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3 uid="uid://ded5swv8atl0c"]
+
+[ext_resource type="Texture2D" uid="uid://bggbqxybecigr" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_buckshot_icon.png" id="1_ritlk"]
+[ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+caliber = "12x70mm"
+penetration_power = 12.0
+pellet_count = 8
+spread_deg = 3.2
+name = "12x70mm Buckshot"
+description = "Standard 12-gauge 8-pellet 00 buckshot shell. Devastating at close range inside tight corridors."
+icon = ExtResource("1_ritlk")
+slot_background_preset = 1
+is_stackable = true
+stack_size = 40
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+metadata/_custom_type_script = "uid://6vgnb68cqtwh"

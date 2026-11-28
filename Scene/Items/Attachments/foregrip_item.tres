@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://7rfdom1uk8ov"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="1_itpa4"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
 attachment_slot = 2
 recoil_multiplier = 0.85
+empty_cartridge_surfaces = null
 name = "Foregrip"
 description = "Vertical foregrip. Noticeably tames recoil."
 drop_scene = "res://Scene/Items/Attachments/pickup_foregrip.tscn"
-item_size = Vector2(1, 1)

@@ -1,9 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://behnxdpmgnoej"]
 
 [ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_cogobj"]
 [ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_pickup"]
 [ext_resource type="Resource" path="res://Scene/Items/Attachments/tac30_scope_item.tres" id="3_item"]
 [ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
+size = Vector3(0.28, 0.09, 0.09)
 
 [sub_resource type="Resource" id="Resource_slot"]
 resource_local_to_scene = true
@@ -20,24 +23,21 @@ albedo_color = Color(0.1, 0.1, 0.12, 1)
 metallic = 0.4
 roughness = 0.5
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_col"]
-size = Vector3(0.28, 0.09, 0.09)
-
-[node name="Pickup_TAC30Scope" type="RigidBody3D"]
+[node name="Pickup_TAC30Scope" type="RigidBody3D" unique_id=2033988448]
 collision_layer = 3
 mass = 0.6
 script = ExtResource("1_cogobj")
 cogito_name = "TAC30 Riflescope"
 display_name = "TAC30 Riflescope"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2143807583]
 shape = SubResource("BoxShape3D_col")
 
-[node name="PickupComponent" parent="." instance=ExtResource("2_pickup")]
+[node name="PickupComponent" parent="." unique_id=519234734 instance=ExtResource("2_pickup")]
 slot_data = SubResource("Resource_slot")
 display_item_name = true
 
-[node name="Mesh" type="MeshInstance3D" parent="."]
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1100651098]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CylinderMesh_body")
 surface_material_override/0 = SubResource("StandardMaterial3D_dark")

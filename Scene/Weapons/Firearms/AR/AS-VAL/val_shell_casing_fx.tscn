@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dmr7nwb3p4aht"]
+
+[ext_resource type="Script" uid="uid://c4dn1kcpbnmlj" path="res://Scripts/Weapons/shell_casing_fx.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bfl5gh8wuwkns" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValRound.glb" id="2_model"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_val_round"]
+height = 0.039
+radius = 0.0056
+
+[node name="ValShellCasingFx" type="RigidBody3D" unique_id=2111291656]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1171724962]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, 1, 0, -1, 7.54979e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_val_round")
+
+[node name="CasingModel" parent="." unique_id=630648193 instance=ExtResource("2_model")]

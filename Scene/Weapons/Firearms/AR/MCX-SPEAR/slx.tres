@@ -1,16 +1,19 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://sl743ibe22w2"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
-[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SLX.glb" id="2"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cvsaim7w8gw" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/slx_icon.png" id="1_a70eq"]
+[ext_resource type="PackedScene" uid="uid://bbwt6fccv74dc" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SLX.glb" id="2"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_1cl1u"]
 
 [resource]
 script = ExtResource("1")
 attachment_slot = 1
-compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
-mount_scene = ExtResource("2")
-suppresses_muzzle_flash = true
 loudness_multiplier = 0.55
+suppresses_muzzle_flash = true
+mount_scene = ExtResource("2")
+compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+empty_cartridge_surfaces = null
 name = "SIG SLX 6.8"
 description = "Detachable suppressor for the SPEAR range pilot."
+icon = ExtResource("1_a70eq")
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
-item_size = Vector2i(2, 1)

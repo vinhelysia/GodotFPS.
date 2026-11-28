@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cup413l85syno"]
 
-[ext_resource type="Script" path="res://tools/ballistics_check.gd" id="1_check"]
+[ext_resource type="Script" uid="uid://sfli62tkop1q" path="res://tools/ballistics_check.gd" id="1_check"]
 
-[node name="BallisticsCheck" type="Node3D"]
+[node name="BallisticsCheck" type="Node3D" unique_id=1978236753]
 script = ExtResource("1_check")

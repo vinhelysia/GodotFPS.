@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bc8jxhqittw87"]
 
-[ext_resource type="Script" path="res://Scripts/Weapons/firearm_projectile.gd" id="1_usm1l"]
+[ext_resource type="Script" uid="uid://cavr2yhpy8x5l" path="res://Scripts/Weapons/firearm_projectile.gd" id="1_usm1l"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7lsc"]
 resource_name = "copper"
@@ -60,7 +60,6 @@ transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 [node name="7_62x39mm bullet" type="MeshInstance3D" parent="7_62x39 projectile" unique_id=575003327]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("ArrayMesh_q7jq3")
-skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=269239475]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 6.8698935e-11, -0.0015716553)

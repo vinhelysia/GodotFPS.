@@ -1,6 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://cdipxeo3hdd6l"]
 
-[ext_resource type="Script" path="res://Scripts/Enemies/corpse_container.gd" id="1_corpse"]
+[ext_resource type="Script" uid="uid://cah6ltlf5ysp5" path="res://Scripts/Enemies/corpse_container.gd" id="1_corpse"]
 [ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="2_interact"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_head"]
@@ -12,7 +12,7 @@ radius = 0.45
 [sub_resource type="SphereShape3D" id="SphereShape3D_pelvis"]
 radius = 0.4
 
-[node name="CorpseContainer" type="StaticBody3D"]
+[node name="CorpseContainer" type="StaticBody3D" unique_id=156182345]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_corpse")
@@ -20,18 +20,18 @@ display_name = "Dead Body"
 text_when_closed = "Loot"
 text_when_open = "Loot"
 
-[node name="BasicInteraction" parent="." instance=ExtResource("2_interact")]
+[node name="BasicInteraction" parent="." unique_id=527285361 instance=ExtResource("2_interact")]
 
-[node name="HeadShape" type="CollisionShape3D" parent="."]
+[node name="HeadShape" type="CollisionShape3D" parent="." unique_id=695132108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 shape = SubResource("SphereShape3D_head")
 
-[node name="TorsoShape" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+[node name="TorsoShape" type="CollisionShape3D" parent="." unique_id=1736107501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("SphereShape3D_torso")
 
-[node name="PelvisShape" type="CollisionShape3D" parent="."]
+[node name="PelvisShape" type="CollisionShape3D" parent="." unique_id=892805001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_pelvis")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1497764787]

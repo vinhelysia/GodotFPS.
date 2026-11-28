@@ -3,6 +3,8 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(0.0, 2.5) = 1.0;
 
 uniform bool is_directional = false;
 uniform float brick_rows = 0.0;
@@ -19,6 +21,10 @@ uniform float macro_contrast : hint_range(0.0, 0.5) = 0.16;
 uniform vec4 grime_color : source_color = vec4(0.16, 0.15, 0.13, 1.0);
 uniform vec4 peel_color : source_color = vec4(0.50, 0.46, 0.39, 1.0);
 uniform vec4 rust_color : source_color = vec4(0.36, 0.19, 0.12, 1.0);
+
+uniform bool winter_enabled = true;
+uniform float snow_amount : hint_range(0.0, 1.0) = 0.85;
+uniform vec4 snow_color : source_color = vec4(0.86, 0.89, 0.93, 1.0);
 
 varying vec3 world_pos;
 varying vec3 world_normal;
@@ -90,7 +96,7 @@ void vertex() {
 	local_pos = VERTEX;
 	local_normal = normalize(NORMAL);
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
 void fragment() {
@@ -142,6 +148,14 @@ void fragment() {
 	vec3 alb_b = textureGrad(albedo_tex, uv_b, dxb, dyb).rgb;
 	vec3 orm_a = textureGrad(orm_tex, uv_a, dxa, dya).rgb;
 	vec3 orm_b = textureGrad(orm_tex, uv_b, dxb, dyb).rgb;
+	vec3 nrm_a = textureGrad(normal_tex, uv_a, dxa, dya).rgb * 2.0 - 1.0;
+	vec3 nrm_b = textureGrad(normal_tex, uv_b, dxb, dyb).rgb * 2.0 - 1.0;
+	if (!is_directional) {
+		nrm_a.xy = rot90(nrm_a.xy, ia);
+		nrm_b.xy = rot90(nrm_b.xy, ib);
+	}
+	vec3 nrm = normalize(mix(nrm_a, nrm_b, blend_w));
+	float weather_bump = 0.0;
 
 	vec3 albedo = mix(alb_a, alb_b, blend_w);
 	vec3 orm = mix(orm_a, orm_b, blend_w);
@@ -173,6 +187,7 @@ void fragment() {
 		albedo = mix(albedo, sub_col, clamp(peel_mask, 0.0, 1.0));
 		albedo *= 1.0 - clamp(peel_lip, 0.0, 1.0) * 0.28;
 		rough = mix(rough, 0.95, clamp(peel_mask, 0.0, 1.0));
+		weather_bump += clamp(peel_lip, 0.0, 1.0) * 0.55 + clamp(peel_mask, 0.0, 1.0) * 0.25;
 	}
 
 	// Non-repeating world-space rust spots for metal
@@ -182,6 +197,7 @@ void fragment() {
 		albedo = mix(albedo, rust_color.rgb * mix(0.82, 1.15, fine_detail), rust_mask);
 		rough = mix(rough, 0.90, rust_mask);
 		metal = mix(metal, 0.05, rust_mask);
+		weather_bump += rust_mask * 0.35;
 	}
 
 	// Non-repeating gravity water drips & general grime
@@ -196,8 +212,31 @@ void fragment() {
 	albedo = mix(albedo, grime_color.rgb, total_dirty);
 	rough = mix(rough, 0.96, total_dirty * 0.65);
 
+	if (winter_enabled) {
+		vec3 gn = normalize(world_normal);
+		bool is_roof = (rust_strength > 0.45) || (local_pos.y > 11.4);
+		bool is_exterior_wall = (drip_strength >= 0.23) && (peel_strength < 0.45);
+		if (is_roof || is_exterior_wall) {
+			float roof_snow = smoothstep(0.16, 0.46, max(gn.y, 0.0) + (grime_n - 0.5) * 0.38);
+			float ledge_frost = smoothstep(0.46, 0.72, grime_n * 0.55 + fine_detail * 0.45 + floor_band * 0.45 + ceil_band * 0.35) * wall_mask * 0.70;
+			float snow_mask = clamp(max(roof_snow, ledge_frost) * snow_amount, 0.0, 1.0);
+
+			// Wet melting frost streaks below snow ledges & along vertical rain drips
+			float wet_streak = clamp(drip_mask * 0.85 + smoothstep(0.05, 0.32, snow_mask) * (1.0 - smoothstep(0.32, 0.72, snow_mask)), 0.0, 1.0);
+			albedo = mix(albedo, albedo * 0.64, wet_streak * 0.55);
+			rough = mix(rough, 0.20, wet_streak * 0.75);
+
+			albedo = mix(albedo, snow_color.rgb * mix(0.90, 1.04, fine_detail), snow_mask * 0.93);
+			rough = mix(rough, 0.55, snow_mask);
+			metal *= (1.0 - snow_mask);
+			weather_bump *= (1.0 - snow_mask * 0.5);
+		}
+	}
+
 	ALBEDO = albedo;
 	ROUGHNESS = clamp(rough, 0.08, 1.0);
 	METALLIC = clamp(metal, 0.0, 1.0);
 	AO = orm.r;
+	NORMAL_MAP = clamp(nrm * 0.5 + 0.5, 0.0, 1.0);
+	NORMAL_MAP_DEPTH = normal_scale * (1.0 + weather_bump);
 }

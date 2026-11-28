@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://cw5qa3alkbwg6"]
+
+[ext_resource type="Texture2D" uid="uid://csvuuuyxkddqx" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_30_icon.png" id="1_lpku5"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://jsv6iiccs2u0" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp6_ammo.tres" id="2_ammo"]
+[ext_resource type="ArrayMesh" uid="uid://cc02xcpvnri82" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine30.obj" id="3_mesh"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="4_vyh0t"]
+[ext_resource type="PackedScene" uid="uid://du4yi7710gt5q" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine30.glb" id="5_vyh0t"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+ads_time_multiplier = 1.05
+magazine_capacity = 30
+magazine_ammo_item = ExtResource("2_ammo")
+magazine_mesh = ExtResource("3_mesh")
+compatible_weapons = Array[String](["AS VAL"])
+preview_scene = ExtResource("5_vyh0t")
+empty_cartridge_surfaces = PackedInt32Array(2, 3)
+name = "AS VAL 30-round magazine"
+description = "Extended 30-round SR3M/VAL steel 9x39mm magazine."
+icon = ExtResource("1_lpku5")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)

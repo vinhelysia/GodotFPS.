@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://d1k524caa7pbs"]
+
+[ext_resource type="PackedScene" uid="uid://c10dgofoghuos" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine20Empty.glb" id="1_8ebs6"]
+[ext_resource type="Texture2D" uid="uid://d20tjmm1q678w" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_20_icon.png" id="1_nh6is"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://yebpjhciu2kx" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp5_ammo.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_ejgxe"]
+[ext_resource type="PackedScene" uid="uid://cj4ahj2ns0jl4" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine20.glb" id="5_75y60"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+magazine_capacity = 20
+magazine_ammo_item = ExtResource("2_ammo")
+compatible_weapons = Array[String](["AS VAL"])
+preview_scene = ExtResource("5_75y60")
+empty_preview_scene = ExtResource("1_8ebs6")
+empty_cartridge_surfaces = null
+name = "AS VAL 20-round magazine"
+description = "Standard 20-round 6L25 polymer 9x39mm magazine for the AS VAL."
+icon = ExtResource("1_nh6is")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)

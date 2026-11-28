@@ -5,6 +5,10 @@ uniform sampler2D palette_tex : source_color, filter_nearest, repeat_disable;
 uniform float grime_strength : hint_range(0.0, 1.0) = 0.44;
 uniform float rust_strength : hint_range(0.0, 1.0) = 0.36;
 
+uniform bool winter_enabled = true;
+uniform float snow_amount : hint_range(0.0, 1.0) = 0.84;
+uniform vec4 snow_color : source_color = vec4(0.86, 0.89, 0.93, 1.0);
+
 varying vec3 world_pos;
 varying vec3 world_normal;
 varying vec3 local_pos;
@@ -59,7 +63,7 @@ void vertex() {
 	local_pos = VERTEX;
 	local_normal = normalize(NORMAL);
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	world_normal = normalize(MODEL_NORMAL_MATRIX * NORMAL);
 }
 
 void fragment() {
@@ -108,7 +112,20 @@ void fragment() {
 	col = mix(col, vec3(0.15, 0.14, 0.12), total_dirt);
 	rough = mix(rough, 0.95, total_dirt * 0.65);
 
+	if (winter_enabled) {
+		vec3 gn = normalize(world_normal);
+		float top_snow = smoothstep(0.18, 0.48, max(gn.y, 0.0) + (macro_n - 0.5) * 0.38);
+		float frost_base = smoothstep(0.46, 0.74, macro_n * 0.6 + med_n * 0.4) * (1.0 - smoothstep(0.0, 1.1, h_above)) * 0.58;
+		float snow_mask = clamp(max(top_snow, frost_base) * snow_amount, 0.0, 1.0);
+		float wet_rim = smoothstep(0.05, 0.35, snow_mask) * (1.0 - smoothstep(0.35, 0.72, snow_mask));
+		col = mix(col, col * 0.62, wet_rim * 0.6);
+		rough = mix(rough, 0.22, wet_rim * 0.7);
+		col = mix(col, snow_color.rgb * mix(0.90, 1.04, micro_n), snow_mask * 0.92);
+		rough = mix(rough, 0.56, snow_mask);
+		metal *= (1.0 - snow_mask);
+	}
+
 	ALBEDO = col;
-	ROUGHNESS = clamp(rough, 0.15, 1.0);
+	ROUGHNESS = clamp(rough, 0.12, 1.0);
 	METALLIC = clamp(metal, 0.0, 1.0);
 }

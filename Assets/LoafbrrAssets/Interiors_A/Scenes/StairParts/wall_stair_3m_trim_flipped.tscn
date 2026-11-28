@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://cm3b7tt5au187"]
+[gd_scene format=4 uid="uid://cm3b7tt5au187"]
 
 [ext_resource type="Material" uid="uid://b7hge802pa85x" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Wall_A_Mat.tres" id="1_bo8iu"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_vvh8u")
 
-[node name="Wall_Stair_3m_Trim_Flipped" type="MeshInstance3D"]
+[node name="Wall_Stair_3m_Trim_Flipped" type="MeshInstance3D" unique_id=603625756]
 mesh = SubResource("ArrayMesh_spxsh")
-skeleton = NodePath("")

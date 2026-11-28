@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://cle8j7bwf18xx"]
+[gd_scene format=4 uid="uid://cle8j7bwf18xx"]
 
 [ext_resource type="Material" uid="uid://b7hge802pa85x" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Wall_A_Mat.tres" id="1_wgg1l"]
 
@@ -39,11 +39,10 @@ shadow_mesh = SubResource("ArrayMesh_nba7q")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_vorgr"]
 data = PackedVector3Array(0.45, 3, 0.5, 0.45, 0, 0.5, -0.45, 0, 0.5, -0.45, 3, -0.5, -0.45, 0, -0.5, 0.45, 0, -0.5, 0.5, 3, -0.45, 0.5, 0, 0.45, 0.5, 3, 0.45, -0.5, 3, 0.45, -0.5, 0, 0.45, -0.5, 0, -0.45, -0.45, 3, 0.5, -0.45, 0, 0.5, -0.5, 0, 0.45, 0.5, 0, -0.45, 0.45, 3, -0.5, 0.45, 0, -0.5, -0.45, 0, -0.5, -0.45, 3, -0.5, -0.5, 3, -0.45, 0.45, 0, 0.5, 0.45, 3, 0.5, 0.5, 3, 0.45, 0.45, 3, 0.5, -0.45, 0, 0.5, -0.45, 3, 0.5, 0.5, 0, -0.45, 0.5, 3, -0.45, 0.45, 3, -0.5, -0.45, 0, -0.5, -0.5, 3, -0.45, -0.5, 0, -0.45, -0.45, 3, 0.5, -0.5, 0, 0.45, -0.5, 3, 0.45, -0.45, 3, -0.5, 0.45, 0, -0.5, 0.45, 3, -0.5, -0.5, 3, 0.45, -0.5, 0, -0.45, -0.5, 3, -0.45, 0.45, 0, 0.5, 0.5, 3, 0.45, 0.5, 0, 0.45, 0.5, 3, -0.45, 0.5, 0, -0.45, 0.5, 0, 0.45)
 
-[node name="Wall_Pillar_C" type="MeshInstance3D"]
+[node name="Wall_Pillar_C" type="MeshInstance3D" unique_id=239323904]
 mesh = SubResource("ArrayMesh_guq4s")
-skeleton = NodePath("")
 
-[node name="Wall_Pillar_C" type="StaticBody3D" parent="."]
+[node name="Wall_Pillar_C" type="StaticBody3D" parent="." unique_id=1855044782]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Pillar_C"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Pillar_C" unique_id=1500903870]
 shape = SubResource("ConcavePolygonShape3D_vorgr")

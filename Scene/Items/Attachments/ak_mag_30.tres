@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://bd023s7vc1tau"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_bep3i"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,6 +10,7 @@ attachment_slot = 4
 magazine_capacity = 30
 magazine_ammo_item = ExtResource("2_ammo")
 compatible_weapons = Array[String](["AK-47"])
+empty_cartridge_surfaces = null
 name = "AK 30-rnd Mag (7.62x39)"
 description = "Standard steel 30-round AK magazine. Nothing special, always works."
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

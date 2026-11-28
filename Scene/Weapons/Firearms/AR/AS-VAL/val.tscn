@@ -1,0 +1,447 @@
+[gd_scene format=3 uid="uid://drr4xkt0d60pb"]
+
+[ext_resource type="ArrayMesh" uid="uid://b8uv1rlpaf7e4" path="res://Assets/Weapons/FirstPersonArms/Pilots/ak47_mannequin_hands_mesh.res" id="27_ucev8"]
+[ext_resource type="Skin" uid="uid://jthmv7j475kh" path="res://Assets/Weapons/FirstPersonArms/Pilots/ak47_mannequin_hands_skin.res" id="28_dknw6"]
+[ext_resource type="PackedScene" uid="uid://dv02ywkjvxuwh" path="res://Assets/Weapons/FirstPersonArms/tarkov_spear_arms.tscn" id="arms_scene"]
+[ext_resource type="Script" uid="uid://cqpy1l5noeia0" path="res://Scripts/Weapons/Helpers/first_person_forearm_twist.gd" id="forearm_twist_gd"]
+[ext_resource type="PackedScene" uid="uid://birxdeqymkldh" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValBody.glb" id="glb_body"]
+[ext_resource type="PackedScene" uid="uid://bukr0dhec6ijx" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValBolt.glb" id="glb_bolt"]
+[ext_resource type="PackedScene" uid="uid://cj4ahj2ns0jl4" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine20.glb" id="glb_mag20"]
+[ext_resource type="PackedScene" uid="uid://c10dgofoghuos" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine20Empty.glb" id="glb_mag20_empty"]
+[ext_resource type="PackedScene" uid="uid://ho3qs3k2xvf1" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagRelease.glb" id="glb_mag_release"]
+[ext_resource type="PackedScene" uid="uid://bfl5gh8wuwkns" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValRound.glb" id="glb_round"]
+[ext_resource type="PackedScene" uid="uid://hv0dkyllqqrh" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValSafetyLever.glb" id="glb_safety"]
+[ext_resource type="PackedScene" uid="uid://cr88ofo4e4cse" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValFireSelector.glb" id="glb_selector"]
+[ext_resource type="PackedScene" uid="uid://cd0om6x50vx56" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValStock.glb" id="glb_stock"]
+[ext_resource type="PackedScene" uid="uid://ci6m8wptpfax7" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValTrigger.glb" id="glb_trigger"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/val_left_magazine.tres" id="grip_left_mag"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/val_left_support.tres" id="grip_left_support"]
+[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/val_right_grip.tres" id="grip_right"]
+[ext_resource type="AudioStream" uid="uid://3if5m4jqlils" path="res://Assets/SFX/Firearm/AS_VAL/ak74_round_in_chamber.wav" id="sfx_foley_AmmoIn"]
+[ext_resource type="AudioStream" uid="uid://pegikxygebsh" path="res://Assets/SFX/Firearm/AS_VAL/val_boltin.wav" id="sfx_foley_BoltIn"]
+[ext_resource type="AudioStream" uid="uid://cfffbkvum1r6h" path="res://Assets/SFX/Firearm/AS_VAL/val_boltout.wav" id="sfx_foley_BoltOut"]
+[ext_resource type="AudioStream" uid="uid://dsctyyqwoalvv" path="res://Assets/SFX/Firearm/AS_VAL/kedr_magrelease_button.wav" id="sfx_foley_Button"]
+[ext_resource type="AudioStream" uid="uid://c33v4vp164ny" path="res://Assets/SFX/Firearm/AS_VAL/weap_in.wav" id="sfx_foley_Draw"]
+[ext_resource type="AudioStream" uid="uid://d3p4j2gxwa2bc" path="res://Assets/SFX/Firearm/AS_VAL/ak74_trigger_empty.wav" id="sfx_foley_DryFire"]
+[ext_resource type="AudioStream" uid="uid://bbhd6mlvpi8cr" path="res://Assets/SFX/Firearm/AS_VAL/m203_hand_final_movement.wav" id="sfx_foley_GunFlip"]
+[ext_resource type="AudioStream" uid="uid://c7m35bc7n0k6i" path="res://Assets/SFX/Firearm/AS_VAL/sr2m_flip_01.wav" id="sfx_foley_GunFlip1"]
+[ext_resource type="AudioStream" uid="uid://duo2agukbtqct" path="res://Assets/SFX/Firearm/AS_VAL/m203_flip_2.wav" id="sfx_foley_GunFlip2"]
+[ext_resource type="AudioStream" uid="uid://4axjg2dcqn0p" path="res://Assets/SFX/Firearm/AS_VAL/hand_grip3.wav" id="sfx_foley_HandOff"]
+[ext_resource type="AudioStream" uid="uid://74uj6rlrhksi" path="res://Assets/SFX/Firearm/AS_VAL/hand_grip4.wav" id="sfx_foley_HandOn"]
+[ext_resource type="AudioStream" uid="uid://bo8krdg38vfu0" path="res://Assets/SFX/Firearm/AS_VAL/weap_out.wav" id="sfx_foley_Holster"]
+[ext_resource type="AudioStream" uid="uid://dlwkmvthh26tf" path="res://Assets/SFX/Firearm/AS_VAL/val_magin.wav" id="sfx_foley_MagIn"]
+[ext_resource type="AudioStream" uid="uid://dx51yk1stgp0d" path="res://Assets/SFX/Firearm/AS_VAL/ak_magin_fail1.wav" id="sfx_foley_MagInFail"]
+[ext_resource type="AudioStream" uid="uid://bg1ka1aukib5b" path="res://Assets/SFX/Firearm/AS_VAL/val_magout.wav" id="sfx_foley_MagOut"]
+[ext_resource type="AudioStream" uid="uid://dlyyhi7ggk0c" path="res://Assets/SFX/Firearm/AS_VAL/weap_mag_pullout.wav" id="sfx_foley_MagPullOut"]
+[ext_resource type="AudioStream" uid="uid://cxfb37r634ulj" path="res://Assets/SFX/Firearm/AS_VAL/weap_magin_sbrosnik.wav" id="sfx_foley_MagSbrosnik"]
+[ext_resource type="AudioStream" uid="uid://c4kr5udmd33uu" path="res://Assets/SFX/Firearm/AS_VAL/ak74_trigger_hammer.wav" id="sfx_foley_Misfire"]
+[ext_resource type="AudioStream" uid="uid://cf8lvy64qop31" path="res://Assets/SFX/Firearm/AS_VAL/vss_outdoor_close_01.wav" id="sfx_shoot"]
+[ext_resource type="AnimationLibrary" uid="uid://b0vx2fub3cikm" path="res://Assets/Weapons/FirstPersonArms/val_core_animations.tres" id="val_anims"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_shell_casing_fx.tscn" id="val_casing_fx"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_data.tres" id="val_data"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/native_recoil.tres" id="val_recoil"]
+[ext_resource type="Script" uid="uid://dxdfkysqqv7b7" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val.gd" id="val_script"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/shell_ejection.tres" id="val_shell_ejection"]
+
+[node name="AS_VAL" type="Node3D" unique_id=535254715 node_paths=PackedStringArray("wieldable_mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, -0.105, -0.285)
+visible = false
+script = ExtResource("val_script")
+foley = Dictionary[StringName, AudioStream]({
+&"AmmoIn": ExtResource("sfx_foley_AmmoIn"),
+&"BoltIn": ExtResource("sfx_foley_BoltIn"),
+&"BoltOut": ExtResource("sfx_foley_BoltOut"),
+&"Button": ExtResource("sfx_foley_Button"),
+&"Draw": ExtResource("sfx_foley_Draw"),
+&"DryFire": ExtResource("sfx_foley_DryFire"),
+&"GunFlip": ExtResource("sfx_foley_GunFlip"),
+&"GunFlip1": ExtResource("sfx_foley_GunFlip1"),
+&"GunFlip2": ExtResource("sfx_foley_GunFlip2"),
+&"HandOff": ExtResource("sfx_foley_HandOff"),
+&"HandOn": ExtResource("sfx_foley_HandOn"),
+&"Holster": ExtResource("sfx_foley_Holster"),
+&"MagIn": ExtResource("sfx_foley_MagIn"),
+&"MagInFail": ExtResource("sfx_foley_MagInFail"),
+&"MagOut": ExtResource("sfx_foley_MagOut"),
+&"MagPullOut": ExtResource("sfx_foley_MagPullOut"),
+&"MagSbrosnik": ExtResource("sfx_foley_MagSbrosnik"),
+&"Misfire": ExtResource("sfx_foley_Misfire")
+})
+weapon_data = ExtResource("val_data")
+shell_casing_scene = ExtResource("val_casing_fx")
+shell_ejection_profile = ExtResource("val_shell_ejection")
+sound_shoot = ExtResource("sfx_shoot")
+ads_fov = 50.0
+default_position = Vector3(0.165, -0.105, -0.285)
+ads_position = Vector3(0, -0.0345, -0.228)
+aim_recoil_values = Vector3(0.03, 0.035, 0)
+hip_shot_position_offset = Vector3(0, 0.005, 0.018)
+hip_shot_rotation_deg = Vector3(0.2, 0, 0)
+ads_shot_position_offset = Vector3(0, 0.003, 0.01)
+ads_shot_rotation_deg = Vector3(0.12, 0, 0)
+native_recoil_profile = ExtResource("val_recoil")
+shoot_kick_out_time = 0.025
+shoot_return_time = 0.055
+fire_part_node = NodePath("Rig/Bolt")
+fire_part_position_offset = Vector3(0, 0, 0.098449)
+fire_part_out_time = 0.022
+fire_part_return_time = 0.038
+anim_shoot_ads = ""
+anim_reload_empty_ads = ""
+anim_reload_ads = ""
+trigger_rotation_axis = 0
+trigger_min_hold_time = 0.08
+obstruction_pull_back = 0.22
+obstruction_yaw_deg = 35.0
+obstruction_roll_deg = 22.0
+wieldable_mesh = NodePath(".")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2077854809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.432557)
+max_polyphony = 8
+bus = &"SFX"
+
+[node name="Rig" type="Node3D" parent="." unique_id=913138151]
+
+[node name="Bolt" type="RemoteTransform3D" parent="Rig" unique_id=1949544384]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/CarrierPivot/CarrierMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="Magazine" type="RemoteTransform3D" parent="Rig" unique_id=997806868]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazinePivot/MagazineMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="ReplacementMagazine" type="RemoteTransform3D" parent="Rig" unique_id=1948569840]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ReplacementMagazinePivot/ReplacementMagazineMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="Selector" type="RemoteTransform3D" parent="Rig" unique_id=1033895220]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/SelectorPivot/SelectorMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="MagazineRelease" type="RemoteTransform3D" parent="Rig" unique_id=1548515562]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazineReleasePivot/MagazineReleaseMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="ChamberRound" type="RemoteTransform3D" parent="Rig" unique_id=1069602402]
+remote_path = NodePath("../../FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ChamberRoundPivot/ChamberRoundMotion")
+use_global_coordinates = false
+update_scale = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1993109982]
+libraries/ = ExtResource("val_anims")
+
+[node name="Hands" type="Node3D" parent="." unique_id=1507488553]
+
+[node name="RightHandGrip" type="Marker3D" parent="Hands" unique_id=1075386878]
+transform = Transform3D(0.10911778, -0.05415028, 0.9925531, 0.2745185, 0.9613246, 0.02226683, -0.9553708, 0.27004462, 0.11976272, 0.01951684, -0.1024041, 0.226728)
+
+[node name="ClipMotion" type="Node3D" parent="Hands/RightHandGrip" unique_id=1482333928]
+
+[node name="Hand" type="Marker3D" parent="Hands/RightHandGrip/ClipMotion" unique_id=1864643350]
+
+[node name="LeftHandGrip" type="Marker3D" parent="Hands" unique_id=1875965120]
+transform = Transform3D(0.266551, 0.63501394, -0.7250577, -0.00825182, -0.75074315, -0.6605438, -0.9637859, 0.18205164, -0.19487074, -0.04786883, -0.03927054, -0.02655126)
+
+[node name="ReloadMotion" type="Node3D" parent="Hands/LeftHandGrip" unique_id=703761016]
+
+[node name="Hand" type="Marker3D" parent="Hands/LeftHandGrip/ReloadMotion" unique_id=1104351689]
+
+[node name="FirstPersonArms" parent="." unique_id=1301207450 node_paths=PackedStringArray("right_hand", "left_hand", "left_grip_reference", "right_grip_reference") instance=ExtResource("arms_scene")]
+transform = Transform3D(-0.9999999, 0, 0, 0, 1.0000002, 3e-08, 0, 3e-08, -1.0000001, -0.15626056, -1.4142468, 0.46626666)
+right_hand = NodePath("../Hands/RightHandGrip/ClipMotion/Hand")
+left_hand = NodePath("../Hands/LeftHandGrip/ReloadMotion/Hand")
+left_grip_reference = NodePath("Model/FirstPersonArms/Skeleton3D/WeaponBone/LeftGripReference")
+right_grip_reference = NodePath("Model/FirstPersonArms/Skeleton3D/WeaponBone/RightGripReference")
+blend_weapon_grips = true
+
+[node name="RightTarget" parent="FirstPersonArms" index="0" unique_id=666959183]
+transform = Transform3D(-0.10911782, 0.054150216, -0.9925529, 0.27451834, 0.96132374, 0.02226687, 0.9553704, -0.2700443, -0.11976282, -0.17577742, 1.3118423, 0.23953867)
+
+[node name="Palm" parent="FirstPersonArms/RightTarget" index="0" unique_id=609683876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="RightElbow" parent="FirstPersonArms" index="1" unique_id=2117919006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43357617, 1.0305742, -0.0042392667)
+
+[node name="LeftTarget" parent="FirstPersonArms" index="2" unique_id=1938277656]
+transform = Transform3D(-0.2665508, -0.63501364, 0.7250576, -0.008251843, -0.750743, -0.66054267, 0.96378547, -0.18205129, 0.19487114, -0.10839176, 1.3749759, 0.49281797)
+
+[node name="Palm" parent="FirstPersonArms/LeftTarget" index="0" unique_id=633273792]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LeftElbow" parent="FirstPersonArms" index="3" unique_id=1509815418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1479627, 1.076073, 0.40754956)
+
+[node name="Skeleton3D" parent="FirstPersonArms/Model/FirstPersonArms" parent_id_path=PackedInt32Array(1301207450, 806302731) index="0" unique_id=801679309]
+bones/0/position = Vector3(-0.024709739, 1.4292039, 0.094690904)
+bones/0/rotation = Quaternion(-0.09663137, 0.047696322, -0.26464632, 0.95830566)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/position = Vector3(0.13337493, -2.2888183e-07, -3.8146972e-08)
+bones/1/rotation = Quaternion(0.074067876, -0.5809849, -0.3484374, 0.73182094)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/position = Vector3(0.29651204, 0, 0)
+bones/2/rotation = Quaternion(-0.07425774, -0.57399017, -0.09130948, 0.8103602)
+bones/2/scale = Vector3(1, 1, 1)
+bones/3/position = Vector3(0.08365142, 0, 7.6293944e-08)
+bones/3/rotation = Quaternion(-0.12196698, 0.0008687303, -0.00487724, 0.9925218)
+bones/3/scale = Vector3(1, 1, 1)
+bones/4/position = Vector3(0.083651505, 0, 0)
+bones/4/rotation = Quaternion(-0.24247326, 9.8473656e-08, -1.4818286e-07, 0.9701581)
+bones/4/scale = Vector3(1, 1, 1)
+bones/5/position = Vector3(0.08365135, -9.5367426e-08, -1.5258789e-07)
+bones/5/rotation = Quaternion(-0.72814506, -0.1953553, 0.34956154, 0.5562804)
+bones/5/scale = Vector3(1, 1, 1)
+bones/6/position = Vector3(0.04127674, -0.040041197, -0.020866394)
+bones/6/rotation = Quaternion(0.5648162, 0.060934804, -0.15793933, 0.80766624)
+bones/6/scale = Vector3(1, 1, 1)
+bones/7/position = Vector3(0.039770126, 0, -3.0517577e-07)
+bones/7/rotation = Quaternion(0.14495517, 0.11407438, 0.17345573, 0.9674131)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/position = Vector3(0.03727268, 0, 0)
+bones/8/rotation = Quaternion(-0.025962396, -0.083995156, 0.03381448, 0.9955538)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/position = Vector3(0.10533752, -0.036053848, 0.00031608582)
+bones/9/rotation = Quaternion(-0.016537124, 0.053382177, 0.29496795, 0.9538715)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/position = Vector3(0.05621475, 7.6293944e-08, -7.6293944e-08)
+bones/10/rotation = Quaternion(0.0032901051, 0.39768818, 0.0078901835, 0.9174808)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/position = Vector3(0.02714981, 1.5258789e-07, -3.8146972e-08)
+bones/11/rotation = Quaternion(0.0002090143, 0.4681549, 0.000537033, 0.88364625)
+bones/11/scale = Vector3(1, 1, 1)
+bones/12/position = Vector3(0.10750263, -0.008878708, 0.011885376)
+bones/12/rotation = Quaternion(-0.11795752, 0.2507781, 0.27751166, 0.9198824)
+bones/13/position = Vector3(0.058767546, 0, 7.6293944e-08)
+bones/13/rotation = Quaternion(-0.009719044, 0.56738585, -0.010577612, 0.82332677)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/position = Vector3(0.033498533, 7.6293944e-08, 3.8146972e-08)
+bones/14/rotation = Quaternion(0.00014122002, 0.47619292, 0.00027216814, 0.87934077)
+bones/14/scale = Vector3(1, 1, 1)
+bones/15/position = Vector3(0.10514481, 0.016265487, 0.0099269105)
+bones/15/rotation = Quaternion(-0.20874798, 0.4325688, 0.24760446, 0.8414277)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/position = Vector3(0.050605696, 1.5258789e-07, 0)
+bones/16/rotation = Quaternion(-0.02171687, 0.50707924, -0.030336596, 0.86109155)
+bones/16/scale = Vector3(1, 1, 1)
+bones/17/position = Vector3(0.030034637, 0, 0)
+bones/17/rotation = Quaternion(0.0002198534, 0.3802362, 0.00047736074, 0.92488927)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/position = Vector3(0.098697394, 0.03863449, 0.0021175384)
+bones/18/rotation = Quaternion(-0.34006748, 0.5530085, 0.20534363, 0.7323727)
+bones/18/scale = Vector3(1, 1, 1)
+bones/19/position = Vector3(0.040162582, 0, 1.9073485e-07)
+bones/19/rotation = Quaternion(3.9289436e-05, 0.40474403, 0.0001760871, 0.91443)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/position = Vector3(0.019784316, 7.6293944e-08, -7.6293944e-08)
+bones/20/rotation = Quaternion(0.00032381268, 0.2881386, 0.00090302917, 0.95758826)
+bones/20/scale = Vector3(1, 1, 1)
+bones/21/position = Vector3(-0.09389027, 1.4307805, 0.02249899)
+bones/21/rotation = Quaternion(-0.22737862, -0.0035781015, 0.9725669, -0.048987597)
+bones/21/scale = Vector3(1, 1, 1)
+bones/22/position = Vector3(0.11828607, 0.0038356017, -0.06147314)
+bones/22/rotation = Quaternion(-0.04442531, -0.4250689, 0.4316972, 0.7943427)
+bones/22/scale = Vector3(1, 1, 1)
+bones/23/position = Vector3(0.2965104, -7.6293944e-08, -4.5776366e-07)
+bones/23/rotation = Quaternion(-0.014033259, -0.78855103, 0.0553462, 0.6123129)
+bones/23/scale = Vector3(1, 1, 1)
+bones/24/position = Vector3(0.08365215, 0, 0)
+bones/24/rotation = Quaternion(0.04516168, -6.2257195e-06, -1.893085e-05, 0.9989797)
+bones/24/scale = Vector3(1, 1, 1)
+bones/25/position = Vector3(0.08365212, 1.5258789e-07, -1.5258789e-07)
+bones/25/rotation = Quaternion(0.08719017, -5.4628555e-07, -4.3084722e-07, 0.9961917)
+bones/25/scale = Vector3(1, 1, 1)
+bones/26/position = Vector3(0.08365219, -2.2888183e-07, 0)
+bones/26/rotation = Quaternion(0.69538355, -0.09315989, -0.3285259, 0.63232404)
+bones/26/scale = Vector3(1, 1, 1)
+bones/27/position = Vector3(0.041276548, 0.040041044, -0.020866089)
+bones/27/rotation = Quaternion(-0.58199495, 0.18533695, 0.23991583, 0.75456774)
+bones/27/scale = Vector3(1, 1, 1)
+bones/28/position = Vector3(0.0397702, 1.5258789e-07, 0)
+bones/28/rotation = Quaternion(-0.29137173, 0.22876364, -0.088030174, 0.92467314)
+bones/28/scale = Vector3(1, 1, 1)
+bones/29/position = Vector3(0.037272606, 0, -7.6293944e-08)
+bones/29/rotation = Quaternion(4.2194615e-06, 0.48510906, -1.2667343e-05, 0.87445366)
+bones/29/scale = Vector3(1, 1, 1)
+bones/30/position = Vector3(0.1053376, 0.036054, 0.00031621932)
+bones/30/rotation = Quaternion(-0.0708548, 0.037165392, -0.06473887, 0.9946895)
+bones/30/scale = Vector3(1, 1, 1)
+bones/31/position = Vector3(0.056214675, -3.0517577e-07, -1.9073485e-07)
+bones/31/rotation = Quaternion(8.654081e-06, 0.50523037, 4.461502e-05, 0.8629845)
+bones/31/scale = Vector3(1, 1, 1)
+bones/32/position = Vector3(0.027149944, 1.5258789e-07, 0)
+bones/32/rotation = Quaternion(1.951529e-05, 0.3778113, -6.0035476e-05, 0.92588264)
+bones/32/scale = Vector3(1, 1, 1)
+bones/33/position = Vector3(0.10750259, 0.008878708, 0.011885623)
+bones/33/rotation = Quaternion(0.032130904, 0.45639145, -0.156256, 0.8753619)
+bones/33/scale = Vector3(1, 1, 1)
+bones/34/position = Vector3(0.058766823, -1.5258789e-07, 1.1444092e-07)
+bones/34/rotation = Quaternion(1.0909439e-05, 0.67206466, 6.741748e-05, 0.7404924)
+bones/34/scale = Vector3(1, 1, 1)
+bones/35/position = Vector3(0.03349888, 1.5258789e-07, 9.536743e-09)
+bones/35/rotation = Quaternion(3.6968748e-05, 0.5014411, -7.424025e-05, 0.86519176)
+bones/35/scale = Vector3(1, 1, 1)
+bones/36/position = Vector3(0.10514488, -0.01626541, 0.0099271005)
+bones/36/rotation = Quaternion(0.09351281, 0.5046345, -0.14416888, 0.8460583)
+bones/36/scale = Vector3(1, 1, 1)
+bones/37/position = Vector3(0.05060552, 1.5258789e-07, 5.7220458e-08)
+bones/37/rotation = Quaternion(1.3374635e-06, 0.6176191, 3.0299392e-05, 0.7864774)
+bones/37/scale = Vector3(1, 1, 1)
+bones/38/position = Vector3(0.03003475, -1.5258789e-07, 9.536743e-09)
+bones/38/rotation = Quaternion(1.3437061e-05, 0.49450696, -2.9177809e-05, 0.86917365)
+bones/38/scale = Vector3(1, 1, 1)
+bones/39/position = Vector3(0.09869736, -0.03863449, 0.002117653)
+bones/39/rotation = Quaternion(0.18412885, 0.57380193, -0.12627558, 0.7879736)
+bones/39/scale = Vector3(1, 1, 1)
+bones/40/position = Vector3(0.040162373, 0, 0)
+bones/40/rotation = Quaternion(3.6882143e-06, 0.54700077, -1.3713121e-05, 0.8371321)
+bones/40/scale = Vector3(1, 1, 1)
+bones/41/position = Vector3(0.019784432, 1.5258789e-07, 1.9073486e-08)
+bones/41/rotation = Quaternion(-7.560288e-06, 0.41252425, 3.930788e-06, 0.9109466)
+bones/41/scale = Vector3(1, 1, 1)
+bones/43/position = Vector3(0, 0, 0)
+bones/43/rotation = Quaternion(0, 0, 0, 1)
+bones/44/position = Vector3(0, 0, 0)
+bones/44/rotation = Quaternion(0, 0, 0, 1)
+bones/45/position = Vector3(-0.15626058, 1.4142464, 0.46626666)
+bones/45/rotation = Quaternion(-2.8383874e-14, 1, 1.488132e-08, 1.1585658e-13)
+
+[node name="ArmsMesh" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="0" unique_id=627525783]
+mesh = ExtResource("27_ucev8")
+skin = ExtResource("28_dknw6")
+
+[node name="ArmsIK" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="1" unique_id=1871638475]
+settings/0/pole_direction = 6
+
+[node name="LeftHandPoser" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="2" unique_id=1778653814]
+grip_pose = ExtResource("grip_left_support")
+second_grip_pose = ExtResource("grip_left_mag")
+
+[node name="RightHandPoser" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="3" unique_id=744692690]
+grip_pose = ExtResource("grip_right")
+
+[node name="ForearmTwist" type="SkeletonModifier3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="5" unique_id=1233495435]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("forearm_twist_gd")
+
+[node name="WeaponBone" type="BoneAttachment3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="6" unique_id=528078944]
+bone_name = "weapon"
+bone_idx = 45
+
+[node name="Body" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1360978401]
+
+[node name="ValBody" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Body" unique_id=1331846235 instance=ExtResource("glb_body")]
+
+[node name="Rig" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=842924875]
+
+[node name="CarrierPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=424176359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.007098, 0.022331)
+
+[node name="CarrierMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/CarrierPivot" unique_id=1515719938]
+
+[node name="Bolt" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/CarrierPivot/CarrierMotion" unique_id=35405498 instance=ExtResource("glb_bolt")]
+
+[node name="MagazinePivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=324760196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09341, -0.01532)
+
+[node name="MagazineMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazinePivot" unique_id=236497980]
+
+[node name="Magazine" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazinePivot/MagazineMotion" unique_id=885657722 instance=ExtResource("glb_mag20")]
+
+[node name="EmptyMagazine" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazinePivot/MagazineMotion" unique_id=813634511 instance=ExtResource("glb_mag20_empty")]
+visible = false
+
+[node name="ReplacementMagazinePivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=2143436079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09341, -0.01532)
+
+[node name="ReplacementMagazineMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ReplacementMagazinePivot" unique_id=1885344046]
+
+[node name="ReplacementMagazine" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ReplacementMagazinePivot/ReplacementMagazineMotion" unique_id=74442937 instance=ExtResource("glb_mag20")]
+visible = false
+
+[node name="SelectorPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=1231699216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.029485, 0.10255)
+
+[node name="SelectorMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/SelectorPivot" unique_id=1805969990]
+
+[node name="Selector" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/SelectorPivot/SelectorMotion" unique_id=2043884793 instance=ExtResource("glb_selector")]
+
+[node name="SafetyLeverPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=1915257608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01046, -0.015992, 0.103962)
+
+[node name="SafetyLever" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/SafetyLeverPivot" unique_id=1007966192 instance=ExtResource("glb_safety")]
+
+[node name="MagazineReleasePivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=1297600544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045584, 0.041249)
+
+[node name="MagazineReleaseMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazineReleasePivot" unique_id=287468963]
+
+[node name="MagazineRelease" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/MagazineReleasePivot/MagazineReleaseMotion" unique_id=184127372 instance=ExtResource("glb_mag_release")]
+
+[node name="StockPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=1907593761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.013013, -0.013272, 0.165762)
+
+[node name="Stock" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/StockPivot" unique_id=1194004762 instance=ExtResource("glb_stock")]
+
+[node name="ChamberRoundPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig" unique_id=56178326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00063460344, -0.0009468745, -0.027702175)
+
+[node name="ChamberRoundMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ChamberRoundPivot" unique_id=1571103065]
+
+[node name="ChamberRound" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Rig/ChamberRoundPivot/ChamberRoundMotion" unique_id=1483131706 instance=ExtResource("glb_round")]
+visible = false
+
+[node name="TriggerPivot" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1564857705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015801, 0.088031)
+
+[node name="TriggerMotion" type="Node3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/TriggerPivot" unique_id=714342813]
+
+[node name="trigger" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/TriggerPivot/TriggerMotion" unique_id=1481191618 instance=ExtResource("glb_trigger")]
+
+[node name="Bullet_Point" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1156248785]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.432557)
+
+[node name="Grip_Point" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1014089800]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0758, 0.1403)
+
+[node name="Optic_Mount" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=2089819015]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.028, -0.02)
+
+[node name="AimCamera" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1413483865]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0345, 0.228)
+
+[node name="shell_eject_point" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=617609576]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, 0.006, -0.015)
+
+[node name="RightGripReference" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1256112714]
+transform = Transform3D(0.10911778, -0.05415028, 0.9925531, 0.2745185, 0.9613246, 0.02226683, -0.9553708, 0.27004462, 0.11976272, 0.01951684, -0.1024041, 0.226728)
+
+[node name="LeftGripReference" type="Marker3D" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone" unique_id=1953367093]
+transform = Transform3D(0.266551, 0.63501394, -0.7250577, -0.00825182, -0.75074315, -0.6605438, -0.9637859, 0.18205164, -0.19487074, -0.04786883, -0.03927054, -0.02655126)
+
+[editable path="FirstPersonArms"]

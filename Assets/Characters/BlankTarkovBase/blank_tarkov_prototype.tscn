@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://6cevyayp6lb2"]
+
+[ext_resource type="Script" uid="uid://dtnhrktam11f5" path="res://Assets/Characters/BlankTarkovBase/blank_tarkov_prototype.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://x70cuy51ljv0" path="res://Assets/Characters/BlankTarkovBase/blank_tarkov_operator.glb" id="2_op"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.32, 0.48, 0.72, 1)
+sky_horizon_color = Color(0.68, 0.76, 0.85, 1)
+ground_bottom_color = Color(0.24, 0.25, 0.27, 1)
+ground_horizon_color = Color(0.55, 0.57, 0.6, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.75
+ambient_light_energy = 0.7
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.54, 0.56, 0.58, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(14, 0.2, 14)
+
+[node name="BlankTarkovPrototype" type="Node3D" unique_id=44666767]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1454066874]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1392664927]
+transform = Transform3D(-0.607, 0.5729, -0.5507, 0, 0.6929, 0.7209, 0.7947, 0.4376, -0.4206, 0, 5, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.65
+shadow_enabled = true
+
+[node name="FillLight3D" type="DirectionalLight3D" parent="." unique_id=1028494264]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 4, 4)
+light_color = Color(0.82, 0.9, 1, 1)
+light_energy = 0.75
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=100887987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Operators" type="Node3D" parent="." unique_id=261891213]
+
+[node name="Operator_Rest" parent="Operators" unique_id=1262053710 instance=ExtResource("2_op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, 0)
+
+[node name="Operator_Stand" parent="Operators" unique_id=1487440652 instance=ExtResource("2_op")]
+
+[node name="Operator_Active" parent="Operators" unique_id=878727384 instance=ExtResource("2_op")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0, 0)
+
+[node name="Camera3PV" type="Camera3D" parent="." unique_id=1009156521]
+transform = Transform3D(1, 0, 0, 0, 0.9958, 0.0916, 0, -0.0916, 0.9958, 0, 1.25, 3.85)
+current = true
+fov = 48.0
+
+[node name="Camera1PV" type="Camera3D" parent="." unique_id=785051848]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.15, 1.05, 0.08)
+near = 0.03
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1302547876]
+
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=1246763315]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 780.0
+offset_bottom = 114.0
+
+[node name="StatusLabel" type="Label" parent="HUD/Panel" unique_id=1347758383]
+layout_mode = 2
+text = "Blank Tarkov Mannequin Loading..."

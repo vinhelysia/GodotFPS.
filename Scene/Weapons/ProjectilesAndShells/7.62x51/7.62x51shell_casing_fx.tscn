@@ -4,7 +4,7 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_tjfct"]
 height = 0.063999996
-radius = 0.0075395721
+radius = 0.007539572
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tudyn"]
 resource_name = "blt"
@@ -53,10 +53,9 @@ spin_speed = 7.0
 eject_local_axis = Vector3(-1, 0.1, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1806847873]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.0170212e-05, -1.9758344e-05, -0.0095949363)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -2.0170211e-05, -1.9758343e-05, -0.009594936)
 shape = SubResource("CylinderShape3D_tjfct")
 
 [node name="7_62x51 mag_001" type="MeshInstance3D" parent="." unique_id=813529820]
-transform = Transform3D(0, 0, 0.016722488, 0, 0.046451359, 0, -0.046451359, 0, 0, 0, 0, -0.019818006)
+transform = Transform3D(0, 0, 0.016722487, 0, 0.04645136, 0, -0.04645136, 0, 0, 0, 0, -0.019818006)
 mesh = SubResource("ArrayMesh_8b171")
-skeleton = NodePath("")

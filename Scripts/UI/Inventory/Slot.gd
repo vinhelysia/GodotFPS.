@@ -37,28 +37,32 @@ func using_grid(using_grid: bool):
 ## Multi-cell items slice their icon per grid cell. An item with no icon assigned
 ## still has to sit in the grid (it just shows an empty frame) — get_region()
 ## would call get_image() on a null texture and take the whole inventory down.
-func set_icon_region(x, y):
+func set_icon_region(x, y, source_texture: Texture2D = null):
 	if item_data == null:
 		return
 	_apply_item_background(Vector2i(x, y), false)
-	if item_data.icon == null:
+	var tex: Texture2D = source_texture if source_texture != null else item_data.icon
+	if tex == null:
 		return
-	var region = item_data.get_region(x, y)
-	texture_rect.texture = ImageTexture.create_from_image(region)
+	var region = item_data.get_region(x, y, tex)
+	if region != null:
+		texture_rect.texture = ImageTexture.create_from_image(region)
 
 
-func set_icon_region_rotated(x: int, y: int):
+func set_icon_region_rotated(x: int, y: int, source_texture: Texture2D = null):
 	if item_data == null:
 		return
 	_apply_item_background(Vector2i(x, y), false)
-	if item_data.icon == null:
+	var tex: Texture2D = source_texture if source_texture != null else item_data.icon
+	if tex == null:
 		return
-	var region = item_data.get_region_rotated(x, y)
-	texture_rect.texture = ImageTexture.create_from_image(region)
+	var region = item_data.get_region_rotated(x, y, tex)
+	if region != null:
+		texture_rect.texture = ImageTexture.create_from_image(region)
 
 
-func set_hotbar_icon():
-	texture_rect.texture = item_data.icon
+func set_hotbar_icon(source_texture: Texture2D = null):
+	texture_rect.texture = source_texture if source_texture != null else item_data.icon
 	_apply_item_background(Vector2i.ZERO, true)
 
 
@@ -227,14 +231,21 @@ func set_grabbed_dimensions():
 		item_size = Vector2i(item_size.y, item_size.x)
 	# The scene owns the visual cell size; the cursor must use that same scale.
 	size = custom_minimum_size * Vector2(item_size)
-	if is_rotated and item_data.icon != null:
+	var display_tex: Texture2D = item_data.icon
+	var icon_svc := ItemIconService.get_for(self)
+	if icon_svc != null:
+		var req := icon_svc.request_icon(item_data, &"grid")
+		var resolved := req.get("texture") as Texture2D
+		if resolved != null:
+			display_tex = resolved
+	if is_rotated and display_tex != null:
 		# Show the full icon pre-rotated 90° CW to match the swapped footprint
-		var img: Image = item_data.icon.get_image().duplicate()
+		var img: Image = display_tex.get_image().duplicate()
 		img.rotate_90(CLOCKWISE)
 		texture_rect.texture = ImageTexture.create_from_image(img)
 		_apply_item_background(Vector2i.ZERO, true)
 	else:
-		set_hotbar_icon()
+		set_hotbar_icon(display_tex)
 
 
 

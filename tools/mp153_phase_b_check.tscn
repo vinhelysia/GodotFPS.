@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://2eudxq6lqv0m"]
+
+[ext_resource type="PackedScene" uid="uid://u2jy8dgqxu7g" path="res://Scene/Range/shooting_range.tscn" id="1_range"]
+[ext_resource type="Script" uid="uid://5oeeyj66qw3s" path="res://tools/mp153_phase_b_check.gd" id="2_check"]
+
+[node name="ShootingRange" unique_id=434780838 instance=ExtResource("1_range")]
+script = ExtResource("2_check")
+
+[editable path="Targets/Target10"]
+[editable path="Targets/Target25"]
+[editable path="Targets/Target50"]
+[editable path="Targets/Target100"]
+[editable path="Player"]
+[editable path="SpearSupplies/SpareMagazine"]
+[editable path="SpearSupplies/SLX"]
+[editable path="NewWeaponSupplies/ValMag30"]
+[editable path="NewWeaponSupplies/ValAmmoSP5"]
+[editable path="NewWeaponSupplies/ValAmmoSP6"]
+[editable path="NewWeaponSupplies/SksMag20"]
+[editable path="NewWeaponSupplies/SksAmmo762"]
+[editable path="NewWeaponSupplies/MP153Tube7"]
+[editable path="NewWeaponSupplies/MP153AmmoBuckshot"]
+[editable path="NewWeaponSupplies/MP153AmmoSlug"]

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="WieldableItemPD" format=3 uid="uid://dyplgl2lq4m3i"]
 
 [ext_resource type="Texture2D" uid="uid://b4juxq6votn6o" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700.png" id="1_6ywfr"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_6piw0"]
 [ext_resource type="Texture2D" uid="uid://davc2sbh1w433" path="res://Scene/Weapons/Firearms/Bolt-action/M700/m700quick.png" id="2_droao"]
 [ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="2_hisdn"]
 [ext_resource type="PackedScene" uid="uid://dmdmar5r18j30" path="res://Scene/Weapons/Firearms/Bolt-action/M700/m700.tscn" id="3_6ywfr"]
@@ -10,7 +11,6 @@
 resource_local_to_scene = true
 script = ExtResource("2_hisdn")
 wieldable_scene = ExtResource("3_6ywfr")
-world_model = ExtResource("99_worldmodel")
 wieldable_data_icon = ExtResource("2_droao")
 quickslot_icon = ExtResource("2_droao")
 charge_max = 6.0
@@ -18,6 +18,7 @@ ammo_item_name = "7.62x51mm"
 charge_current = 6.0
 wieldable_range = 1000.0
 wieldable_damage = 80.0
+world_model = ExtResource("99_worldmodel")
 attachments = {
 0: "res://Scene/Items/Attachments/tac30_scope_item.tres",
 4: "res://Scene/Items/Attachments/m700_internal_5.tres"

@@ -225,22 +225,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4246658, 0.058147967, -5.96
 [node name="Cube" type="MeshInstance3D" parent="." unique_id=1101655010]
 transform = Transform3D(0.2283194, 0, 0, 0, 0.2283194, 0, 0, 0, 0.19379191, 0, 0, 0)
 mesh = SubResource("ArrayMesh_gjjpp")
-skeleton = NodePath("")
 
 [node name="Cylinder_001" type="MeshInstance3D" parent="." unique_id=1163671021]
 transform = Transform3D(-2.4610298e-08, -0.094237044, -6.107817e-09, 0.07629256, -2.3279648e-08, -0.03160138, -0.03160138, 1.718715e-08, -0.07629256, 0.05584554, 0.059166227, 0)
 mesh = SubResource("ArrayMesh_0wtq3")
-skeleton = NodePath("")
 
 [node name="Cylinder_002" type="MeshInstance3D" parent="." unique_id=851126428]
 transform = Transform3D(0.027407603, -1.6423796e-10, 0.01070489, 0.01070489, -2.398418e-09, -0.027407605, 1.3153549e-09, 0.022941463, -2.7886948e-09, -0.21879609, 0.019583806, 0.03559617)
 mesh = SubResource("ArrayMesh_muv6h")
-skeleton = NodePath("")
 
 [node name="trigger" type="MeshInstance3D" parent="." unique_id=637844281]
 transform = Transform3D(0.024727657, 0, 0, 0, 0.024727657, 0, 0, 0, 0.024727657, -0.20912884, -0.06350321, 0)
 mesh = SubResource("ArrayMesh_7j858")
-skeleton = NodePath("")
 
 [node name="Tac3014x24Riflescope" parent="." unique_id=367804236 instance=ExtResource("3_rxeuf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11561626, 0.17186859, 0.0009773622)

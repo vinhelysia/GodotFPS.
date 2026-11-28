@@ -1,127 +1,127 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://coa5085nmvynu"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/equipment_panel.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://ccp2uat2xm31q" path="res://Scripts/Inventory/equipment_panel.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://Scripts/Inventory/EquipmentSlotUI.tscn" id="2_slot"]
 
-[node name="EquipmentPanel" type="HBoxContainer"]
+[node name="EquipmentPanel" type="HBoxContainer" unique_id=244904102]
 script = ExtResource("1_script")
 
-[node name="LeftPanel" type="PanelContainer" parent="."]
+[node name="LeftPanel" type="PanelContainer" parent="." unique_id=1461944711]
 layout_mode = 2
 
-[node name="LeftMargin" type="MarginContainer" parent="LeftPanel"]
+[node name="LeftMargin" type="MarginContainer" parent="LeftPanel" unique_id=213808640]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="LeftContentVBox" type="VBoxContainer" parent="LeftPanel/LeftMargin"]
+[node name="LeftContentVBox" type="VBoxContainer" parent="LeftPanel/LeftMargin" unique_id=87239808]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="PanelHeaderLabel" type="Label" parent="LeftPanel/LeftMargin/LeftContentVBox"]
+[node name="PanelHeaderLabel" type="Label" parent="LeftPanel/LeftMargin/LeftContentVBox" unique_id=2106634999]
 visible = false
 layout_mode = 2
 text = "HEADER"
 
-[node name="EquipmentVBox" type="VBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox"]
+[node name="EquipmentVBox" type="VBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox" unique_id=498669520]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="Row1" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox"]
+[node name="Row1" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox" unique_id=1734558124]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Slot_Earpiece" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" instance=ExtResource("2_slot")]
+[node name="Slot_Earpiece" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" unique_id=1501645952 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"earpiece"
 slot_label = "Earpiece"
 
-[node name="Slot_Headwear" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" instance=ExtResource("2_slot")]
+[node name="Slot_Headwear" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" unique_id=1130212337 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"helmet"
 slot_label = "Headwear"
 
-[node name="Slot_FaceCover" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" instance=ExtResource("2_slot")]
+[node name="Slot_FaceCover" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row1" unique_id=1050167869 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"face_cover"
 slot_label = "Face Cover"
 
-[node name="Row2" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox"]
+[node name="Row2" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox" unique_id=79682806]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Slot_BodyArmor" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" instance=ExtResource("2_slot")]
+[node name="Slot_BodyArmor" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" unique_id=785670149 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"body_armor"
 slot_label = "Body Armor"
 
-[node name="Slot_Eyewear" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" instance=ExtResource("2_slot")]
+[node name="Slot_Eyewear" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" unique_id=1275208041 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"eyewear"
 slot_label = "Eyewear"
 
-[node name="Slot_Backpack" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" instance=ExtResource("2_slot")]
+[node name="Slot_Backpack" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row2" unique_id=1815139314 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"backpack"
 slot_label = "Backpack"
 
-[node name="Row3" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox"]
+[node name="Row3" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox" unique_id=1573816056]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Slot_OnSling" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row3" instance=ExtResource("2_slot")]
+[node name="Slot_OnSling" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row3" unique_id=239365854 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"primary_1"
 slot_shape = 1
 slot_label = "On Sling"
 hotkey_text = "1"
 
-[node name="Slot_Holster" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row3" instance=ExtResource("2_slot")]
+[node name="Slot_Holster" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row3" unique_id=1062373568 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"holster"
 slot_label = "Holster"
 hotkey_text = "3"
 
-[node name="Row4" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox"]
+[node name="Row4" type="HBoxContainer" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox" unique_id=831282014]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Slot_OnBack" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row4" instance=ExtResource("2_slot")]
+[node name="Slot_OnBack" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row4" unique_id=416721549 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"primary_2"
 slot_shape = 1
 slot_label = "On Back"
 hotkey_text = "2"
 
-[node name="Slot_Scabbard" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row4" instance=ExtResource("2_slot")]
+[node name="Slot_Scabbard" parent="LeftPanel/LeftMargin/LeftContentVBox/EquipmentVBox/Row4" unique_id=1187268716 instance=ExtResource("2_slot")]
 layout_mode = 2
 slot_id = &"melee"
 slot_label = "Scabbard"
 hotkey_text = "4"
 
-[node name="Spacer" type="Control" parent="."]
+[node name="Spacer" type="Control" parent="." unique_id=1810652758]
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 
-[node name="RightPanel" type="PanelContainer" parent="."]
+[node name="RightPanel" type="PanelContainer" parent="." unique_id=201886458]
 layout_mode = 2
 
-[node name="RightMargin" type="MarginContainer" parent="RightPanel"]
+[node name="RightMargin" type="MarginContainer" parent="RightPanel" unique_id=51013335]
 layout_mode = 2
 theme_override_constants/margin_left = 12
 theme_override_constants/margin_top = 12
 theme_override_constants/margin_right = 12
 theme_override_constants/margin_bottom = 12
 
-[node name="RightVBox" type="VBoxContainer" parent="RightPanel/RightMargin"]
+[node name="RightVBox" type="VBoxContainer" parent="RightPanel/RightMargin" unique_id=516118453]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="PocketsHeader" type="Label" parent="RightPanel/RightMargin/RightVBox"]
+[node name="PocketsHeader" type="Label" parent="RightPanel/RightMargin/RightVBox" unique_id=689191219]
 layout_mode = 2
 text = "POCKETS"
 
-[node name="PocketsSlot" type="VBoxContainer" parent="RightPanel/RightMargin/RightVBox"]
+[node name="PocketsSlot" type="VBoxContainer" parent="RightPanel/RightMargin/RightVBox" unique_id=1768410413]
 layout_mode = 2

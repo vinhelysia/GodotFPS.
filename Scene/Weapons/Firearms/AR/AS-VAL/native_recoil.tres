@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3 uid="uid://ba3uuigoii2ks"]
+
+[ext_resource type="Script" uid="uid://ddhqomehed4xp" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://f3pldoco4qq8" path="res://Scripts/Weapons/Helpers/eft_recoil_shot_group.gd" id="2_72uf6"]
+
+[resource]
+resource_name = "EFT native dynamics — AS VAL 9x39 calibration"
+script = ExtResource("1_script")
+rotation_strength = Vector2(15, 20)
+position_strength = Vector2(12, 18)
+angle_degrees = Vector2(84, 96)
+ads_multiplier = 0.55
+camera_multipliers = Vector2(0.032, -0.025)

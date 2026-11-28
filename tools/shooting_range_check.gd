@@ -51,7 +51,7 @@ func _ready() -> void:
 		_check(pic.equipped_wieldable_item == player.equipment.get_equipped(WEAPONS[number - 1][0]).inventory_item,
 			"Quickslot selects weapon %d" % number)
 		var gun := pic.equipped_wieldable_node as CogitoFirearm
-		var aim_camera := gun._optic_aim_camera if number == 2 else gun.get_node_or_null("AimCamera") as Marker3D
+		var aim_camera := gun._optic_aim_camera if number == 2 else (gun.get_node_or_null("AimCamera") if gun.get_node_or_null("AimCamera") != null else gun.get_node_or_null("%AimCamera")) as Marker3D
 		gun.action_secondary(false)
 		await get_tree().create_timer(gun._eff_ads_time + 0.1).timeout
 		var camera := gun.get_viewport().get_camera_3d()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://np5v5o8ks2r6"]
+[gd_scene format=4 uid="uid://np5v5o8ks2r6"]
 
 [ext_resource type="Material" uid="uid://b7hge802pa85x" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Wall_A_Mat.tres" id="1_y1bia"]
 
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_2h3bj")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ooxp8"]
 data = PackedVector3Array(-1.5, -4.37114e-09, 0.0999999, -0.97834, 2.12243, 0.1, -0.97834, -4.37114e-09, 0.0999999, 0.978341, -4.37114e-09, 0.0999999, 0.978341, 2.12243, 0.1, 1.5, -4.37114e-09, 0.0999999, 1.5, 3, -0.0999999, 0.978341, 2.12243, -0.1, 1.5, 4.37114e-09, -0.1, 1.5, 3, -0.0999999, -0.97834, 2.12243, -0.1, 0.978341, 2.12243, -0.1, -0.97834, 4.37114e-09, -0.1, -0.97834, 2.12243, -0.1, -1.5, 4.37114e-09, -0.1, -1.5, 3, 0.1, -0.97834, 2.12243, 0.1, -1.5, -4.37114e-09, 0.0999999, -0.97834, 2.12243, 0.1, -0.97834, 4.37114e-09, -0.1, -0.97834, -4.37114e-09, 0.0999999, 1.5, 3, 0.1, 0.978341, 2.12243, 0.1, -1.5, 3, 0.1, 1.5, 3, -0.0999999, -1.5, 3, -0.0999999, -0.97834, 2.12243, -0.1, 1.5, -4.37114e-09, 0.0999999, 0.978341, 2.12243, 0.1, 1.5, 3, 0.1, 0.978341, 2.12243, -0.1, -0.97834, 2.12243, 0.1, 0.978341, 2.12243, 0.1, 1.5, 4.37114e-09, -0.1, 0.978341, 2.12243, -0.1, 0.978341, 4.37114e-09, -0.1, -1.5, 3, 0.1, 0.978341, 2.12243, 0.1, -0.97834, 2.12243, 0.1, 0.978341, 4.37114e-09, -0.1, 0.978341, 2.12243, 0.1, 0.978341, -4.37114e-09, 0.0999999, -1.5, 4.37114e-09, -0.1, -0.97834, 2.12243, -0.1, -1.5, 3, -0.0999999, 0.978341, 2.12243, -0.1, -0.97834, 2.12243, -0.1, -0.97834, 2.12243, 0.1, -0.97834, 2.12243, 0.1, -0.97834, 2.12243, -0.1, -0.97834, 4.37114e-09, -0.1, 0.978341, 4.37114e-09, -0.1, 0.978341, 2.12243, -0.1, 0.978341, 2.12243, 0.1)
 
-[node name="Wall_3m_Door_B" type="MeshInstance3D"]
+[node name="Wall_3m_Door_B" type="MeshInstance3D" unique_id=915863080]
 mesh = SubResource("ArrayMesh_ebi4i")
-skeleton = NodePath("")
 
-[node name="Wall_3m_Door_B" type="StaticBody3D" parent="."]
+[node name="Wall_3m_Door_B" type="StaticBody3D" parent="." unique_id=1563170113]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_3m_Door_B"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_3m_Door_B" unique_id=577593114]
 shape = SubResource("ConcavePolygonShape3D_ooxp8")

@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c13c8tki4eoxj"]
 
-[ext_resource type="Script" path="res://tools/recoil_check.gd" id="1_check"]
+[ext_resource type="Script" uid="uid://bm5ux5fwrgbre" path="res://tools/recoil_check.gd" id="1_check"]
 
-[node name="RecoilCheck" type="Node3D"]
+[node name="RecoilCheck" type="Node3D" unique_id=706528488]
 script = ExtResource("1_check")

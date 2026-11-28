@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://c8qfghv0thl7v"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="1_188ar"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
@@ -9,6 +10,7 @@ recoil_multiplier = 0.9
 loudness_multiplier = 0.25
 suppresses_muzzle_flash = true
 compatible_weapons = Array[String](["AK-47"])
+empty_cartridge_surfaces = null
 name = "PBS-1 Suppressor"
 description = "PBS-1 suppressor for 7.62x39 AK. Hides muzzle flash and cuts gunshot loudness."
 drop_scene = "res://Scene/Items/Attachments/pickup_suppressor.tscn"

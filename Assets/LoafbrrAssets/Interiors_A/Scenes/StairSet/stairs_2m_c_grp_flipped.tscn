@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://84ixdvuoefmp"]
+[gd_scene format=4 uid="uid://84ixdvuoefmp"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_5nn1h"]
 [ext_resource type="Material" uid="uid://ckp17uxivi87k" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_B_Mat.tres" id="2_f0p7x"]
@@ -265,47 +265,42 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_8ydj1")
 
-[node name="Stairs_2m_C_Grp_Flipped" type="Node3D"]
+[node name="Stairs_2m_C_Grp_Flipped" type="Node3D" unique_id=484027913]
 
-[node name="Stairs_2m_C_Floor_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_C_Floor_Flipped" type="MeshInstance3D" parent="." unique_id=613641740]
 mesh = SubResource("ArrayMesh_w2lym")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_C_Floor_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Floor_Flipped"]
+[node name="Stairs_2m_C_Floor_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Floor_Flipped" unique_id=1665635318]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Floor_Flipped/Stairs_2m_C_Floor_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Floor_Flipped/Stairs_2m_C_Floor_Flipped" unique_id=169271489]
 shape = SubResource("ConcavePolygonShape3D_b8m10")
 
-[node name="Stairs_2m_C_Rail_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_C_Rail_Flipped" type="MeshInstance3D" parent="." unique_id=352548224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 mesh = SubResource("ArrayMesh_51grv")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_C_Rail_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Rail_Flipped"]
+[node name="Stairs_2m_C_Rail_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Rail_Flipped" unique_id=606369832]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Rail_Flipped/Stairs_2m_C_Rail_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Rail_Flipped/Stairs_2m_C_Rail_Flipped" unique_id=2072859165]
 shape = SubResource("ConcavePolygonShape3D_muaiq")
 
-[node name="Stairs_2m_C_Stair_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_C_Stair_Flipped" type="MeshInstance3D" parent="." unique_id=1140002498]
 mesh = SubResource("ArrayMesh_ej68j")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_C_Stair_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Stair_Flipped"]
+[node name="Stairs_2m_C_Stair_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Stair_Flipped" unique_id=1912717075]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Stair_Flipped/Stairs_2m_C_Stair_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Stair_Flipped/Stairs_2m_C_Stair_Flipped" unique_id=408737529]
 shape = SubResource("ConcavePolygonShape3D_5prkv")
 
-[node name="Stairs_2m_C_Wall_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_C_Wall_Flipped" type="MeshInstance3D" parent="." unique_id=2063370548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
 mesh = SubResource("ArrayMesh_jelyu")
-skeleton = NodePath("")
 
-[node name="Stairs_2m_C_Wall_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Wall_Flipped"]
+[node name="Stairs_2m_C_Wall_Flipped" type="StaticBody3D" parent="Stairs_2m_C_Wall_Flipped" unique_id=923763054]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Wall_Flipped/Stairs_2m_C_Wall_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_2m_C_Wall_Flipped/Stairs_2m_C_Wall_Flipped" unique_id=1186039808]
 shape = SubResource("ConcavePolygonShape3D_qgc6t")
 
-[node name="Stairs_2m_C_Wall_Trim_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_2m_C_Wall_Trim_Flipped" type="MeshInstance3D" parent="." unique_id=986494304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
 mesh = SubResource("ArrayMesh_k6vyx")
-skeleton = NodePath("")

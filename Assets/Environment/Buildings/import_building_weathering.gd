@@ -118,6 +118,78 @@ const MAT_PRESETS: Dictionary = {
 		"baseboard_dirt": 0.0,
 		"macro_contrast": 0.14,
 	},
+	"Ceramic_Tile": {
+		"is_directional": true,
+		"brick_rows": 8.0,
+		"align_cols": 8.0,
+		"grime_strength": 0.24,
+		"peel_strength": 0.0,
+		"rust_strength": 0.0,
+		"drip_strength": 0.22,
+		"baseboard_dirt": 0.20,
+		"macro_contrast": 0.10,
+		"normal_scale": 1.05,
+	},
+	"Porcelain_White": {
+		"is_directional": false,
+		"grime_strength": 0.20,
+		"peel_strength": 0.0,
+		"rust_strength": 0.0,
+		"drip_strength": 0.12,
+		"baseboard_dirt": 0.10,
+		"macro_contrast": 0.08,
+		"normal_scale": 0.65,
+	},
+	"Stainless_Brushed": {
+		"is_directional": true,
+		"grime_strength": 0.22,
+		"peel_strength": 0.0,
+		"rust_strength": 0.08,
+		"drip_strength": 0.10,
+		"baseboard_dirt": 0.0,
+		"macro_contrast": 0.10,
+		"normal_scale": 0.75,
+	},
+	"Fabric_Blanket": {
+		"is_directional": false,
+		"grime_strength": 0.24,
+		"peel_strength": 0.0,
+		"rust_strength": 0.0,
+		"drip_strength": 0.0,
+		"baseboard_dirt": 0.0,
+		"macro_contrast": 0.14,
+		"normal_scale": 0.95,
+	},
+	"Linoleum_Floor": {
+		"is_directional": true,
+		"grime_strength": 0.34,
+		"peel_strength": 0.0,
+		"rust_strength": 0.0,
+		"drip_strength": 0.0,
+		"baseboard_dirt": 0.0,
+		"macro_contrast": 0.14,
+		"normal_scale": 0.85,
+	},
+	"Paint_SafetyRed": {
+		"is_directional": false,
+		"grime_strength": 0.22,
+		"peel_strength": 0.08,
+		"rust_strength": 0.10,
+		"drip_strength": 0.08,
+		"baseboard_dirt": 0.0,
+		"macro_contrast": 0.10,
+		"normal_scale": 0.60,
+	},
+	"Mirror_Glass": {
+		"is_directional": false,
+		"grime_strength": 0.10,
+		"peel_strength": 0.0,
+		"rust_strength": 0.0,
+		"drip_strength": 0.05,
+		"baseboard_dirt": 0.0,
+		"macro_contrast": 0.04,
+		"normal_scale": 0.25,
+	},
 }
 
 
@@ -156,6 +228,8 @@ func _make_weathered_material(std: StandardMaterial3D, story_h: float) -> Shader
 		sm.set_shader_parameter("albedo_tex", std.albedo_texture)
 	if std.roughness_texture != null:
 		sm.set_shader_parameter("orm_tex", std.roughness_texture)
+	if std.normal_texture != null:
+		sm.set_shader_parameter("normal_tex", std.normal_texture)
 	sm.set_shader_parameter("story_height", story_h)
 
 	var preset: Dictionary = MAT_PRESETS.get(std.resource_name, {})

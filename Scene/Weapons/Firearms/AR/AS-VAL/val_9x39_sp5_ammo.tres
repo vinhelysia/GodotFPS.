@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3 uid="uid://yebpjhciu2kx"]
+
+[ext_resource type="Texture2D" uid="uid://bikkon4fayr1g" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+caliber = "9x39mm"
+penetration_power = 28.0
+name = "9x39mm SP-5"
+description = "Subsonic 9x39mm SP-5 gs cartridge engineered for the integrally suppressed AS VAL and VSS."
+icon = ExtResource("1_icon")
+slot_background_preset = 1
+is_stackable = true
+stack_size = 60
+drop_scene = "res://Scene/Items/Bullets/76239/7.62x39mm_Item.tscn"

@@ -20,7 +20,10 @@ var temp_screenshot : Image
 var is_pausemenu_open : bool:
 	set(value):
 		is_pausemenu_open = value
-		set_process_input(is_pausemenu_open)
+		if is_pausemenu_open:
+			InputRouter.push(_route_pause_input)
+		else:
+			InputRouter.remove(_route_pause_input)
 
 @onready var resume_game_button: Button = %ResumeGameButton
 @onready var save_button: CogitoUiButton = %SaveButton
@@ -158,7 +161,7 @@ func _on_back_to_menu_button_pressed():
 	emit_signal("back_to_main_pressed")
 
 
-func _input(event):
+func _route_pause_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("ui_cancel") or event.is_action_pressed("menu")) and !game_menu.visible:
 		accept_event()
 		options_tab_menu.hide()

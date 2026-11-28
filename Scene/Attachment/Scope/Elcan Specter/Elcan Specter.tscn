@@ -130,6 +130,7 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("2_ksxvo")
 shader_parameter/scope_texture = SubResource("ViewportTexture_elcan")
+shader_parameter/scope_view_enabled = false
 shader_parameter/scope_radius = 0.159
 shader_parameter/reticle_depth = 0.372
 shader_parameter/parallax_factor = 0.1
@@ -169,15 +170,12 @@ transform = Transform3D(3.75, 0, 0, 0, 3.75, 0, 0, 0, 3.75, 0, 0, 0)
 
 [node name="Object_18" type="MeshInstance3D" parent="Node3D" unique_id=966802404]
 mesh = SubResource("ArrayMesh_qejjl")
-skeleton = NodePath("")
 
 [node name="Object_19" type="MeshInstance3D" parent="Node3D" unique_id=1018741442]
 mesh = SubResource("ArrayMesh_nbyug")
-skeleton = NodePath("")
 
 [node name="Object_20" type="MeshInstance3D" parent="Node3D" unique_id=1504666493]
 mesh = SubResource("ArrayMesh_8c8sx")
-skeleton = NodePath("")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=362468776]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.6875, 0.311, 0)

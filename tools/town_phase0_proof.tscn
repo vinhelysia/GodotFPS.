@@ -4679,706 +4679,552 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_0" unique_id=1764814126]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_0" unique_id=640965957]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_0" unique_id=994544115]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_0_1" parent="Sample_TypeL_4x2" unique_id=1694258293 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_1" unique_id=893991192]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_1" unique_id=1742573584]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_0_1" unique_id=299587994]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_1_0" parent="Sample_TypeL_4x2" unique_id=1661972840 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_0" unique_id=235264839]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_0" unique_id=750484308]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_0" unique_id=438104859]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_1_1" parent="Sample_TypeL_4x2" unique_id=848090140 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_1" unique_id=506608903]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_1" unique_id=1477446265]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_1_1" unique_id=523642739]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_2_0" parent="Sample_TypeL_4x2" unique_id=427929026 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_0" unique_id=1483720456]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_0" unique_id=761906574]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_0" unique_id=1239049090]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_2_1" parent="Sample_TypeL_4x2" unique_id=734139870 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_1" unique_id=1834563543]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_1" unique_id=563485479]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_2_1" unique_id=1970357941]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_3_0" parent="Sample_TypeL_4x2" unique_id=184696937 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_0" unique_id=1523571732]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_0" unique_id=646848488]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_0" unique_id=1506878055]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_3_1" parent="Sample_TypeL_4x2" unique_id=1256396958 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_1" unique_id=1907922373]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_1" unique_id=2102196642]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L0_3_1" unique_id=84565530]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_0_0" parent="Sample_TypeL_4x2" unique_id=2021924900 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_0" unique_id=430818206]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_0" unique_id=750196607]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_0" unique_id=1476303131]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_0_1" parent="Sample_TypeL_4x2" unique_id=710042856 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_1" unique_id=729127590]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_1" unique_id=900867062]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_0_1" unique_id=1692642439]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_1_0" parent="Sample_TypeL_4x2" unique_id=746946963 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_0" unique_id=439862455]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_0" unique_id=980561214]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_0" unique_id=1323628954]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_1_1" parent="Sample_TypeL_4x2" unique_id=772131653 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_1" unique_id=1922967920]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_1" unique_id=1566041820]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_1_1" unique_id=2078671772]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_2_0" parent="Sample_TypeL_4x2" unique_id=2146353965 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_0" unique_id=854393334]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_0" unique_id=1845112518]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_0" unique_id=1694913165]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_2_1" parent="Sample_TypeL_4x2" unique_id=1825637414 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_1" unique_id=1682173998]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_1" unique_id=1152335981]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_2_1" unique_id=1310184857]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_3_0" parent="Sample_TypeL_4x2" unique_id=1426478806 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_0" unique_id=743379724]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_0" unique_id=2090770908]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_0" unique_id=1291079700]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_3_1" parent="Sample_TypeL_4x2" unique_id=41170926 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_1" unique_id=578014209]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_1" unique_id=1954087900]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Floor_L1_3_1" unique_id=1941743196]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_0" parent="Sample_TypeL_4x2" unique_id=955808112 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=1021800904]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=1470313821]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=504432767]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=653906552]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=23851158]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=386746076]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=328328848]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_0" unique_id=1463328071]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_0" parent="Sample_TypeL_4x2" unique_id=1694182914 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=1161344365]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=1130449125]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=1217962774]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=415598337]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=181306523]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=523437145]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=844429533]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_0" unique_id=1619516177]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_1" parent="Sample_TypeL_4x2" unique_id=1987498509 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=1543217556]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=864654429]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=595605875]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=1410426537]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=105672812]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=721299796]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=1253296629]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_1" unique_id=936731264]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_1" parent="Sample_TypeL_4x2" unique_id=1483457698 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1842632092]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1086438000]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1474629017]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1970759490]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1220122060]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1409983177]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1904810362]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_1" unique_id=1070156665]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_2" parent="Sample_TypeL_4x2" unique_id=1314953641 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=570728794]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=1161924012]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=425212132]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=1415297839]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=1367292236]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=902611912]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=815472826]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_2" unique_id=1362954534]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_2" parent="Sample_TypeL_4x2" unique_id=348518294 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=1461242892]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=1314404385]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=544289423]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=1435129578]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=315489580]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=1394978684]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=1766373857]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_2" unique_id=742444145]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_3" parent="Sample_TypeL_4x2" unique_id=1548552747 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=473491607]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=1771124207]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=145645809]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=1590463052]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=111303825]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=40368100]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=2052422840]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_N_3" unique_id=1571729044]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_3" parent="Sample_TypeL_4x2" unique_id=511457675 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=797924150]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=2052586271]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=787980867]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=212055150]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=476250938]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=1181282599]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=454226012]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_S_3" unique_id=1120698418]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_W_1" parent="Sample_TypeL_4x2" unique_id=1709658406 instance=ExtResource("5_2gyh3")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 0, 2)
 
 [node name="Wall_Breach_LeftShell2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=937184761]
 mesh = SubResource("ArrayMesh_foi4v")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_RightShell2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1882673454]
 mesh = SubResource("ArrayMesh_of5ib")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=136962505]
 mesh = SubResource("ArrayMesh_f1qy5")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1762046787]
 mesh = SubResource("ArrayMesh_cqnhj")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=672353110]
 mesh = SubResource("ArrayMesh_hxwup")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_10" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1915607697]
 mesh = SubResource("ArrayMesh_1hfbg")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_11" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1905976952]
 mesh = SubResource("ArrayMesh_t4qe1")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_12" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=53551619]
 mesh = SubResource("ArrayMesh_bb14i")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_13" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1947151023]
 mesh = SubResource("ArrayMesh_oelm4")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_14" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1517223613]
 mesh = SubResource("ArrayMesh_j6s26")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_15" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1596518460]
 mesh = SubResource("ArrayMesh_2wrya")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_16" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=952826060]
 mesh = SubResource("ArrayMesh_ia1l0")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_17" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=709866133]
 mesh = SubResource("ArrayMesh_s225e")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_18" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=1741325887]
 mesh = SubResource("ArrayMesh_jd4ch")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_W_1" unique_id=2054706058]
 mesh = SubResource("ArrayMesh_4ci0d")
-skeleton = NodePath("")
 
 [node name="Wall_G_E_1" parent="Sample_TypeL_4x2" unique_id=89586482 instance=ExtResource("5_2gyh3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0, 2)
 
 [node name="Wall_Breach_LeftShell2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=494727732]
 mesh = SubResource("ArrayMesh_foi4v")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_RightShell2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=979773144]
 mesh = SubResource("ArrayMesh_of5ib")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=2071293294]
 mesh = SubResource("ArrayMesh_f1qy5")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_5" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1216525931]
 mesh = SubResource("ArrayMesh_cqnhj")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_6" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1279177205]
 mesh = SubResource("ArrayMesh_hxwup")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_10" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=380308187]
 mesh = SubResource("ArrayMesh_1hfbg")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_11" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1969777403]
 mesh = SubResource("ArrayMesh_t4qe1")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_12" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1525134063]
 mesh = SubResource("ArrayMesh_bb14i")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_13" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=2106269653]
 mesh = SubResource("ArrayMesh_oelm4")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_14" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1848562950]
 mesh = SubResource("ArrayMesh_j6s26")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_15" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=901780220]
 mesh = SubResource("ArrayMesh_2wrya")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_16" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1023239998]
 mesh = SubResource("ArrayMesh_ia1l0")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_17" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=2091089547]
 mesh = SubResource("ArrayMesh_s225e")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_18" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=100415633]
 mesh = SubResource("ArrayMesh_jd4ch")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Wall_G_E_1" unique_id=1614569730]
 mesh = SubResource("ArrayMesh_4ci0d")
-skeleton = NodePath("")
 
 [node name="Corner_G_NW" parent="Sample_TypeL_4x2" unique_id=236677704 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NW" unique_id=560644720]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NW" unique_id=1449168949]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NW" unique_id=1070264329]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_NE" parent="Sample_TypeL_4x2" unique_id=1193811199 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NE" unique_id=1340083534]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NE" unique_id=1548704452]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_NE" unique_id=410639124]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_SW" parent="Sample_TypeL_4x2" unique_id=1690198486 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SW" unique_id=999005952]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SW" unique_id=1196493949]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SW" unique_id=1980055724]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_SE" parent="Sample_TypeL_4x2" unique_id=744028130 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SE" unique_id=395537381]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SE" unique_id=1010926426]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeL_4x2/Corner_G_SE" unique_id=1681145332]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Sample_TypeV_4x2" type="Node3D" parent="." unique_id=117126648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, 0)
@@ -5388,2050 +5234,1587 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_0" unique_id=853029589]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_0" unique_id=1135006883]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_0" unique_id=235364170]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_0_1" parent="Sample_TypeV_4x2" unique_id=1438295881 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_1" unique_id=632125309]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_1" unique_id=925608326]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_0_1" unique_id=879213884]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_1_0" parent="Sample_TypeV_4x2" unique_id=18768729 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_0" unique_id=30488063]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_0" unique_id=1203966563]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_0" unique_id=2060142284]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_1_1" parent="Sample_TypeV_4x2" unique_id=1679970708 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_1" unique_id=257136996]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_1" unique_id=2025325651]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_1_1" unique_id=1248831008]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_2_0" parent="Sample_TypeV_4x2" unique_id=300566359 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_0" unique_id=1065920705]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_0" unique_id=687752354]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_0" unique_id=2117817591]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_2_1" parent="Sample_TypeV_4x2" unique_id=768556720 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_1" unique_id=1757066843]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_1" unique_id=1428713956]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_2_1" unique_id=730351814]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_3_0" parent="Sample_TypeV_4x2" unique_id=1722779522 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_0" unique_id=1959600292]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_0" unique_id=1095203282]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_0" unique_id=1703115309]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L0_3_1" parent="Sample_TypeV_4x2" unique_id=761946619 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_1" unique_id=248440967]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_1" unique_id=922226929]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L0_3_1" unique_id=1557301715]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_0_0" parent="Sample_TypeV_4x2" unique_id=1491074554 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_0_0" unique_id=1405207781]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_0_0" unique_id=1880449564]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_0_0" unique_id=744344458]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_1_0" parent="Sample_TypeV_4x2" unique_id=170950001 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_0" unique_id=608129467]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_0" unique_id=534949783]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_0" unique_id=1402005029]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_1_1" parent="Sample_TypeV_4x2" unique_id=1778493074 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_1" unique_id=1865238242]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_1" unique_id=1097945639]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_1_1" unique_id=766193160]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_2_0" parent="Sample_TypeV_4x2" unique_id=1303161107 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_0" unique_id=1699144364]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_0" unique_id=846306727]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_0" unique_id=542104406]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_2_1" parent="Sample_TypeV_4x2" unique_id=2143709234 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_1" unique_id=128255975]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_1" unique_id=1996917686]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_2_1" unique_id=1506812371]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L1_3_0" parent="Sample_TypeV_4x2" unique_id=842485463 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_3_0" unique_id=1283669870]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_3_0" unique_id=452375574]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L1_3_0" unique_id=1368471135]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_0_0" parent="Sample_TypeV_4x2" unique_id=691434089 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_0" unique_id=839226642]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_0" unique_id=657603010]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_0" unique_id=728078724]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_0_1" parent="Sample_TypeV_4x2" unique_id=422313492 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_1" unique_id=2087005461]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_1" unique_id=2054661645]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_0_1" unique_id=1890222250]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_1_0" parent="Sample_TypeV_4x2" unique_id=1424344692 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_0" unique_id=1972450513]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_0" unique_id=381804778]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_0" unique_id=1406530925]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_1_1" parent="Sample_TypeV_4x2" unique_id=1543791084 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_1" unique_id=276264439]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_1" unique_id=1311262624]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_1_1" unique_id=1198345956]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_2_0" parent="Sample_TypeV_4x2" unique_id=521185326 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_0" unique_id=980013232]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_0" unique_id=1912149356]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_0" unique_id=169112372]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_2_1" parent="Sample_TypeV_4x2" unique_id=679502527 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_1" unique_id=2054416145]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_1" unique_id=1519326705]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_2_1" unique_id=1110059033]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_3_0" parent="Sample_TypeV_4x2" unique_id=298565580 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, -2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_0" unique_id=805196483]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_0" unique_id=638280866]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_0" unique_id=235005584]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Floor_L2_3_1" parent="Sample_TypeV_4x2" unique_id=2028974188 instance=ExtResource("3_7gj7s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 2)
 
 [node name="Floor_Slab_Half_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_1" unique_id=104545479]
 mesh = SubResource("ArrayMesh_b6lk0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_Half_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_1" unique_id=741062173]
 mesh = SubResource("ArrayMesh_3rtv0")
-skeleton = NodePath("")
 
 [node name="Floor_Slab_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Floor_L2_3_1" unique_id=1698458764]
 mesh = SubResource("ArrayMesh_8yrng")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_0" parent="Sample_TypeV_4x2" unique_id=1125108232 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=327308933]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=408092359]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=1744828274]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=532648907]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=1324252262]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=710447520]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=2073449809]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_0" unique_id=1447105323]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_0" parent="Sample_TypeV_4x2" unique_id=1733635026 instance=ExtResource("7_40mfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1686646827]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=102798039]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1032459205]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=472753272]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1247150114]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=2048789848]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1430793549]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1989459716]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=49230773]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=593439575]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=843620773]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=667376341]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=269092909]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=1526161330]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_0" unique_id=98617356]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_1" parent="Sample_TypeV_4x2" unique_id=335684839 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=599616045]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=1019645141]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=1386560023]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=237989968]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=1346436023]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=1339808742]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=738560350]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_1" unique_id=1438667587]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_1" parent="Sample_TypeV_4x2" unique_id=773957919 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=555519055]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=499197681]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=1082260982]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=799466063]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=2098190018]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=1033483793]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=1205417825]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_1" unique_id=1486766044]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_2" parent="Sample_TypeV_4x2" unique_id=474639099 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1328521227]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1166825808]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=323472733]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1609633117]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1782600585]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1115099447]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=952148642]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_2" unique_id=1434333794]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_2" parent="Sample_TypeV_4x2" unique_id=154238160 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=980195927]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=143378340]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=870933499]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=1366414031]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=326418683]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=296129489]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=1303939701]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_2" unique_id=473272625]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_N_3" parent="Sample_TypeV_4x2" unique_id=1262025664 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=539733916]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=1002662615]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=2058515821]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=285708637]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=1893641710]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=953731143]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=27889359]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_N_3" unique_id=572883167]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_G_S_3" parent="Sample_TypeV_4x2" unique_id=1720840707 instance=ExtResource("7_40mfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=761919244]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=199992725]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1439266541]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1092372837]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=58728298]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=202242480]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=885618845]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=98423877]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=466516600]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1748291007]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1953378504]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1455902989]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=1334995746]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=2115254859]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_S_3" unique_id=937013674]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_G_W_1" parent="Sample_TypeV_4x2" unique_id=2104675053 instance=ExtResource("5_2gyh3")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 0, 2)
 
 [node name="Wall_Breach_LeftShell2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1142366464]
 mesh = SubResource("ArrayMesh_foi4v")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_RightShell2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1053430355]
 mesh = SubResource("ArrayMesh_of5ib")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1781352034]
 mesh = SubResource("ArrayMesh_f1qy5")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=686318339]
 mesh = SubResource("ArrayMesh_cqnhj")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1264184131]
 mesh = SubResource("ArrayMesh_hxwup")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=447358839]
 mesh = SubResource("ArrayMesh_1hfbg")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1657220367]
 mesh = SubResource("ArrayMesh_t4qe1")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1324488289]
 mesh = SubResource("ArrayMesh_bb14i")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=2084129790]
 mesh = SubResource("ArrayMesh_oelm4")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1036429725]
 mesh = SubResource("ArrayMesh_j6s26")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1887460793]
 mesh = SubResource("ArrayMesh_2wrya")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=1489108612]
 mesh = SubResource("ArrayMesh_ia1l0")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_17" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=290507525]
 mesh = SubResource("ArrayMesh_s225e")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_18" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=974197573]
 mesh = SubResource("ArrayMesh_jd4ch")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_W_1" unique_id=811222599]
 mesh = SubResource("ArrayMesh_4ci0d")
-skeleton = NodePath("")
 
 [node name="Wall_G_E_1" parent="Sample_TypeV_4x2" unique_id=428333346 instance=ExtResource("5_2gyh3")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 0, 2)
 
 [node name="Wall_Breach_LeftShell2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=859293675]
 mesh = SubResource("ArrayMesh_foi4v")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_RightShell2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1166020641]
 mesh = SubResource("ArrayMesh_of5ib")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1069217749]
 mesh = SubResource("ArrayMesh_f1qy5")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=133999684]
 mesh = SubResource("ArrayMesh_cqnhj")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Fracture_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=2113979940]
 mesh = SubResource("ArrayMesh_hxwup")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=2140795770]
 mesh = SubResource("ArrayMesh_1hfbg")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1616323822]
 mesh = SubResource("ArrayMesh_t4qe1")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=172814140]
 mesh = SubResource("ArrayMesh_bb14i")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1491596940]
 mesh = SubResource("ArrayMesh_oelm4")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1708023996]
 mesh = SubResource("ArrayMesh_j6s26")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=567829008]
 mesh = SubResource("ArrayMesh_2wrya")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1585169486]
 mesh = SubResource("ArrayMesh_ia1l0")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_17" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=2030572186]
 mesh = SubResource("ArrayMesh_s225e")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_Rebar_18" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1697196395]
 mesh = SubResource("ArrayMesh_jd4ch")
-skeleton = NodePath("")
 
 [node name="Wall_Breach_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_G_E_1" unique_id=1733983354]
 mesh = SubResource("ArrayMesh_4ci0d")
-skeleton = NodePath("")
 
 [node name="Corner_G_NW" parent="Sample_TypeV_4x2" unique_id=1079115590 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NW" unique_id=778885973]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NW" unique_id=208335161]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NW" unique_id=2077007302]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_NE" parent="Sample_TypeV_4x2" unique_id=429958791 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NE" unique_id=1274651498]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NE" unique_id=8798936]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_NE" unique_id=1675625754]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_SW" parent="Sample_TypeV_4x2" unique_id=790096669 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SW" unique_id=354001249]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SW" unique_id=548238045]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SW" unique_id=1131567489]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_G_SE" parent="Sample_TypeV_4x2" unique_id=1715623898 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SE" unique_id=273013681]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SE" unique_id=339741448]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_G_SE" unique_id=444081757]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Stair_W" parent="Sample_TypeV_4x2" unique_id=677227584 instance=ExtResource("8_t81l2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 0, 2)
 
 [node name="Stairwell_Flight1_Step_9" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=585554909]
 mesh = SubResource("ArrayMesh_05bd3")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1404690127]
 mesh = SubResource("ArrayMesh_g0di0")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1393321355]
 mesh = SubResource("ArrayMesh_tkg7j")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=835973594]
 mesh = SubResource("ArrayMesh_cotce")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1283277746]
 mesh = SubResource("ArrayMesh_qfemg")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=122755413]
 mesh = SubResource("ArrayMesh_sh457")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1520082569]
 mesh = SubResource("ArrayMesh_bhmae")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=363868224]
 mesh = SubResource("ArrayMesh_7ks6j")
-skeleton = NodePath("")
 
 [node name="Stairwell_Landing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=698690757]
 mesh = SubResource("ArrayMesh_4k5mv")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1941788952]
 mesh = SubResource("ArrayMesh_oxdby")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=87536053]
 mesh = SubResource("ArrayMesh_d2dm1")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=444403819]
 mesh = SubResource("ArrayMesh_h5ihr")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=2070707807]
 mesh = SubResource("ArrayMesh_wga6e")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=70083214]
 mesh = SubResource("ArrayMesh_mcocg")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=125696129]
 mesh = SubResource("ArrayMesh_2egld")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=31414893]
 mesh = SubResource("ArrayMesh_8yun0")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_17" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=530546384]
 mesh = SubResource("ArrayMesh_7g2ol")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_18" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1301279994]
 mesh = SubResource("ArrayMesh_rjk38")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1646677680]
 mesh = SubResource("ArrayMesh_iu30a")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1314953781]
 mesh = SubResource("ArrayMesh_okcmq")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_7" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=886879104]
 mesh = SubResource("ArrayMesh_petjb")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_8" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1285081106]
 mesh = SubResource("ArrayMesh_v7e85")
-skeleton = NodePath("")
 
 [node name="Stairwell_Rail3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=1612659688]
 mesh = SubResource("ArrayMesh_3yfg8")
-skeleton = NodePath("")
 
 [node name="Stairwell_Rail4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_W" unique_id=57973760]
 mesh = SubResource("ArrayMesh_u22mi")
-skeleton = NodePath("")
 
 [node name="Stair_E" parent="Sample_TypeV_4x2" unique_id=900468729 instance=ExtResource("8_t81l2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 0, 2)
 
 [node name="Stairwell_Flight1_Step_9" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=646614835]
 mesh = SubResource("ArrayMesh_05bd3")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1194527559]
 mesh = SubResource("ArrayMesh_g0di0")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1673585356]
 mesh = SubResource("ArrayMesh_tkg7j")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=215649576]
 mesh = SubResource("ArrayMesh_cotce")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1388363211]
 mesh = SubResource("ArrayMesh_qfemg")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=837826466]
 mesh = SubResource("ArrayMesh_sh457")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=123840635]
 mesh = SubResource("ArrayMesh_bhmae")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight1_Step_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1060483832]
 mesh = SubResource("ArrayMesh_7ks6j")
-skeleton = NodePath("")
 
 [node name="Stairwell_Landing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1374468056]
 mesh = SubResource("ArrayMesh_4k5mv")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1669145583]
 mesh = SubResource("ArrayMesh_oxdby")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=500885764]
 mesh = SubResource("ArrayMesh_d2dm1")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1776269204]
 mesh = SubResource("ArrayMesh_h5ihr")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_13" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=691574159]
 mesh = SubResource("ArrayMesh_wga6e")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_14" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=711586822]
 mesh = SubResource("ArrayMesh_mcocg")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_15" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=125575412]
 mesh = SubResource("ArrayMesh_2egld")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_16" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1682525535]
 mesh = SubResource("ArrayMesh_8yun0")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_17" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1286611244]
 mesh = SubResource("ArrayMesh_7g2ol")
-skeleton = NodePath("")
 
 [node name="Stairwell_Flight2_Step_18" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=333368431]
 mesh = SubResource("ArrayMesh_rjk38")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=399300170]
 mesh = SubResource("ArrayMesh_iu30a")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=960252848]
 mesh = SubResource("ArrayMesh_okcmq")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_7" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=317969991]
 mesh = SubResource("ArrayMesh_petjb")
-skeleton = NodePath("")
 
 [node name="Stairwell_Post_8" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1060601045]
 mesh = SubResource("ArrayMesh_v7e85")
-skeleton = NodePath("")
 
 [node name="Stairwell_Rail3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1156398359]
 mesh = SubResource("ArrayMesh_3yfg8")
-skeleton = NodePath("")
 
 [node name="Stairwell_Rail4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Stair_E" unique_id=1947750481]
 mesh = SubResource("ArrayMesh_u22mi")
-skeleton = NodePath("")
 
 [node name="Balcony_N" parent="Sample_TypeV_4x2" unique_id=1035494072 instance=ExtResource("9_53srq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 3, -4.675)
 
 [node name="Balcony_Deck2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=297579945]
 mesh = SubResource("ArrayMesh_ocaej")
-skeleton = NodePath("")
 
 [node name="Balcony_CurbFront2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=723363262]
 mesh = SubResource("ArrayMesh_unabc")
-skeleton = NodePath("")
 
 [node name="Balcony_CurbSide_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=904845694]
 mesh = SubResource("ArrayMesh_0acpt")
-skeleton = NodePath("")
 
 [node name="Balcony_CurbSide_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=991541721]
 mesh = SubResource("ArrayMesh_rprdy")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_7" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1468898985]
 mesh = SubResource("ArrayMesh_seord")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_8" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1414650042]
 mesh = SubResource("ArrayMesh_3yxn4")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_9" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1730777510]
 mesh = SubResource("ArrayMesh_y1o0p")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_10" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=40295289]
 mesh = SubResource("ArrayMesh_sahjb")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_11" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=422829375]
 mesh = SubResource("ArrayMesh_6ltl1")
-skeleton = NodePath("")
 
 [node name="Balcony_Post_12" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1520223973]
 mesh = SubResource("ArrayMesh_yw7o3")
-skeleton = NodePath("")
 
 [node name="Balcony_LeftTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1381079855]
 mesh = SubResource("ArrayMesh_du5r2")
-skeleton = NodePath("")
 
 [node name="Balcony_LeftMid2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=371399795]
 mesh = SubResource("ArrayMesh_85lxt")
-skeleton = NodePath("")
 
 [node name="Balcony_FrontTopL2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=286727844]
 mesh = SubResource("ArrayMesh_8hxcf")
-skeleton = NodePath("")
 
 [node name="Balcony_FrontMidL2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=417710626]
 mesh = SubResource("ArrayMesh_h6u33")
-skeleton = NodePath("")
 
 [node name="Balcony_FrontBentR2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1820852362]
 mesh = SubResource("ArrayMesh_6vgy7")
-skeleton = NodePath("")
 
 [node name="Balcony_FrontDangleR2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=675614242]
 mesh = SubResource("ArrayMesh_4j6fu")
-skeleton = NodePath("")
 
 [node name="Balcony_Rebar_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1792080982]
 mesh = SubResource("ArrayMesh_fppnb")
-skeleton = NodePath("")
 
 [node name="Balcony_Rebar_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Balcony_N" unique_id=1268150092]
 mesh = SubResource("ArrayMesh_qmcvw")
-skeleton = NodePath("")
 
 [node name="Wall_U_N_0" parent="Sample_TypeV_4x2" unique_id=1057782153 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 3, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=1522107070]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=1342547944]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=1571124715]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=1306645529]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=678835133]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=1792709893]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=108408542]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_0" unique_id=439645917]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_N_1" parent="Sample_TypeV_4x2" unique_id=1493964386 instance=ExtResource("10_en4nw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 3, -4)
 
 [node name="Wall_Door_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=1951875590]
 mesh = SubResource("ArrayMesh_djbse")
-skeleton = NodePath("")
 
 [node name="Wall_Door_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=198163287]
 mesh = SubResource("ArrayMesh_5saj3")
-skeleton = NodePath("")
 
 [node name="Wall_Door_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=1199002458]
 mesh = SubResource("ArrayMesh_mwle1")
-skeleton = NodePath("")
 
 [node name="Wall_Door_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=1555103078]
 mesh = SubResource("ArrayMesh_8m4a4")
-skeleton = NodePath("")
 
 [node name="Wall_Door_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=55384736]
 mesh = SubResource("ArrayMesh_mofvk")
-skeleton = NodePath("")
 
 [node name="Wall_Door_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=156832191]
 mesh = SubResource("ArrayMesh_kvbvl")
-skeleton = NodePath("")
 
 [node name="Wall_Door_Threshold2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=794384114]
 mesh = SubResource("ArrayMesh_w3gn7")
-skeleton = NodePath("")
 
 [node name="Wall_Door_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=1846454315]
 mesh = SubResource("ArrayMesh_7hdj7")
-skeleton = NodePath("")
 
 [node name="Wall_Door_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=2069929209]
 mesh = SubResource("ArrayMesh_msigh")
-skeleton = NodePath("")
 
 [node name="Wall_Door_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=663247116]
 mesh = SubResource("ArrayMesh_os4rd")
-skeleton = NodePath("")
 
 [node name="Wall_Door_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_1" unique_id=1431398709]
 mesh = SubResource("ArrayMesh_r5688")
-skeleton = NodePath("")
 
 [node name="Wall_U_N_2" parent="Sample_TypeV_4x2" unique_id=915836959 instance=ExtResource("7_40mfy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 3, -4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1101655971]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1517018657]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=115393306]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=342351281]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=800592695]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=171575610]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1373494119]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1180998645]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=354924937]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=2125651766]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=107588418]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1838145298]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1528735633]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=577014995]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_2" unique_id=1080803505]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_U_N_3" parent="Sample_TypeV_4x2" unique_id=418431694 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 3, -4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=94885654]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=1500288229]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=49340327]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=1859378550]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=649733900]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=1800746102]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=791525728]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_N_3" unique_id=462914583]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_S_0" parent="Sample_TypeV_4x2" unique_id=1387291565 instance=ExtResource("7_40mfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3, 4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1455724863]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1799523544]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=2126679005]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1554563923]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1238082456]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=2056489395]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1187693554]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=989424374]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=994900282]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1468119588]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1397675773]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1828452768]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1049682441]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=726728836]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_0" unique_id=1215493472]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_U_S_1" parent="Sample_TypeV_4x2" unique_id=154624013 instance=ExtResource("7_40mfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3, 4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1441350131]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1369543812]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1038824547]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=2109228736]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=2046604169]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=67257179]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1231288289]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1431856232]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1489098645]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1899692948]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1465754047]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=676459677]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1404380922]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1823742293]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_1" unique_id=1063422243]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_U_S_2" parent="Sample_TypeV_4x2" unique_id=1573749748 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 3, 4)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=93926135]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=1287702641]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=1561786763]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=1285918783]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=300122532]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=710305640]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=337254217]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_2" unique_id=45746246]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_S_3" parent="Sample_TypeV_4x2" unique_id=1637448269 instance=ExtResource("7_40mfy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 4)
 
 [node name="Wall_Window_LeftPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=14922663]
 mesh = SubResource("ArrayMesh_jolo8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_RightPier2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=576093388]
 mesh = SubResource("ArrayMesh_fvjwl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Spandrel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=393869039]
 mesh = SubResource("ArrayMesh_tiso0")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Header2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=322731512]
 mesh = SubResource("ArrayMesh_pv5v4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Sill2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=925128640]
 mesh = SubResource("ArrayMesh_qsusd")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Lintel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=299879137]
 mesh = SubResource("ArrayMesh_6on3d")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameBottom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=738247839]
 mesh = SubResource("ArrayMesh_m8vvq")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameTop2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=1156076054]
 mesh = SubResource("ArrayMesh_evn7g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameLeft2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=633653158]
 mesh = SubResource("ArrayMesh_klxu4")
-skeleton = NodePath("")
 
 [node name="Wall_Window_FrameRight2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=849379968]
 mesh = SubResource("ArrayMesh_mni8o")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Mullion2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=1745117452]
 mesh = SubResource("ArrayMesh_omlm8")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Transom2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=1828803695]
 mesh = SubResource("ArrayMesh_86slf")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=730790439]
 mesh = SubResource("ArrayMesh_arfrl")
-skeleton = NodePath("")
 
 [node name="Wall_Window_Seam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=1296661581]
 mesh = SubResource("ArrayMesh_hln6g")
-skeleton = NodePath("")
 
 [node name="Wall_Window_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_S_3" unique_id=974616701]
 mesh = SubResource("ArrayMesh_5rpx8")
-skeleton = NodePath("")
 
 [node name="Wall_U_W_0" parent="Sample_TypeV_4x2" unique_id=1263887342 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 3, -2)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=1617733761]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=546921016]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=864953873]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=2026635592]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=205481217]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=302939632]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=11443052]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_0" unique_id=1909078239]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_E_0" parent="Sample_TypeV_4x2" unique_id=2014288597 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 3, -2)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=2075840514]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=735667179]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=914660889]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=1314199670]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=1732169018]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=1888478471]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=1886343152]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_0" unique_id=992233817]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_W_1" parent="Sample_TypeV_4x2" unique_id=1380181146 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 3, 2)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=1583574208]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=822107594]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=1669973190]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=341973817]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=723516108]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=1742242943]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=1624137537]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_W_1" unique_id=144139818]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Wall_U_E_1" parent="Sample_TypeV_4x2" unique_id=663780570 instance=ExtResource("4_ry3q7")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 3, 2)
 
 [node name="Wall_Solid_Panel_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1145754887]
 mesh = SubResource("ArrayMesh_veobg")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_5" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=2063141065]
 mesh = SubResource("ArrayMesh_cvstq")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Panel_6" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1160223002]
 mesh = SubResource("ArrayMesh_4w6ha")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1110167545]
 mesh = SubResource("ArrayMesh_xeoru")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_VertSeam_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1327142595]
 mesh = SubResource("ArrayMesh_glcpf")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_HorizSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1860249360]
 mesh = SubResource("ArrayMesh_xo3o0")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_Plinth2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1138033560]
 mesh = SubResource("ArrayMesh_he5yw")
-skeleton = NodePath("")
 
 [node name="Wall_Solid_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Wall_U_E_1" unique_id=1283852896]
 mesh = SubResource("ArrayMesh_toke0")
-skeleton = NodePath("")
 
 [node name="Corner_U_NW" parent="Sample_TypeV_4x2" unique_id=1377910114 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NW" unique_id=481823321]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NW" unique_id=482081694]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NW" unique_id=1399201438]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_U_NE" parent="Sample_TypeV_4x2" unique_id=300498378 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, -4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NE" unique_id=1294293467]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NE" unique_id=1210282918]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_NE" unique_id=1527282505]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_U_SW" parent="Sample_TypeV_4x2" unique_id=81296701 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SW" unique_id=848069923]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SW" unique_id=1864531329]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SW" unique_id=1816316644]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Corner_U_SE" parent="Sample_TypeV_4x2" unique_id=1574974229 instance=ExtResource("6_hshhr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 4)
 
 [node name="Corner_Post_Body2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SE" unique_id=26747030]
 mesh = SubResource("ArrayMesh_l31dp")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SE" unique_id=251480402]
 mesh = SubResource("ArrayMesh_kfaid")
-skeleton = NodePath("")
 
 [node name="Corner_Post_Band_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Corner_U_SE" unique_id=1354735206]
 mesh = SubResource("ArrayMesh_3livj")
-skeleton = NodePath("")
 
 [node name="Parapet_N_0" parent="Sample_TypeV_4x2" unique_id=983277413 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6, 6, -4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=872343664]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=729780474]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=718076952]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=977265994]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=543244872]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_0" unique_id=254442983]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_S_0" parent="Sample_TypeV_4x2" unique_id=1272407068 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, 4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=1230841782]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=1023646681]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=193835889]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=1190312746]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=1079864269]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_0" unique_id=961293061]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_N_1" parent="Sample_TypeV_4x2" unique_id=156109662 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2, 6, -4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=2086263553]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=1869692709]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=388319124]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=1874728800]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=700691594]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_1" unique_id=1114116545]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_S_1" parent="Sample_TypeV_4x2" unique_id=658879187 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 6, 4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=802556007]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=737462463]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=1021508838]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=1345547645]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=1397153361]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_1" unique_id=22921502]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_N_2" parent="Sample_TypeV_4x2" unique_id=1623229994 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2, 6, -4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=1719000907]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=716548515]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=1632240771]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=1857603996]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=67924815]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_2" unique_id=1374101644]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_S_2" parent="Sample_TypeV_4x2" unique_id=458724132 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 6, 4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=1357808749]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=1716351146]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=45010624]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=1692641433]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=1407284835]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_2" unique_id=630091011]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_N_3" parent="Sample_TypeV_4x2" unique_id=779470076 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6, 6, -4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=1334792790]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=338616606]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=1697114796]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=1101274470]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=421620104]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_N_3" unique_id=1388823601]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_S_3" parent="Sample_TypeV_4x2" unique_id=1910510691 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 4)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=195143369]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=437263543]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=1226449053]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=1270393326]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=766980952]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_S_3" unique_id=2048075852]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_W_0" parent="Sample_TypeV_4x2" unique_id=2137109180 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 6, -2)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=1672246762]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=1372479472]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=855584920]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=1352626292]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=2095933111]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_0" unique_id=742777921]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_E_0" parent="Sample_TypeV_4x2" unique_id=1157652890 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 6, -2)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=212646771]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=284999311]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=1565235170]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=1160914292]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=1238420587]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_0" unique_id=586939172]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_W_1" parent="Sample_TypeV_4x2" unique_id=2065340005 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -8, 6, 2)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=717806021]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=564730815]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=2073641003]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=1001900015]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=908907239]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_W_1" unique_id=1756898169]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")
 
 [node name="Parapet_E_1" parent="Sample_TypeV_4x2" unique_id=1078187334 instance=ExtResource("11_6eyjr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, 6, 2)
 
 [node name="Roof_Parapet_Wall_3" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=822918299]
 mesh = SubResource("ArrayMesh_kj51d")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Wall_4" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=1990374317]
 mesh = SubResource("ArrayMesh_gc7hk")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CenterSeam2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=1203199475]
 mesh = SubResource("ArrayMesh_jwp2x")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_CopingCap2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=564623383]
 mesh = SubResource("ArrayMesh_ky88y")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_Flashing2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=243368478]
 mesh = SubResource("ArrayMesh_100vy")
-skeleton = NodePath("")
 
 [node name="Roof_Parapet_MarkingPanel2" type="MeshInstance3D" parent="Sample_TypeV_4x2/Parapet_E_1" unique_id=106761728]
 mesh = SubResource("ArrayMesh_ka13p")
-skeleton = NodePath("")

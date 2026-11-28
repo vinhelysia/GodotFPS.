@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://ddmdsho1gy770"]
+[gd_scene format=4 uid="uid://ddmdsho1gy770"]
 
 [ext_resource type="Material" uid="uid://cjg55dhp2epy1" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Misc_Trim_Mat.tres" id="1_26hbj"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yn82g")
 
-[node name="Decal_Wall_Switch" type="MeshInstance3D"]
+[node name="Decal_Wall_Switch" type="MeshInstance3D" unique_id=1184387958]
 mesh = SubResource("ArrayMesh_m1ox5")
-skeleton = NodePath("")

@@ -4,7 +4,7 @@
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_oba67"]
 height = 0.025
-radius = 0.0064817245
+radius = 0.0064817243
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vhrhr"]
 resource_name = "brass"
@@ -59,4 +59,3 @@ shape = SubResource("CylinderShape3D_oba67")
 [node name="919 case" type="MeshInstance3D" parent="." unique_id=12853300]
 transform = Transform3D(0, 0.1305483, 0, -0.1305483, 0, 0, 0, 0, 0.1305483, 0, 0, 0)
 mesh = SubResource("ArrayMesh_4t7iq")
-skeleton = NodePath("")

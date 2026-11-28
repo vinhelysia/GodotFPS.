@@ -38,7 +38,6 @@ var _last_mouse_position: Vector2
 
 func _ready() -> void:
 	super._ready()
-	set_process_input(false)
 	panel.hide()
 	# Resolve this instance's viewport directly; nested scene texture paths can bind elsewhere.
 	var screen_material := screen_mesh.get_active_material(0) as StandardMaterial3D
@@ -93,7 +92,7 @@ func begin_view(player: CogitoPlayer, destination_name: String) -> bool:
 	panel.show_destination(destination_name)
 	screen_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	set_process_input(true)
+	InputRouter.push(_route_terminal_input)
 	_move_camera(view_pose.global_transform, view_fov, _finish_open)
 	return true
 
@@ -139,7 +138,7 @@ func _finish_close() -> void:
 
 
 func _restore_player_view() -> void:
-	set_process_input(false)
+	InputRouter.remove(_route_terminal_input)
 	var root_viewport := get_viewport()
 	if root_viewport != null and is_instance_valid(_previous_camera) and _previous_camera.is_inside_tree():
 		var current_camera := root_viewport.get_camera_3d()
@@ -168,7 +167,7 @@ func _restore_player_view() -> void:
 	_wieldables = null
 
 
-func _input(event: InputEvent) -> void:
+func _route_terminal_input(event: InputEvent) -> void:
 	if not is_viewing:
 		return
 	# Consume root input even during camera travel; only GUI events enter the screen.

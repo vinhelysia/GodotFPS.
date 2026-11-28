@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AssaultRifle_Resource" format=3 uid="uid://dmamb5ls7gtef"]
+
+[ext_resource type="Script" uid="uid://n2v7dh3aksy2" path="res://Scripts/Weapons/Types/AssaultRifle_Resource.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://bc8jxhqittw87" path="res://Scene/Weapons/ProjectilesAndShells/7.62x39/7.62x39 projectile.tscn" id="2_proj"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_script")
+fireRate = 900.0
+weaponName = "AS VAL"
+recoilVertical = 0.08
+recoilHorizontal = 0.05
+recoilRecovery = 6.5
+Type = 2
+bulletProjectileToLoad = ExtResource("2_proj")
+weaponVelocity = 295
+gunshot_loudness = 25.0
+magazine_capacity = 20

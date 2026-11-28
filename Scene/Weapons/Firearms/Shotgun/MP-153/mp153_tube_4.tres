@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://c00q0v8j14x75"]
+
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cd6eg4durquh5" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_tube_4_icon.png" id="1_tf8x3"]
+[ext_resource type="Resource" uid="uid://ded5swv8atl0c" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_1e8ui"]
+[ext_resource type="PackedScene" uid="uid://dhoy4vfkvaknd" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_tube_4.glb" id="4_1e8ui"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+magazine_capacity = 4
+magazine_ammo_item = ExtResource("2_ammo")
+is_internal_magazine = true
+compatible_weapons = Array[String](["MP-153"])
+preview_scene = ExtResource("4_1e8ui")
+empty_cartridge_surfaces = null
+name = "MP-153 4-rnd Tube"
+description = "Factory 4-round tubular magazine capped flush with the barrel clamp."
+icon = ExtResource("1_tf8x3")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

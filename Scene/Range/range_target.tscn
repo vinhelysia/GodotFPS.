@@ -1,8 +1,11 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3 uid="uid://chd7a7f0b3rmg"]
 
-[ext_resource type="Script" path="res://Scripts/Range/range_target.gd" id="1"]
+[ext_resource type="Script" uid="uid://bijpi4wlb4e2a" path="res://Scripts/Range/range_target.gd" id="1"]
 [ext_resource type="Material" path="res://Scene/Range/prototype_light.tres" id="2"]
 [ext_resource type="Material" path="res://Scene/Range/prototype_dark.tres" id="3"]
+
+[sub_resource type="StandardMaterial3D" id="orange"]
+albedo_color = Color(1, 0.28, 0.035, 1)
 
 [sub_resource type="BoxMesh" id="board"]
 material = ExtResource("2")
@@ -14,10 +17,6 @@ size = Vector3(1.4, 2, 0.2)
 [sub_resource type="BoxMesh" id="stand"]
 material = ExtResource("3")
 size = Vector3(0.12, 0.65, 0.12)
-
-[sub_resource type="StandardMaterial3D" id="orange"]
-albedo_color = Color(1, 0.28, 0.035, 1)
-roughness = 1.0
 
 [sub_resource type="CylinderMesh" id="outer"]
 material = ExtResource("3")
@@ -36,48 +35,44 @@ radial_segments = 32
 [sub_resource type="SystemFont" id="font"]
 font_names = PackedStringArray("Segoe UI")
 
-[node name="RangeTarget" type="StaticBody3D"]
-collision_layer = 1
+[node name="RangeTarget" type="StaticBody3D" unique_id=2034162718]
 collision_mask = 0
 script = ExtResource("1")
 mark_material = SubResource("orange")
 
-[node name="Board" type="MeshInstance3D" parent="."]
+[node name="Board" type="MeshInstance3D" parent="." unique_id=1944212292]
 mesh = SubResource("board")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1139388408]
 shape = SubResource("shape")
 
-[node name="Stand" type="MeshInstance3D" parent="."]
-position = Vector3(0, -1.325, 0)
+[node name="Stand" type="MeshInstance3D" parent="." unique_id=1627316723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
 mesh = SubResource("stand")
 
-[node name="OuterRing" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0, 0.07)
-rotation = Vector3(1.5707963, 0, 0)
+[node name="OuterRing" type="MeshInstance3D" parent="." unique_id=2110396107]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
 mesh = SubResource("outer")
 
-[node name="Bullseye" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0, 0.085)
-rotation = Vector3(1.5707963, 0, 0)
+[node name="Bullseye" type="MeshInstance3D" parent="." unique_id=1665182052]
+transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
 mesh = SubResource("inner")
 
-[node name="Distance" type="Label3D" parent="."]
-position = Vector3(0, 1.32, 0.1)
+[node name="Distance" type="Label3D" parent="." unique_id=1427070422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+pixel_size = 0.004
+modulate = Color(1, 0.65, 0.25, 1)
 text = "10 m"
 font = SubResource("font")
 font_size = 96
-outline_size = 12
-pixel_size = 0.004
-modulate = Color(1, 0.65, 0.25, 1)
 
-[node name="Hits" type="Label3D" parent="."]
-position = Vector3(0, -0.79, 0.11)
+[node name="Hits" type="Label3D" parent="." unique_id=501840488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
+pixel_size = 0.003
+modulate = Color(0.12, 0.14, 0.16, 1)
 text = "HITS 0"
 font = SubResource("font")
 font_size = 48
 outline_size = 4
-pixel_size = 0.003
-modulate = Color(0.12, 0.14, 0.16, 1)
 
-[node name="Marks" type="Node3D" parent="."]
+[node name="Marks" type="Node3D" parent="." unique_id=899924203]

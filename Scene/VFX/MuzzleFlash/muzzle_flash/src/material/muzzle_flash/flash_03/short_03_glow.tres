@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://b1inqo03523y6"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b1inqo03523y6"]
 
-[ext_resource type="Shader" uid="uid://bt847bmvyni5k" path="res://assets/BinbunVFX/muzzle_flash/shader/glow.gdshader" id="1_dlesd"]
+[ext_resource type="Shader" uid="uid://bt847bmvyni5k" path="res://Scene/VFX/MuzzleFlash/muzzle_flash/shader/glow.gdshader" id="1_dlesd"]
 
 [sub_resource type="Gradient" id="Gradient_1o27r"]
 
@@ -18,6 +18,6 @@ shader_parameter/emission_amount = 4.0
 shader_parameter/primary_color = Color(1, 0.717647, 0.694118, 1)
 shader_parameter/secondary_color = Color(1, 0.45098, 0.054902, 1)
 shader_parameter/alpha_mode = 0
-shader_parameter/alpha_multiplier = 0.0758378
+shader_parameter/alpha_multiplier = 1.0
 shader_parameter/proximity_fade = false
 shader_parameter/proximity_fade_distance = 1.0

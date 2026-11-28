@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://ct67am4ikpg3p"]
+
+[ext_resource type="Script" uid="uid://bdfh7f4svdxbl" path="res://Assets/Characters/BlackDivision/black_division_prototype.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://26jwaao72ctn" path="res://Assets/Characters/BlackDivision/black_division_bd1_team_leader.glb" id="2_bd1"]
+[ext_resource type="PackedScene" uid="uid://c03qwisngtdwc" path="res://Assets/Characters/BlackDivision/black_division_bd2_operator.glb" id="3_bd2"]
+[ext_resource type="PackedScene" uid="uid://dn3g7opn7ntq4" path="res://Assets/Characters/BlackDivision/black_division_bd3_operator.glb" id="4_bd3"]
+[ext_resource type="PackedScene" uid="uid://d4isw26ftphhm" path="res://Assets/Characters/BlackDivision/black_division_bd4_operator.glb" id="5_bd4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.32, 0.48, 0.72, 1)
+sky_horizon_color = Color(0.68, 0.76, 0.85, 1)
+ground_bottom_color = Color(0.24, 0.25, 0.27, 1)
+ground_horizon_color = Color(0.55, 0.57, 0.6, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.75
+ambient_light_energy = 0.65
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.52, 0.54, 0.56, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+material = SubResource("StandardMaterial3D_floor")
+size = Vector3(18, 0.2, 18)
+
+[node name="BlackDivisionPrototype" type="Node3D" unique_id=381648013]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1526710511]
+environment = SubResource("Environment_world")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1284513146]
+transform = Transform3D(-0.607, 0.5729, -0.5507, 0, 0.6929, 0.7209, 0.7947, 0.4376, -0.4206, 0, 5, 0)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.65
+shadow_enabled = true
+
+[node name="FillLight3D" type="DirectionalLight3D" parent="." unique_id=421675114]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0, 4, 4)
+light_color = Color(0.82, 0.9, 1, 1)
+light_energy = 0.85
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=5204274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Operators" type="Node3D" parent="." unique_id=1931213253]
+
+[node name="BD1_TeamLeader" parent="Operators" unique_id=1285829245 instance=ExtResource("2_bd1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 0)
+
+[node name="BD2_Operator" parent="Operators" unique_id=1323392070 instance=ExtResource("3_bd2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 0)
+
+[node name="BD3_Operator" parent="Operators" unique_id=1504696867 instance=ExtResource("4_bd3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0)
+
+[node name="BD4_Operator" parent="Operators" unique_id=90941158 instance=ExtResource("5_bd4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 0)
+
+[node name="Camera3PV" type="Camera3D" parent="." unique_id=1374256832]
+transform = Transform3D(1, 0, 0, 0, 0.9958, 0.0916, 0, -0.0916, 0.9958, 0, 1.35, 4.35)
+current = true
+fov = 48.0
+
+[node name="Camera1PV" type="Camera3D" parent="." unique_id=1462838125]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.1, 1.65, 0.08)
+near = 0.03
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1029375991]
+
+[node name="Panel" type="PanelContainer" parent="HUD" unique_id=722536881]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 760.0
+offset_bottom = 112.0
+
+[node name="StatusLabel" type="Label" parent="HUD/Panel" unique_id=1900125406]
+layout_mode = 2
+text = "Black Division Prototype Loading..."

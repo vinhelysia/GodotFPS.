@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://bji8bv61ct0n0"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_7h3yy"]
 [ext_resource type="Resource" uid="uid://c4pa8ralus4pb" path="res://Scene/Items/Bullets/45. ACP/45.ACP_Item.tres" id="2_ammo"]
 
 [resource]
@@ -10,7 +11,7 @@ ads_time_multiplier = 1.05
 magazine_capacity = 15
 magazine_ammo_item = ExtResource("2_ammo")
 compatible_weapons = Array[String](["USP .45 ACP"])
+empty_cartridge_surfaces = null
 name = "USP 15-rnd Extended Mag (.45 ACP)"
 description = "Extended baseplate, three more rounds, sticks out of the grip."
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
-item_size = Vector2(1, 1)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://chy5x5xh1vqw2"]
+[gd_scene format=4 uid="uid://chy5x5xh1vqw2"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_ydkyc"]
 [ext_resource type="Material" uid="uid://k107765ilw3v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_B_Mat.tres" id="2_35cwk"]
@@ -62,11 +62,10 @@ shadow_mesh = SubResource("ArrayMesh_qob5k")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_chss1"]
 data = PackedVector3Array(-0.5, -4.37114e-09, 0.1, -1.5, -0.2, 0.100001, -1.5, -4.37114e-09, 0.100001, -0.5, -4.37114e-09, 0.1, -0.5, -0.2, 0.1, -1.5, -0.2, 0.100001, 1.5, -4.37114e-09, 0.099999, 0.5, -0.2, 0.0999996, 0.5, -4.37114e-09, 0.0999996, 1.5, -4.37114e-09, 0.099999, 1.5, -0.2, 0.099999, 0.5, -0.2, 0.0999996, 0.5, -4.37114e-09, 0.0999996, -0.5, -0.2, 0.1, -0.5, -4.37114e-09, 0.1, 0.5, -4.37114e-09, 0.0999996, 0.5, -0.2, 0.0999996, -0.5, -0.2, 0.1, -0.5, -0.2, 0.1, -1.5, -0.2, 5.30489e-07, -1.5, -0.2, 0.100001, -0.5, -0.2, 0.1, -0.5, -0.2, -1.21193e-07, -1.5, -0.2, 5.30489e-07, 1.5, -0.2, 0.099999, 0.5, -0.2, -7.72876e-07, 0.5, -0.2, 0.0999996, 1.5, -0.2, 0.099999, 1.5, -0.2, -1.42456e-06, 0.5, -0.2, -7.72876e-07, 0.5, -0.2, 0.0999996, -0.5, -0.2, -1.21193e-07, -0.5, -0.2, 0.1, 0.5, -0.2, 0.0999996, 0.5, -0.2, -7.72876e-07, -0.5, -0.2, -1.21193e-07, -0.5, -4.37114e-09, 0.1, -1.5, 0, 5.30489e-07, -0.5, 0, -1.21193e-07, -0.5, -4.37114e-09, 0.1, -1.5, -4.37114e-09, 0.100001, -1.5, 0, 5.30489e-07, 1.5, -4.37114e-09, 0.099999, 0.5, 0, -7.72876e-07, 1.5, 0, -1.42456e-06, 1.5, -4.37114e-09, 0.099999, 0.5, -4.37114e-09, 0.0999996, 0.5, 0, -7.72876e-07, 0.5, -4.37114e-09, 0.0999996, -0.5, 0, -1.21193e-07, 0.5, 0, -7.72876e-07, 0.5, -4.37114e-09, 0.0999996, -0.5, -4.37114e-09, 0.1, -0.5, 0, -1.21193e-07)
 
-[node name="Floor_Edge_3m" type="MeshInstance3D"]
+[node name="Floor_Edge_3m" type="MeshInstance3D" unique_id=748368032]
 mesh = SubResource("ArrayMesh_wjjt3")
-skeleton = NodePath("")
 
-[node name="Floor_Edge_3m" type="StaticBody3D" parent="."]
+[node name="Floor_Edge_3m" type="StaticBody3D" parent="." unique_id=721309567]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_3m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_3m" unique_id=747482756]
 shape = SubResource("ConcavePolygonShape3D_chss1")

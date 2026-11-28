@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="GearItemPD" format=3]
+[gd_resource type="Resource" script_class="GearItemPD" format=3 uid="uid://ct388xnja5wov"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/GearItemPD.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://Assets/UI/Graphics/ItemIcons/Cogito_LaserRifle.png" id="2_icon"]
+[ext_resource type="Script" uid="uid://bbxi7g32v0wga" path="res://Scripts/Inventory/GearItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://bnqyy1c46mlfw" path="res://Assets/UI/Graphics/ItemIcons/Cogito_LaserRifle.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_script")
-gear_slot = 0
 name = "Placeholder Body Armor"
 description = "A placeholder body armor."
 icon = ExtResource("2_icon")
 slot_background_preset = 1
+drop_scene = null
 item_size = Vector2(2, 2)

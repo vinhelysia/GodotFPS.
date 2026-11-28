@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://dq6tvhqcy2aps"]
+[gd_scene format=3 uid="uid://dq6tvhqcy2aps"]
 
 [ext_resource type="Theme" uid="uid://by44nnjeu6u4n" path="res://Assets/UI/Theme/Cogito_Theme_A.tres" id="1_74dia"]
 [ext_resource type="Script" uid="uid://mp64lt5trfar" path="res://Scripts/UI/Menus/main_menu_controller.gd" id="1_lbw7r"]
@@ -13,7 +13,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n66hi"]
 
-[node name="MainMenu" type="Control" node_paths=PackedStringArray("first_focus_button")]
+[node name="MainMenu" type="Control" unique_id=505049796 node_paths=PackedStringArray("first_focus_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +27,7 @@ credits_packed_scene = ExtResource("3_f6qiv")
 sound_hover = ExtResource("3_cfl52")
 sound_click = ExtResource("4_mhv4c")
 
-[node name="ContentMain" type="VBoxContainer" parent="."]
+[node name="ContentMain" type="VBoxContainer" parent="." unique_id=1599279043]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -38,55 +38,55 @@ offset_bottom = 621.0
 grow_horizontal = 2
 theme_override_constants/separation = 15
 
-[node name="Spacer" type="PanelContainer" parent="ContentMain"]
+[node name="Spacer" type="PanelContainer" parent="ContentMain" unique_id=811831122]
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_n66hi")
 
-[node name="VBoxContainerTitle" type="VBoxContainer" parent="ContentMain"]
+[node name="VBoxContainerTitle" type="VBoxContainer" parent="ContentMain" unique_id=437425248]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="ContentMain/VBoxContainerTitle"]
+[node name="TitleLabel" type="Label" parent="ContentMain/VBoxContainerTitle" unique_id=1822481947]
 auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 45
 text = "COGITO"
 horizontal_alignment = 1
 
-[node name="SubTitleLabel" type="Label" parent="ContentMain/VBoxContainerTitle"]
+[node name="SubTitleLabel" type="Label" parent="ContentMain/VBoxContainerTitle" unique_id=540599651]
 auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 25
 text = "Template Project"
 horizontal_alignment = 1
 
-[node name="HSeparator" type="HSeparator" parent="ContentMain"]
+[node name="HSeparator" type="HSeparator" parent="ContentMain" unique_id=20362902]
 visible = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 
-[node name="GameMenu" type="MarginContainer" parent="ContentMain"]
+[node name="GameMenu" type="MarginContainer" parent="ContentMain" unique_id=53876938]
 layout_mode = 2
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 25
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ContentMain/GameMenu"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ContentMain/GameMenu" unique_id=906022659]
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="HBoxContainerA" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="HBoxContainerA" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=932176419]
 layout_mode = 2
 
-[node name="SaveSlot_A" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerA" node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
+[node name="SaveSlot_A" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerA" unique_id=878447694 node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
 unique_name_in_owner = true
 layout_mode = 2
 save_slot_manager_node = NodePath("../../../../../MainMenu_SaveSlotManager")
 manual_save_slot_name = "A"
 
-[node name="DeleteSlot_A" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerA"]
+[node name="DeleteSlot_A" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerA" unique_id=626839485]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 icon = ExtResource("6_l0dou")
@@ -94,16 +94,16 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_ufukr")
 
-[node name="HBoxContainerB" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="HBoxContainerB" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1873696917]
 layout_mode = 2
 
-[node name="SaveSlot_B" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerB" node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
+[node name="SaveSlot_B" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerB" unique_id=1275641747 node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
 unique_name_in_owner = true
 layout_mode = 2
 save_slot_manager_node = NodePath("../../../../../MainMenu_SaveSlotManager")
 manual_save_slot_name = "B"
 
-[node name="DeleteSlot_B" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerB"]
+[node name="DeleteSlot_B" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainerB" unique_id=1277137909]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 icon = ExtResource("6_l0dou")
@@ -111,16 +111,16 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_ufukr")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1777155957]
 layout_mode = 2
 
-[node name="SaveSlot_C" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
+[node name="SaveSlot_C" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainer" unique_id=43536602 node_paths=PackedStringArray("save_slot_manager_node") instance=ExtResource("6_s811w")]
 unique_name_in_owner = true
 layout_mode = 2
 save_slot_manager_node = NodePath("../../../../../MainMenu_SaveSlotManager")
 manual_save_slot_name = "C"
 
-[node name="DeleteSlot_C" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainer"]
+[node name="DeleteSlot_C" type="Button" parent="ContentMain/GameMenu/VBoxContainer/HBoxContainer" unique_id=1115189246]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 icon = ExtResource("6_l0dou")
@@ -128,38 +128,37 @@ icon_alignment = 1
 expand_icon = true
 script = ExtResource("4_ufukr")
 
-[node name="Separator_PanelContainer2" type="PanelContainer" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="Separator_PanelContainer2" type="PanelContainer" parent="ContentMain/GameMenu/VBoxContainer" unique_id=264994413]
 custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_n66hi")
 
-[node name="OptionsButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="OptionsButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer" unique_id=867356345]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 text = "Options"
 script = ExtResource("4_ufukr")
 
-[node name="CreditsButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="CreditsButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1949806152]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 text = "Credits"
 script = ExtResource("4_ufukr")
 
-[node name="QuitButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer"]
+[node name="QuitButton" type="Button" parent="ContentMain/GameMenu/VBoxContainer" unique_id=1095013458]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 30
 text = "Quit"
 script = ExtResource("4_ufukr")
 
-[node name="OptionsTabMenu" parent="ContentMain" instance=ExtResource("8_ig87r")]
+[node name="OptionsTabMenu" parent="ContentMain" unique_id=586652928 instance=ExtResource("8_ig87r")]
 visible = false
 layout_mode = 2
 
-[node name="MainMenu_SaveSlotManager" type="Control" parent="."]
-layout_mode = 2
+[node name="MainMenu_SaveSlotManager" type="Control" parent="." unique_id=1328118410]
 anchors_preset = 0
 offset_left = 100.0
 offset_top = 603.0

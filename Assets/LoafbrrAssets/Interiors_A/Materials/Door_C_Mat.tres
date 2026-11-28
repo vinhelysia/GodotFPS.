@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://pp7b330155lk"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://pp7b330155lk"]
 
 [ext_resource type="Texture2D" uid="uid://dglg3l6dnw38n" path="res://Assets/LoafbrrAssets/Interiors_A/texture/Door/Door_Diffuse_2K_C.png" id="1_m4txt"]
 [ext_resource type="Shader" uid="uid://h2l28y3y2r2v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/ORM_Shader_Cull_Back.gdshader" id="1_s2nt1"]

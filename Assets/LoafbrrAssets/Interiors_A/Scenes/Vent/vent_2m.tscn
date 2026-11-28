@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://gc8jcj6djqb4"]
+[gd_scene format=4 uid="uid://gc8jcj6djqb4"]
 
 [ext_resource type="Material" uid="uid://cjg55dhp2epy1" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Misc_Trim_Mat.tres" id="1_e5rey"]
 
@@ -39,11 +39,10 @@ shadow_mesh = SubResource("ArrayMesh_yin48")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_4b1be"]
 data = PackedVector3Array(-0.5, 0.278071, 1.5, -0.499999, -0.278072, 0.5, -0.5, -0.278072, 1.5, -0.5, 0.278071, 1.5, -0.499999, 0.278071, 0.5, -0.499999, -0.278072, 0.5, -0.499999, 0.278071, 0.5, -0.499999, -0.278072, -0.5, -0.499999, -0.278072, 0.5, -0.499999, 0.278071, 0.5, -0.5, 0.278071, -0.5, -0.499999, -0.278072, -0.5, 0.499999, 0.278071, 1.5, 0.499999, -0.278072, 0.5, 0.499999, 0.278071, 0.5, 0.499999, 0.278071, 1.5, 0.5, -0.278072, 1.5, 0.499999, -0.278072, 0.5, 0.499999, 0.278071, 0.5, 0.499999, -0.278072, -0.5, 0.499999, 0.278071, -0.5, 0.499999, 0.278071, 0.5, 0.499999, -0.278072, 0.5, 0.499999, -0.278072, -0.5, 0.5, -0.278072, 1.5, -0.499999, -0.278072, 0.5, 0.499999, -0.278072, 0.5, 0.5, -0.278072, 1.5, -0.5, -0.278072, 1.5, -0.499999, -0.278072, 0.5, 0.499999, -0.278072, 0.5, -0.499999, -0.278072, -0.5, 0.499999, -0.278072, -0.5, 0.499999, -0.278072, 0.5, -0.499999, -0.278072, 0.5, -0.499999, -0.278072, -0.5, 0.499999, 0.278071, 1.5, -0.499999, 0.278071, 0.5, -0.5, 0.278071, 1.5, 0.499999, 0.278071, 1.5, 0.499999, 0.278071, 0.5, -0.499999, 0.278071, 0.5, 0.499999, 0.278071, 0.5, -0.5, 0.278071, -0.5, -0.499999, 0.278071, 0.5, 0.499999, 0.278071, 0.5, 0.499999, 0.278071, -0.5, -0.5, 0.278071, -0.5)
 
-[node name="Vent_2m" type="MeshInstance3D"]
+[node name="Vent_2m" type="MeshInstance3D" unique_id=1977894861]
 mesh = SubResource("ArrayMesh_a68sb")
-skeleton = NodePath("")
 
-[node name="Vent_2m" type="StaticBody3D" parent="."]
+[node name="Vent_2m" type="StaticBody3D" parent="." unique_id=365695115]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_2m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vent_2m" unique_id=1294194190]
 shape = SubResource("ConcavePolygonShape3D_4b1be")

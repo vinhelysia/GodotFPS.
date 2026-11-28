@@ -4,8 +4,9 @@
 [ext_resource type="Script" uid="uid://bu8ysvykd2ety" path="res://Scripts/Enemies/HostileNPC.gd" id="2_scav"]
 [ext_resource type="Script" uid="uid://dkau1vh8suuuu" path="res://Scripts/Enemies/scav_perception.gd" id="3_4t50h"]
 [ext_resource type="Texture2D" uid="uid://dxujwswxgkals" path="res://Scene/Weapons/Firearms/AR/AK47/AK47.png" id="4_bnjg6"]
-[ext_resource type="PackedScene" path="res://Scene/Enemies/CorpseContainer.tscn" id="5_chest"]
+[ext_resource type="PackedScene" uid="uid://cdipxeo3hdd6l" path="res://Scene/Enemies/CorpseContainer.tscn" id="5_chest"]
 [ext_resource type="Texture2D" uid="uid://c1blj5u0t6uq4" path="res://Scene/Weapons/Firearms/AR/AK47/ak47_qucik.png" id="5_gxkms"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="5_q2n43"]
 [ext_resource type="Script" uid="uid://cth50hd1c1wed" path="res://Scripts/Enemies/npc_loot_component.gd" id="6_lootcomp"]
 [ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="6_q2n43"]
 [ext_resource type="BehaviorTree" uid="uid://dootm3wprrons" path="res://Scene/Enemies/BT/scav_brain.tres" id="7_brain"]
@@ -16,10 +17,6 @@
 [ext_resource type="Resource" uid="uid://dr26ug8vis6t1" path="res://Scene/Enemies/Factions/scav_faction.tres" id="11_faction"]
 [ext_resource type="Resource" path="res://Scene/Enemies/Factions/player_faction.tres" id="12_playerfaction"]
 [ext_resource type="Resource" uid="uid://lbfw58nu7bix" path="res://Scene/Enemies/Loadouts/scav_loadout.tres" id="13_loadout"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_scav_body"]
-radius = 0.33
-height = 1.8
 
 [sub_resource type="Resource" id="Resource_bnjg6"]
 resource_local_to_scene = true
@@ -52,6 +49,10 @@ Type = 2
 bulletProjectileToLoad = ExtResource("8_h1b52")
 weaponVelocity = 716
 metadata/_custom_type_script = "uid://n2v7dh3aksy2"
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_scav_body"]
+radius = 0.33
+height = 1.8
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_ojppo"]
 var/target/name = &"target"
@@ -139,41 +140,39 @@ faction = ExtResource("11_faction")
 player_faction = ExtResource("12_playerfaction")
 loadout = ExtResource("13_loadout")
 debug_loadout = false
+weapon_bone = &"DEF-hand.R"
 weapon_offset = Transform3D(-0.224434, -0.156682, 0.089957, -0.180632, 0.19751, -0.106649, -0.00367, -0.139473, -0.252083, 0, 0, 0)
 cogito_name = "Scav"
 display_name = "Scav"
 sprint_speed = 5.0
 
 [node name="Skeleton3D" parent="Rig" parent_id_path=PackedInt32Array(1075982299) index="0" unique_id=1082083865]
-bones/1/position = Vector3(0.005126236, 0.08625754, 0.87545)
-bones/1/rotation = Quaternion(0.76007503, -0.086052425, -0.07313094, 0.63994753)
-bones/3/rotation = Quaternion(-0.028790856, 0.00038885928, 0.00023932055, 0.9995854)
-bones/4/rotation = Quaternion(0.14496098, 0.0011645661, 0.00013247585, 0.9894367)
-bones/5/rotation = Quaternion(0.013670626, -0.00023924837, -0.00024011763, 0.9999065)
-bones/6/rotation = Quaternion(-0.0018725479, 0.09598446, -0.0035579696, 0.99537474)
-bones/7/rotation = Quaternion(-0.60238194, -0.37152022, -0.39603317, 0.5850355)
-bones/8/rotation = Quaternion(-0.27840614, 0.67255276, -0.5022081, 0.46685117)
-bones/9/rotation = Quaternion(0.28409216, 0.03383803, -0.0023827218, 0.9581967)
-bones/26/rotation = Quaternion(-0.63853663, 0.308943, 0.3310425, 0.6222829)
-bones/27/rotation = Quaternion(-0.2909965, -0.67877674, 0.477128, 0.47637403)
-bones/28/rotation = Quaternion(0.36766082, -0.14765309, 0.059248336, 0.9162499)
-bones/45/rotation = Quaternion(0.96045595, 0.10975387, -0.012932962, 0.25556093)
-bones/46/rotation = Quaternion(0.19967854, -0.10854817, 0.022703748, 0.9735659)
-bones/47/rotation = Quaternion(-0.50196904, 0.022100523, 0.09018785, 0.8598866)
-bones/48/rotation = Quaternion(-0.000137176, 0.9643069, -0.26478696, -0.0004994209)
-bones/49/rotation = Quaternion(0.9926154, -0.11800084, 0.014910971, 0.02383754)
-bones/50/rotation = Quaternion(0.13665332, 0.34772307, -0.05231975, 0.9261087)
-bones/51/rotation = Quaternion(-0.5856779, -0.049202975, -0.15959206, 0.7931525)
-bones/52/rotation = Quaternion(-0.00012003928, 0.9641921, -0.26520434, -0.0004952334)
+bones/1/position = Vector3(0.0045318515, 0.08553303, 0.876879)
+bones/1/rotation = Quaternion(0.75648487, -0.08550852, -0.07368829, 0.64419633)
+bones/3/rotation = Quaternion(-0.032125358, 0.00029168927, 0.00030617957, 0.9994838)
+bones/4/rotation = Quaternion(0.13500774, 0.0008745306, 4.5494035e-05, 0.99084425)
+bones/5/rotation = Quaternion(0.020328725, -0.00023587239, -0.00024313842, 0.99979335)
+bones/6/rotation = Quaternion(-0.0023095694, 0.09602555, -0.002238942, 0.9953737)
+bones/7/rotation = Quaternion(-0.5999107, -0.3731864, -0.39446384, 0.5875691)
+bones/8/rotation = Quaternion(-0.28592566, 0.6734564, -0.4962838, 0.46733874)
+bones/9/rotation = Quaternion(0.2773842, 0.042254724, -0.0045743613, 0.9598186)
+bones/26/rotation = Quaternion(-0.63602865, 0.31027177, 0.3297972, 0.6248463)
+bones/27/rotation = Quaternion(-0.29500726, -0.6811264, 0.46732813, 0.48025206)
+bones/28/rotation = Quaternion(0.3671583, -0.15522294, 0.06228586, 0.91499794)
+bones/45/rotation = Quaternion(0.9633148, 0.10864682, -0.012784581, 0.24506572)
+bones/46/rotation = Quaternion(0.18525787, -0.10923185, 0.021142416, 0.97637135)
+bones/47/rotation = Quaternion(-0.49858496, 0.02193843, 0.090698086, 0.86180377)
+bones/48/rotation = Quaternion(-0.00013717588, 0.9643069, -0.26478696, -0.00049942057)
+bones/49/rotation = Quaternion(0.9936392, -0.11115379, 0.014083979, 0.011298658)
+bones/50/rotation = Quaternion(0.11776567, 0.34998584, -0.045233306, 0.9282216)
+bones/51/rotation = Quaternion(-0.57706887, -0.04817335, -0.16042829, 0.79933333)
+bones/52/rotation = Quaternion(0.00022912366, 0.9623433, -0.27183685, -0.00051172543)
 
 [node name="Mannequin" parent="Rig/Skeleton3D" index="0" unique_id=759361211]
 visible = false
 
-[node name="BoneAttachment3D" parent="Rig/Skeleton3D" index="1" unique_id=537023208]
-transform = Transform3D(0.99807876, -0.05798614, -0.021827042, 0.049208827, 0.9559395, -0.28941044, 0.037647158, 0.28778023, 0.9569562, -0.016272018, 1.5220306, 0.009316444)
-
-[node name="CapsuleVisual" type="MeshInstance3D" parent="Rig" index="1"]
-position = Vector3(0, 0.9, 0)
+[node name="CapsuleVisual" type="MeshInstance3D" parent="Rig" parent_id_path=PackedInt32Array(1075982299) index="1" unique_id=1437484732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_scav_body")
 
 [node name="CogitoHealthAttribute" parent="." index="8" unique_id=1621381883]
@@ -196,6 +195,7 @@ health_component_to_monitor = NodePath("../CogitoHealthAttribute")
 [node name="Perception" parent="." index="16" unique_id=1516148782]
 script = ExtResource("3_4t50h")
 debug_perception = false
+target_switch_margin = 0.2
 
 [node name="BTPlayer" type="BTPlayer" parent="." index="17" unique_id=1437823093]
 behavior_tree = ExtResource("7_brain")

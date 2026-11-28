@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cdpndmag5ehj6" path="res://Scripts/Raid/stash_hub_scene.gd" id="1_scene"]
 [ext_resource type="PackedScene" uid="uid://kicjwmh02uwf" path="res://Scene/Player/cogito_player.tscn" id="2_player"]
-[ext_resource type="PackedScene" path="res://Scene/Graybox/stash_container.tscn" id="3_container"]
+[ext_resource type="PackedScene" uid="uid://dao35smkvkodh" path="res://Scene/Graybox/stash_container.tscn" id="3_container"]
 [ext_resource type="Script" uid="uid://btnha2whsheir" path="res://Scripts/Inventory/cogito_inventory.gd" id="5_48b3i"]
 [ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="11_7hntb"]
-[ext_resource type="PackedScene" path="res://Scene/Graybox/table.tscn" id="12_kuuxs"]
+[ext_resource type="PackedScene" uid="uid://dc2iqhd5ihidp" path="res://Scene/Graybox/table.tscn" id="12_kuuxs"]
 [ext_resource type="Script" uid="uid://cmt86kjfbkdge" path="res://Scripts/Inventory/pocket_inventory.gd" id="12_ssyg2"]
 [ext_resource type="PackedScene" uid="uid://dfqbbyfh171u2" path="res://Scene/Hideout/bunker_terminal.tscn" id="14_terminal"]
 

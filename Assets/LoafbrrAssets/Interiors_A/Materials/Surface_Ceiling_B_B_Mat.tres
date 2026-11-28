@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://c070e4r6f70oo"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c070e4r6f70oo"]
 
 [ext_resource type="Shader" uid="uid://h2l28y3y2r2v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/ORM_Shader_Cull_Back.gdshader" id="1_kpbwk"]
 [ext_resource type="Texture2D" uid="uid://ciqfoqwkqqe56" path="res://Assets/LoafbrrAssets/Interiors_A/texture/Surface_Ceiling_B/Surface_Ceiling_B_Diffuse_2K_B.png" id="2_ym7t5"]

@@ -7,6 +7,9 @@ extends PanelContainer
 
 @onready var ammo_data: HBoxContainer = $MarginContainer/VBoxContainer/AmmoData
 
+var _pending_icon_hash: String = ""
+var _tracked_wieldable: WieldableItemPD
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,10 +18,20 @@ func _ready() -> void:
 
 # Function to update the displayed numbers and icons
 func update_wieldable_data(wieldable_item: WieldableItemPD, _carried_ammo:int, _ammo_item: AmmoItemPD):
-	if wieldable_item.wieldable_data_icon:
-		wieldable_icon.texture = wieldable_item.wieldable_data_icon
+	_tracked_wieldable = wieldable_item
+	_pending_icon_hash = ""
+	var fallback := wieldable_item.wieldable_data_icon if wieldable_item.wieldable_data_icon else wieldable_item.icon
+	var icon_svc := ItemIconService.get_for(self)
+	if icon_svc != null:
+		var req := icon_svc.request_icon(wieldable_item, &"quickslot")
+		var tex := req.get("texture") as Texture2D
+		wieldable_icon.texture = tex if tex != null else fallback
+		if bool(req.get("pending", false)):
+			_pending_icon_hash = String(req.get("hash", ""))
+			if not icon_svc.icon_ready.is_connected(_on_dynamic_icon_ready):
+				icon_svc.icon_ready.connect(_on_dynamic_icon_ready)
 	else:
-		wieldable_icon.texture = wieldable_item.icon
+		wieldable_icon.texture = fallback
 		
 	if wieldable_item.no_reload:
 		wieldable_charge_label.text = ""
@@ -41,4 +54,10 @@ func update_wieldable_data(wieldable_item: WieldableItemPD, _carried_ammo:int, _
 		ammo_label.text = str(_carried_ammo)
 	else:
 		ammo_data.hide()
+
+
+func _on_dynamic_icon_ready(icon_hash: String, texture: Texture2D) -> void:
+	if icon_hash == _pending_icon_hash and _tracked_wieldable != null and texture != null:
+		_pending_icon_hash = ""
+		wieldable_icon.texture = texture
 	

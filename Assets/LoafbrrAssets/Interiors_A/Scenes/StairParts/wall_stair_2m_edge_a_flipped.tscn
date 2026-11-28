@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://bifgf20ik14ly"]
+[gd_scene format=4 uid="uid://bifgf20ik14ly"]
 
 [ext_resource type="Material" uid="uid://b7hge802pa85x" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Wall_A_Mat.tres" id="1_7j5bf"]
 
@@ -37,11 +37,10 @@ shadow_mesh = SubResource("ArrayMesh_fkd8c")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_bevbh"]
 data = PackedVector3Array(1.5, -4.37114e-09, 0.0999991, -1.5, -4.37114e-09, 0.100001, -1.5, 2, 0.100001, -1.5, 4.37114e-09, -0.0999992, 1.5, 4.37114e-09, -0.100001, 1.5, 2, -0.100001, -1.5, 2, 1.2517e-06, 1.5, 2, -4.47035e-07, 1.5, 2, 0.0999996, 1.5, -4.37114e-09, 0.0999991, -1.5, 2, 0.100001, 1.5, 2, 0.0999996, -1.5, 4.37114e-09, -0.0999992, 1.5, 2, -0.100001, -1.5, 2, -0.0999991, -1.5, 2, 1.2517e-06, 1.5, 2, 0.0999996, -1.5, 2, 0.100001)
 
-[node name="Wall_Stair_2m_Edge_A_Flipped" type="MeshInstance3D"]
+[node name="Wall_Stair_2m_Edge_A_Flipped" type="MeshInstance3D" unique_id=155295505]
 mesh = SubResource("ArrayMesh_itccg")
-skeleton = NodePath("")
 
-[node name="Wall_Stair_2m_Edge_A_Flipped" type="StaticBody3D" parent="."]
+[node name="Wall_Stair_2m_Edge_A_Flipped" type="StaticBody3D" parent="." unique_id=877086518]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Stair_2m_Edge_A_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Stair_2m_Edge_A_Flipped" unique_id=1358210961]
 shape = SubResource("ConcavePolygonShape3D_bevbh")

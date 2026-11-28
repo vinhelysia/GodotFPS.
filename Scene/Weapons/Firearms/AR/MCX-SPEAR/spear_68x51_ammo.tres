@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="AmmoItemPD" format=3]
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3 uid="uid://u6egnpqvp8k0"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="1"]
-[ext_resource type="Texture2D" path="res://Scene/Items/Bullets/76251/7.62x51_Item.png" id="2"]
+[ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bbpgq7jhre8l6" path="res://Scene/Items/Bullets/76251/7.62x51_Item.png" id="2"]
 
 [resource]
 script = ExtResource("1")

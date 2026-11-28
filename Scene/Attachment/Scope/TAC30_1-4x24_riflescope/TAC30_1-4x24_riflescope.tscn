@@ -110,6 +110,7 @@ resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_toaoc")
 shader_parameter/scope_texture = SubResource("ViewportTexture_8b3am")
+shader_parameter/scope_view_enabled = false
 shader_parameter/scope_radius = 0.048
 shader_parameter/reticle_depth = 0.945
 shader_parameter/parallax_factor = 0.1
@@ -154,7 +155,6 @@ magnification = 6.0
 [node name="scope" type="MeshInstance3D" parent="." unique_id=2011235629]
 transform = Transform3D(0, 0.099204384, 0, -0.18941411, 0, 0, 0, 0, 0.18941411, 0, 0, 0)
 mesh = SubResource("ArrayMesh_njnyc")
-skeleton = NodePath("")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1164025291]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.32777476, 0, 0)
@@ -166,8 +166,8 @@ skeleton = NodePath("../RemoteTransform3D")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.34805712, 0, 0)
 remote_path = NodePath("../Scope/Camera3D")
 
-[node name="AimCamera" type="Marker3D" parent="."]
-position = Vector3(-0.5203838, 0, 0)
+[node name="AimCamera" type="Marker3D" parent="." unique_id=828982190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5203838, 0, 0)
 
 [node name="Scope" type="SubViewport" parent="." unique_id=1965263649]
 use_hdr_2d = true

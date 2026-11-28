@@ -1,24 +1,24 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://q36ljkj05va8"]
 
-[ext_resource type="Shader" path="res://Assets/Shaders/toon_procedural_sky.gdshader" id="1_sky"]
+[ext_resource type="Shader" uid="uid://bhg43q343l25m" path="res://Assets/Shaders/toon_procedural_sky.gdshader" id="1_sky"]
 
 [resource]
 shader = ExtResource("1_sky")
-shader_parameter/sky_day_top = Color(0.26, 0.36, 0.48, 1)
-shader_parameter/sky_day_horizon = Color(0.62, 0.68, 0.72, 1)
-shader_parameter/sky_sunset_horizon = Color(0.78, 0.42, 0.24, 1)
-shader_parameter/sky_night_top = Color(0.05, 0.08, 0.14, 1)
-shader_parameter/sky_night_horizon = Color(0.12, 0.16, 0.24, 1)
+shader_parameter/sky_day_top = Color(0.36, 0.41, 0.45, 1)
+shader_parameter/sky_day_horizon = Color(0.64, 0.69, 0.73, 1)
+shader_parameter/sky_sunset_horizon = Color(0.74, 0.56, 0.44, 1)
+shader_parameter/sky_night_top = Color(0.08, 0.11, 0.15, 1)
+shader_parameter/sky_night_horizon = Color(0.18, 0.21, 0.26, 1)
 shader_parameter/horizon_falloff = 2.6
-shader_parameter/sun_radius = 0.045
-shader_parameter/sun_color = Color(1, 0.92, 0.76, 1)
+shader_parameter/sun_radius = 0.042
+shader_parameter/sun_color = Color(0.94, 0.92, 0.86, 1)
 shader_parameter/moon_radius = 0.035
 shader_parameter/moon_color = Color(0.82, 0.88, 0.98, 1)
-shader_parameter/cloud_lit_color = Color(0.88, 0.89, 0.9, 1)
-shader_parameter/cloud_shadow_color = Color(0.45, 0.49, 0.54, 1)
+shader_parameter/cloud_lit_color = Color(0.78, 0.82, 0.85, 1)
+shader_parameter/cloud_shadow_color = Color(0.44, 0.48, 0.52, 1)
 shader_parameter/cloud_scale = 2.2
-shader_parameter/cloud_speed = 0.015
-shader_parameter/cloud_coverage = 0.48
+shader_parameter/cloud_speed = 0.012
+shader_parameter/cloud_coverage = 0.36
 shader_parameter/cloud_bands = 3
 shader_parameter/star_density = 180.0
 shader_parameter/star_threshold = 0.992

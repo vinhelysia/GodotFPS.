@@ -113,6 +113,29 @@ func get_slot_data(index: int) -> InventorySlotPD:
 		return null
 
 
+## Capture one cursor item's placement without snapshotting unrelated items.
+func refresh_valid_state(slot: InventorySlotPD) -> Dictionary:
+	return {"slot": slot, "index": slot.origin_index, "rotated": slot.is_rotated}
+
+
+## Restore only into an empty footprint so a later change is never overwritten.
+func reset_to_valid_state(slot: InventorySlotPD, state: Dictionary) -> bool:
+	if slot == null or slot != state.get("slot") or inventory_slots.has(slot):
+		return false
+	var index: int = state["index"]
+	var previous_rotation := slot.is_rotated
+	slot.is_rotated = state["rotated"]
+	if not is_enough_space(slot, index, true):
+		slot.is_rotated = previous_rotation
+		return false
+	slot.origin_index = index
+	inventory_slots[index] = slot
+	add_adjacent_slots(index)
+	_bind_slot_contents(slot)
+	inventory_updated.emit(self)
+	return true
+
+
 func grab_slot_data(index: int) -> InventorySlotPD:
 	if index < 0 or index >= inventory_slots.size():
 		return null

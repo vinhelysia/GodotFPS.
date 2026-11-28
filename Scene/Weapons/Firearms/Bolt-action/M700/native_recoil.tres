@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="EftRecoilProfile" format=3]
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3 uid="uid://c5kf23fqfaiiy"]
 
-[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddhqomehed4xp" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://f3pldoco4qq8" path="res://Scripts/Weapons/Helpers/eft_recoil_shot_group.gd" id="2_kjk1a"]
 
 [resource]
 resource_name = "EFT native dynamics — M700 project calibration"

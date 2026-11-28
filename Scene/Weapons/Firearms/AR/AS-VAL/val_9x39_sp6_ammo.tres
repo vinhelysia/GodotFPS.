@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3 uid="uid://jsv6iiccs2u0"]
+
+[ext_resource type="Texture2D" uid="uid://bikkon4fayr1g" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.png" id="1_icon"]
+[ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="2_script"]
+
+[resource]
+script = ExtResource("2_script")
+caliber = "9x39mm"
+damage_multiplier = 1.15
+velocity_multiplier = 1.03
+penetration_power = 46.0
+recoil_multiplier = 1.06
+name = "9x39mm SP-6"
+description = "Subsonic 9x39mm SP-6 gs armor-piercing cartridge with a hardened steel core for enhanced armor penetration."
+icon = ExtResource("1_icon")
+slot_background_preset = 1
+is_stackable = true
+stack_size = 60
+drop_scene = "res://Scene/Items/Bullets/76239/7.62x39mm_Item.tscn"

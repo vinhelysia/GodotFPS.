@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://wl0rt3aennwu"]
+
+[ext_resource type="Texture2D" uid="uid://537w0xka0vmx" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_tube_7_icon.png" id="1_inaj4"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://ded5swv8atl0c" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_c5m3j"]
+[ext_resource type="PackedScene" uid="uid://b34cra66rs4iq" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_tube_7.glb" id="4_c5m3j"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+magazine_capacity = 7
+magazine_ammo_item = ExtResource("2_ammo")
+is_internal_magazine = true
+compatible_weapons = Array[String](["MP-153"])
+preview_scene = ExtResource("4_c5m3j")
+empty_cartridge_surfaces = null
+name = "MP-153 7-rnd Tube Extension"
+description = "Extended 7-round underbarrel tubular magazine running near the muzzle."
+icon = ExtResource("1_inaj4")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)

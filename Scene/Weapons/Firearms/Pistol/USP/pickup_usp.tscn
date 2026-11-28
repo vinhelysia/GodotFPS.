@@ -575,44 +575,35 @@ transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e
 [node name="usp9 15rnd empty" type="MeshInstance3D" parent="USP" unique_id=675922354]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)
 mesh = SubResource("ArrayMesh_c3s7o")
-skeleton = NodePath("")
 
 [node name="usp9 15rnd mag" type="MeshInstance3D" parent="USP" unique_id=1033116116]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)
 mesh = SubResource("ArrayMesh_dn5r7")
-skeleton = NodePath("")
 
 [node name="usp9 barrel" type="MeshInstance3D" parent="USP" unique_id=1521258298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062426552, 0.49709177, 0)
 mesh = SubResource("ArrayMesh_yen03")
-skeleton = NodePath("")
 
 [node name="usp9 slide" type="MeshInstance3D" parent="USP" unique_id=286936041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021, 0.469, 0)
 mesh = SubResource("ArrayMesh_rlvis")
-skeleton = NodePath("")
 
 [node name="usp9 frame" type="MeshInstance3D" parent="USP" unique_id=1416813772]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030279905, -0.102692045, 0)
 mesh = SubResource("ArrayMesh_i1umd")
-skeleton = NodePath("")
 
 [node name="usp9 safety" type="MeshInstance3D" parent="USP" unique_id=204597246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76399094, 0.29698247, 0)
 mesh = SubResource("ArrayMesh_j8ibf")
-skeleton = NodePath("")
 
 [node name="usp9 slide catch" type="MeshInstance3D" parent="USP" unique_id=1918639273]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075543135, 0.28364673, 0)
 mesh = SubResource("ArrayMesh_5tsfk")
-skeleton = NodePath("")
 
 [node name="usp9 hammer" type="MeshInstance3D" parent="USP" unique_id=358736110]
 transform = Transform3D(0.59482276, -0.80385685, 0, 0.80385685, 0.59482276, 0, 0, 0, 1, -0.76399094, 0.29698247, 0)
 mesh = SubResource("ArrayMesh_akuo2")
-skeleton = NodePath("")
 
 [node name="trigger" type="MeshInstance3D" parent="USP" unique_id=260680872]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02381804, 0.23790002, 0)
 mesh = SubResource("ArrayMesh_xdpuh")
-skeleton = NodePath("")

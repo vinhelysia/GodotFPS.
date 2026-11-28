@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
 [ext_resource type="PackedScene" uid="uid://b2qb47p0lfvu5" path="res://Scene/Attachment/Scope/Elcan Specter/Elcan Specter.tscn" id="2_scene"]
 [ext_resource type="Texture2D" uid="uid://4j0cgixeev7r" path="res://Scene/Items/Attachments/icon_tac30_scope.png" id="3_icon"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_pe7bb"]
 
 [resource]
 script = ExtResource("1_script")
@@ -10,6 +11,7 @@ ads_time_multiplier = 1.15
 ads_fov_override = 45.0
 ads_position_offset = Vector3(0, -0.601, 0.28)
 mount_scene = ExtResource("2_scene")
+empty_cartridge_surfaces = null
 name = "ELCAN SpecterDR"
 description = "1-4x dual-role combat optical sight. Mounts on any weapon with an optic rail."
 icon = ExtResource("3_icon")

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c1kdvafbuebpx" path="res://Scripts/Range/shooting_range.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://kicjwmh02uwf" path="res://Scene/Player/cogito_player.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://Scene/Range/range_target.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://chd7a7f0b3rmg" path="res://Scene/Range/range_target.tscn" id="3"]
 [ext_resource type="Script" uid="uid://chwfqmqk8wj62" path="res://Scripts/Range/range_pause_menu.gd" id="4"]
 [ext_resource type="Material" path="res://Scene/Range/prototype_dark.tres" id="5"]
 [ext_resource type="Material" path="res://Scene/Range/prototype_light.tres" id="6"]
@@ -11,18 +11,35 @@
 [ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="8_lefn4"]
 [ext_resource type="Script" uid="uid://cmt86kjfbkdge" path="res://Scripts/Inventory/pocket_inventory.gd" id="9_ktkmw"]
 [ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="17_8gjrm"]
+[ext_resource type="Texture2D" uid="uid://dowek210fx84t" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_mag_20_icon.png" id="19_gvdwa"]
+[ext_resource type="Texture2D" uid="uid://csvuuuyxkddqx" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_30_icon.png" id="26_q5owd"]
+[ext_resource type="Texture2D" uid="uid://de331ahtaxf8k" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_mag_20_icon.png" id="32_dvc1w"]
+[ext_resource type="Texture2D" uid="uid://537w0xka0vmx" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_tube_7_icon.png" id="35_m0jtc"]
+[ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="ammo_76239"]
+[ext_resource type="PackedScene" uid="uid://bdx62tdh4qp0" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tscn" id="ammo_pickup"]
 [ext_resource type="NavigationMesh" uid="uid://kfn6vsl3qmqr" path="res://Scene/Range/arena_navigation.tres" id="arena_nav"]
 [ext_resource type="Script" uid="uid://cs2vpd6ragh4l" path="res://Scripts/Range/range_ai_arena.gd" id="arena_script"]
 [ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="attachment_item"]
-[ext_resource type="PackedScene" path="res://Scene/Items/Attachments/pickup_attachment.tscn" id="attachment_pickup"]
+[ext_resource type="PackedScene" uid="uid://bk5y7clepg3vb" path="res://Scene/Items/Attachments/pickup_attachment.tscn" id="attachment_pickup"]
 [ext_resource type="PackedScene" uid="uid://cpoyxgguqsn3m" path="res://Scene/Weapons/Firearms/AR/AK47/pickup_ak47.tscn" id="bench_ak"]
 [ext_resource type="PackedScene" uid="uid://bebw6gvua3ljl" path="res://Scene/Weapons/Firearms/Bolt-action/M700/pickup_m700.tscn" id="bench_m700"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/pickup_mp153.tscn" id="bench_mp153"]
+[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/Carbines/SKS/pickup_sks.tscn" id="bench_sks"]
 [ext_resource type="PackedScene" uid="uid://b84u1q17cr860" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/pickup_spear.tscn" id="bench_spear"]
 [ext_resource type="PackedScene" uid="uid://ckukvw522vy6q" path="res://Scene/Weapons/Firearms/Pistol/USP/pickup_usp.tscn" id="bench_usp"]
+[ext_resource type="PackedScene" uid="uid://cfxmuyr80fp6y" path="res://Scene/Weapons/Firearms/AR/AS-VAL/pickup_val.tscn" id="bench_val"]
 [ext_resource type="PackedScene" uid="uid://g2jik8xisby2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearMagazine.glb" id="mag_model"]
-[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/slx.tres" id="slx_item"]
+[ext_resource type="Resource" uid="uid://ded5swv8atl0c" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres" id="mp153_buckshot_ammo"]
+[ext_resource type="Resource" uid="uid://cawa2p4uxnno5" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_slug_ammo.tres" id="mp153_slug_ammo"]
+[ext_resource type="PackedScene" uid="uid://b34cra66rs4iq" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_tube_7.glb" id="mp153_tube7_model"]
+[ext_resource type="PackedScene" uid="uid://b4svhm7b76wmj" path="res://Scene/Weapons/Firearms/Carbines/SKS/Models/SksMag20.glb" id="sks_mag20_model"]
+[ext_resource type="Resource" uid="uid://sl743ibe22w2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/slx.tres" id="slx_item"]
 [ext_resource type="PackedScene" uid="uid://bbwt6fccv74dc" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SLX.glb" id="slx_model"]
 [ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres" id="spear_ammo"]
+[ext_resource type="ArrayMesh" uid="uid://cc02xcpvnri82" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine30.obj" id="val_mag30_mesh"]
+[ext_resource type="PackedScene" uid="uid://du4yi7710gt5q" path="res://Scene/Weapons/Firearms/AR/AS-VAL/Models/ValMagazine30.glb" id="val_mag30_model"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp5_ammo.tres" id="val_sp5_ammo"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp6_ammo.tres" id="val_sp6_ammo"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.24, 0.4, 0.57, 1)
@@ -131,6 +148,27 @@ size = Vector3(0.2, 0.8, 0.85)
 [sub_resource type="BoxShape3D" id="benchshape_TableLeg1"]
 size = Vector3(0.2, 0.8, 0.85)
 
+[sub_resource type="BoxMesh" id="benchmesh_WeaponTable2"]
+material = ExtResource("6")
+size = Vector3(4.2, 0.2, 1.15)
+
+[sub_resource type="BoxShape3D" id="benchshape_WeaponTable2"]
+size = Vector3(4.2, 0.2, 1.15)
+
+[sub_resource type="BoxMesh" id="benchmesh_TableLeg2"]
+material = ExtResource("7")
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxShape3D" id="benchshape_TableLeg2"]
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxMesh" id="benchmesh_TableLeg3"]
+material = ExtResource("7")
+size = Vector3(0.2, 0.8, 0.85)
+
+[sub_resource type="BoxShape3D" id="benchshape_TableLeg3"]
+size = Vector3(0.2, 0.8, 0.85)
+
 [sub_resource type="BoxMesh" id="benchmesh_ArenaFloor"]
 material = ExtResource("5")
 size = Vector3(24, 0.5, 40)
@@ -173,18 +211,19 @@ size = Vector3(1, 2.2, 3)
 [sub_resource type="BoxShape3D" id="benchshape_ArenaCoverB"]
 size = Vector3(1, 2.2, 3)
 
-[sub_resource type="Resource" id="Resource_8gjrm"]
+[sub_resource type="Resource" id="Resource_gvdwa"]
 resource_local_to_scene = true
 script = ExtResource("9_ktkmw")
+pocket_size = Vector2i(2, 3)
 grid = true
-inventory_size = Vector2i(4, 2)
-inventory_slots = Array[ExtResource("8_lefn4")]([null, null, null, null, null, null, null, null])
+inventory_size = Vector2i(4, 3)
+inventory_slots = Array[ExtResource("8_lefn4")]([null, null, null, null, null, null, null, null, null, null, null, null])
 
 [sub_resource type="SystemFont" id="font"]
 font_names = PackedStringArray("Segoe UI")
 subpixel_positioning = 0
 
-[sub_resource type="Resource" id="Resource_37iy2"]
+[sub_resource type="Resource" id="Resource_q5owd"]
 resource_local_to_scene = true
 script = ExtResource("attachment_item")
 attachment_slot = 4
@@ -192,18 +231,121 @@ magazine_capacity = 20
 magazine_ammo_item = ExtResource("spear_ammo")
 loaded_rounds = 20
 compatible_weapons = Array[String](["MCX-SPEAR 6.8×51"])
+empty_cartridge_surfaces = null
 name = "SPEAR 20-round magazine"
+icon = ExtResource("19_gvdwa")
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
 
-[sub_resource type="Resource" id="Resource_m3moi"]
+[sub_resource type="Resource" id="Resource_dvc1w"]
 resource_local_to_scene = true
 script = ExtResource("8_lefn4")
-inventory_item = SubResource("Resource_37iy2")
+inventory_item = SubResource("Resource_q5owd")
 
-[sub_resource type="Resource" id="Resource_kwufr"]
+[sub_resource type="Resource" id="Resource_m0jtc"]
 resource_local_to_scene = true
 script = ExtResource("8_lefn4")
 inventory_item = ExtResource("slx_item")
+
+[sub_resource type="Resource" id="Resource_702qs"]
+resource_local_to_scene = true
+script = ExtResource("attachment_item")
+attachment_slot = 4
+ads_time_multiplier = 1.05
+magazine_capacity = 30
+magazine_ammo_item = ExtResource("val_sp6_ammo")
+loaded_rounds = 30
+origin_path = "res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_30.tres"
+magazine_mesh = ExtResource("val_mag30_mesh")
+compatible_weapons = Array[String](["AS VAL"])
+empty_cartridge_surfaces = null
+name = "AS VAL 30-round magazine"
+description = "Extended 30-round SR3M/VAL steel 9x39mm magazine."
+icon = ExtResource("26_q5owd")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_biyj0"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = SubResource("Resource_702qs")
+
+[sub_resource type="Resource" id="Resource_4kf47"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("val_sp5_ammo")
+quantity = 60
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
+
+[sub_resource type="Resource" id="Resource_2gps8"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("val_sp6_ammo")
+quantity = 60
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
+
+[sub_resource type="Resource" id="Resource_mx4xg"]
+resource_local_to_scene = true
+script = ExtResource("attachment_item")
+attachment_slot = 4
+magazine_capacity = 20
+magazine_ammo_item = ExtResource("ammo_76239")
+loaded_rounds = 20
+origin_path = "res://Scene/Weapons/Firearms/Carbines/SKS/sks_mag_20.tres"
+compatible_weapons = Array[String](["SKS"])
+empty_cartridge_surfaces = null
+name = "SKS Tapco 20-round Magazine"
+description = "Detachable 20-round polymer duckbill magazine for SKS 7.62x39mm carbines."
+icon = ExtResource("32_dvc1w")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_7pmx7"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = SubResource("Resource_mx4xg")
+
+[sub_resource type="Resource" id="Resource_3qudx"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("ammo_76239")
+quantity = 70
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
+
+[sub_resource type="Resource" id="Resource_l27mn"]
+resource_local_to_scene = true
+script = ExtResource("attachment_item")
+attachment_slot = 4
+magazine_capacity = 7
+magazine_ammo_item = ExtResource("mp153_buckshot_ammo")
+loaded_rounds = 7
+origin_path = "res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_tube_7.tres"
+is_internal_magazine = true
+compatible_weapons = Array[String](["MP-153"])
+empty_cartridge_surfaces = null
+name = "MP-153 7-rnd Tube Extension"
+description = "Extended 7-round underbarrel tubular magazine running near the muzzle."
+icon = ExtResource("35_m0jtc")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"
+item_size = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_5itvj"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = SubResource("Resource_l27mn")
+
+[sub_resource type="Resource" id="Resource_a4tcd"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("mp153_buckshot_ammo")
+quantity = 40
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
+
+[sub_resource type="Resource" id="Resource_yqqbb"]
+resource_local_to_scene = true
+script = ExtResource("8_lefn4")
+inventory_item = ExtResource("mp153_slug_ammo")
+quantity = 40
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
 
 [node name="ShootingRange" type="Node3D" unique_id=993077474]
 script = ExtResource("1")
@@ -345,6 +487,33 @@ mesh = SubResource("benchmesh_TableLeg1")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TableLeg1" unique_id=278535761]
 shape = SubResource("benchshape_TableLeg1")
 
+[node name="WeaponTable2" type="StaticBody3D" parent="Geometry" unique_id=220000001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.85, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/WeaponTable2" unique_id=220000002]
+mesh = SubResource("benchmesh_WeaponTable2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/WeaponTable2" unique_id=220000003]
+shape = SubResource("benchshape_WeaponTable2")
+
+[node name="TableLeg2" type="StaticBody3D" parent="Geometry" unique_id=220000004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.4, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/TableLeg2" unique_id=220000005]
+mesh = SubResource("benchmesh_TableLeg2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TableLeg2" unique_id=220000006]
+shape = SubResource("benchshape_TableLeg2")
+
+[node name="TableLeg3" type="StaticBody3D" parent="Geometry" unique_id=220000007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.4, 3)
+
+[node name="Mesh" type="MeshInstance3D" parent="Geometry/TableLeg3" unique_id=220000008]
+mesh = SubResource("benchmesh_TableLeg3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Geometry/TableLeg3" unique_id=220000009]
+shape = SubResource("benchshape_TableLeg3")
+
 [node name="ArenaFloor" type="StaticBody3D" parent="Geometry" unique_id=116458130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, -0.25, -12)
 
@@ -404,81 +573,27 @@ shape = SubResource("benchshape_ArenaCoverB")
 [node name="Target10" parent="Targets" unique_id=1392956999 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -10)
 
-[node name="Stand" parent="Targets/Target10" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
-
-[node name="OuterRing" parent="Targets/Target10" index="3"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
-
-[node name="Bullseye" parent="Targets/Target10" index="4"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
-
-[node name="Distance" parent="Targets/Target10" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
-
-[node name="Hits" parent="Targets/Target10" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
-
 [node name="Target25" parent="Targets" unique_id=1006125110 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.55, -25)
 
-[node name="Stand" parent="Targets/Target25" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
-
-[node name="OuterRing" parent="Targets/Target25" index="3"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
-
-[node name="Bullseye" parent="Targets/Target25" index="4"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
-
-[node name="Distance" parent="Targets/Target25" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+[node name="Distance" parent="Targets/Target25" index="5" unique_id=1427070422]
 text = "25 m"
-
-[node name="Hits" parent="Targets/Target25" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
 
 [node name="Target50" parent="Targets" unique_id=126800700 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.55, -50)
 
-[node name="Stand" parent="Targets/Target50" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
-
-[node name="OuterRing" parent="Targets/Target50" index="3"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
-
-[node name="Bullseye" parent="Targets/Target50" index="4"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
-
-[node name="Distance" parent="Targets/Target50" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+[node name="Distance" parent="Targets/Target50" index="5" unique_id=1427070422]
 text = "50 m"
-
-[node name="Hits" parent="Targets/Target50" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
 
 [node name="Target100" parent="Targets" unique_id=1121644653 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.55, -100)
 
-[node name="Stand" parent="Targets/Target100" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.325, 0)
-
-[node name="OuterRing" parent="Targets/Target100" index="3"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.07)
-
-[node name="Bullseye" parent="Targets/Target100" index="4"]
-transform = Transform3D(1, 0, 0, 0, 7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0.085)
-
-[node name="Distance" parent="Targets/Target100" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.1)
+[node name="Distance" parent="Targets/Target100" index="5" unique_id=1427070422]
 text = "100 m"
-
-[node name="Hits" parent="Targets/Target100" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79, 0.11)
 
 [node name="Player" parent="." unique_id=1301505665 instance=ExtResource("2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.82, 5.1)
-inventory_data = SubResource("Resource_8gjrm")
+inventory_data = SubResource("Resource_gvdwa")
 
 [node name="Head" parent="Player/Body/Neck" parent_id_path=PackedInt32Array(1301505665, 1219214619) index="0" unique_id=2041357283]
 transform = Transform3D(1, 0, 0, 0, 0.9393727, 0.3428978, 0, -0.3428978, 0.9393727, 0, 0, 0)
@@ -491,7 +606,7 @@ script = ExtResource("4")
 [node name="Instructions" type="Label" parent="RangeHUD" unique_id=1467346694]
 offset_left = 24.0
 offset_top = 20.0
-offset_right = 700.0
+offset_right = 900.0
 offset_bottom = 140.0
 theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
@@ -502,8 +617,8 @@ theme_override_fonts/font = SubResource("font")
 theme_override_font_sizes/font_size = 18
 text = "SHOOTING RANGE  /  10 · 25 · 50 · 100 m
 F Pick up / Hold F Wield  |  1/2/3 Quickslots
-SPEAR spare magazine and SLX are on the table.
-LMB Fire / RMB Aim / R Reload  |  HOME Reset  |  ESC Pause"
+Bench 1: AK47, M700, SPEAR (+mag/SLX), USP  |  Bench 2: AS VAL, SKS, MP-153 (+mags/ammo)
+LMB Fire / RMB Aim / R Reload / T Rack  |  HOME Reset  |  ESC Pause"
 
 [node name="ArenaStatus" type="Label" parent="RangeHUD" unique_id=1319888345]
 offset_left = 24.0
@@ -559,14 +674,47 @@ billboard = 1
 text = "SPEAR 6.8×51"
 font_size = 36
 
+[node name="AS_VAL" parent="WeaponBench" unique_id=220000010 instance=ExtResource("bench_val")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -1.85, 0.98, 2.88)
+freeze = true
+
+[node name="AS_VALLabel" type="Label3D" parent="WeaponBench" unique_id=220000011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 1.13, 3.12)
+pixel_size = 0.002
+billboard = 1
+text = "AS VAL 9×39"
+font_size = 36
+
+[node name="SKS" parent="WeaponBench" unique_id=220000012 instance=ExtResource("bench_sks")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, -0.55, 0.98, 2.88)
+freeze = true
+
+[node name="SKSLabel" type="Label3D" parent="WeaponBench" unique_id=220000013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 1.13, 3.12)
+pixel_size = 0.002
+billboard = 1
+text = "SKS 7.62×39"
+font_size = 36
+
+[node name="MP153" parent="WeaponBench" unique_id=220000014 instance=ExtResource("bench_mp153")]
+transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0.85, 0.98, 2.88)
+freeze = true
+
+[node name="MP153Label" type="Label3D" parent="WeaponBench" unique_id=220000015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.13, 3.12)
+pixel_size = 0.002
+billboard = 1
+text = "MP-153 12×70"
+font_size = 36
+
 [node name="SpearSupplies" type="Node3D" parent="." unique_id=1931830388]
 
 [node name="SpareMagazine" parent="SpearSupplies" unique_id=631052408 instance=ExtResource("attachment_pickup")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.35, 0.97, 3.35)
 freeze = true
 
-[node name="PickupComponent" parent="SpearSupplies/SpareMagazine" index="1"]
-slot_data = SubResource("Resource_m3moi")
+[node name="PickupComponent" parent="SpearSupplies/SpareMagazine" index="1" unique_id=914997322]
+slot_data = SubResource("Resource_dvc1w")
 
 [node name="Model" parent="SpearSupplies/SpareMagazine" unique_id=1407146647 instance=ExtResource("mag_model")]
 transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
@@ -575,11 +723,78 @@ transform = Transform3D(7.54979e-08, -1, 0, 1, 7.54979e-08, 0, 0, 0, 1, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.98, 0.971, 3.35)
 freeze = true
 
-[node name="PickupComponent" parent="SpearSupplies/SLX" index="1"]
-slot_data = SubResource("Resource_kwufr")
+[node name="PickupComponent" parent="SpearSupplies/SLX" index="1" unique_id=914997322]
+slot_data = SubResource("Resource_m0jtc")
 
 [node name="Model" parent="SpearSupplies/SLX" unique_id=2132647421 instance=ExtResource("slx_model")]
 transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 0.055, 0, 0)
+
+[node name="NewWeaponSupplies" type="Node3D" parent="." unique_id=220000016]
+
+[node name="ValMag30" parent="NewWeaponSupplies" unique_id=220000017 instance=ExtResource("attachment_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0.966, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/ValMag30" index="1" unique_id=914997322]
+slot_data = SubResource("Resource_biyj0")
+
+[node name="Model" parent="NewWeaponSupplies/ValMag30" unique_id=220000018 instance=ExtResource("val_mag30_model")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="ValAmmoSP5" parent="NewWeaponSupplies" unique_id=220000019 instance=ExtResource("ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 1.037, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/ValAmmoSP5" index="1" unique_id=7886330]
+slot_data = SubResource("Resource_4kf47")
+
+[node name="ValAmmoSP6" parent="NewWeaponSupplies" unique_id=220000020 instance=ExtResource("ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.54, 1.037, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/ValAmmoSP6" index="1" unique_id=7886330]
+slot_data = SubResource("Resource_2gps8")
+
+[node name="SksMag20" parent="NewWeaponSupplies" unique_id=220000021 instance=ExtResource("attachment_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.966, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/SksMag20" index="1" unique_id=914997322]
+slot_data = SubResource("Resource_7pmx7")
+
+[node name="Model" parent="NewWeaponSupplies/SksMag20" unique_id=220000022 instance=ExtResource("sks_mag20_model")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SksAmmo762" parent="NewWeaponSupplies" unique_id=220000023 instance=ExtResource("ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.037, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/SksAmmo762" index="1" unique_id=7886330]
+slot_data = SubResource("Resource_3qudx")
+
+[node name="MP153Tube7" parent="NewWeaponSupplies" unique_id=220000024 instance=ExtResource("attachment_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.966, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/MP153Tube7" index="1" unique_id=914997322]
+slot_data = SubResource("Resource_5itvj")
+
+[node name="Model" parent="NewWeaponSupplies/MP153Tube7" unique_id=220000025 instance=ExtResource("mp153_tube7_model")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.846, -0.014, 0)
+
+[node name="MP153AmmoBuckshot" parent="NewWeaponSupplies" unique_id=220000026 instance=ExtResource("ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.12, 1.037, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/MP153AmmoBuckshot" index="1" unique_id=7886330]
+slot_data = SubResource("Resource_a4tcd")
+
+[node name="MP153AmmoSlug" parent="NewWeaponSupplies" unique_id=220000027 instance=ExtResource("ammo_pickup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 1.037, 3.35)
+freeze = true
+
+[node name="PickupComponent" parent="NewWeaponSupplies/MP153AmmoSlug" index="1" unique_id=7886330]
+slot_data = SubResource("Resource_yqqbb")
 
 [node name="Arena" type="Node3D" parent="." unique_id=2000466678]
 script = ExtResource("arena_script")
@@ -604,3 +819,11 @@ font_size = 38
 [editable path="Player"]
 [editable path="SpearSupplies/SpareMagazine"]
 [editable path="SpearSupplies/SLX"]
+[editable path="NewWeaponSupplies/ValMag30"]
+[editable path="NewWeaponSupplies/ValAmmoSP5"]
+[editable path="NewWeaponSupplies/ValAmmoSP6"]
+[editable path="NewWeaponSupplies/SksMag20"]
+[editable path="NewWeaponSupplies/SksAmmo762"]
+[editable path="NewWeaponSupplies/MP153Tube7"]
+[editable path="NewWeaponSupplies/MP153AmmoBuckshot"]
+[editable path="NewWeaponSupplies/MP153AmmoSlug"]

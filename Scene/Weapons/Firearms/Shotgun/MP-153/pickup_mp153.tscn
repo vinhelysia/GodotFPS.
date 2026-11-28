@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://y8q1la12n8uk"]
+
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_cogobj"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="2_extpick"]
+[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://Scripts/Interaction/PickupComponent.gd" id="3_pickup"]
+[ext_resource type="Resource" uid="uid://b2orb15l0t0ce" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_item.tres" id="4_item"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="5_slot"]
+[ext_resource type="PackedScene" uid="uid://dtqtn05moogvi" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_drop.tscn" id="6_drop"]
+
+[sub_resource type="Resource" id="Resource_slot"]
+script = ExtResource("5_slot")
+inventory_item = ExtResource("4_item")
+metadata/_custom_type_script = "uid://di15gqemrkk0x"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mp153"]
+size = Vector3(0.06, 0.22, 1.28)
+
+[node name="Pickup_MP153" type="RigidBody3D" unique_id=78191877]
+collision_layer = 3
+mass = 3.5
+script = ExtResource("1_cogobj")
+cogito_name = "MP-153"
+display_name = "MP-153 12ga"
+
+[node name="MP153_Drop" parent="." unique_id=1634024689 instance=ExtResource("6_drop")]
+
+[node name="ExtendedPickupInteraction" parent="." unique_id=1732134494 instance=ExtResource("2_extpick")]
+hold_interaction_text = "Wield"
+
+[node name="PickupComponent" type="Node3D" parent="." unique_id=720976662]
+script = ExtResource("3_pickup")
+slot_data = SubResource("Resource_slot")
+metadata/_custom_type_script = "uid://b0a3vpjf8hylo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=162892728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+shape = SubResource("BoxShape3D_mp153")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1966620923]
+bus = &"SFX"

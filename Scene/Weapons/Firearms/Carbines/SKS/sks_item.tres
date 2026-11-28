@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WieldableItemPD" format=3 uid="uid://dcvamc5l7inon"]
+
+[ext_resource type="Texture2D" uid="uid://b76yaoim6blo3" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_icon.png" id="1_bmav2"]
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_2pxxd"]
+[ext_resource type="PackedScene" uid="uid://54132818fqd" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks.tscn" id="2_scene"]
+[ext_resource type="Texture2D" uid="uid://dn7li07wsd7ys" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_quick.png" id="3_eg3qw"]
+[ext_resource type="PackedScene" uid="uid://bjy6sv7ymrymh" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_drop.tscn" id="3_world"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_script")
+wieldable_scene = ExtResource("2_scene")
+wieldable_data_icon = ExtResource("3_eg3qw")
+quickslot_icon = ExtResource("3_eg3qw")
+charge_max = 11.0
+ammo_item_name = "7.62x39mm"
+charge_current = 11.0
+wieldable_range = 1000.0
+wieldable_damage = 46.0
+world_model = ExtResource("3_world")
+attachments = {
+4: "res://Scene/Weapons/Firearms/Carbines/SKS/sks_internal_10.tres"
+}
+name = "SKS"
+description = "Simonov SKS 7.62x39mm semi-automatic carbine with hinged 10-round internal box magazine and last-round bolt hold-open."
+icon = ExtResource("1_bmav2")
+slot_background_preset = 1
+drop_scene = "res://Scene/Weapons/Firearms/Carbines/SKS/pickup_sks.tscn"
+item_size = Vector2(5, 1)
+can_auto_slot = true

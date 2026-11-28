@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://bkhy70nt6a5ec"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_7w3ft"]
 [ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="2_ammo"]
 
 [resource]
@@ -10,6 +11,7 @@ ads_time_multiplier = 1.12
 magazine_capacity = 40
 magazine_ammo_item = ExtResource("2_ammo")
 compatible_weapons = Array[String](["AK-47"])
+empty_cartridge_surfaces = null
 name = "RPK 40-rnd Mag (7.62x39)"
 description = "Longer RPK magazine. Ten more rounds, and it hangs low enough to slow your sights down."
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

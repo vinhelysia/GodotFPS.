@@ -106,7 +106,7 @@ const _ALLOW_COGITO_NPC := {
 }
 const _ALLOW_CORPSE := {
 	"display_name": true, "inventory_data": true, "interaction_nodes": true,
-	"animation_player": true, "equipment": true,
+	"animation_player": true, "equipment": true, "ragdoll_pose": true,
 }
 const _ALLOW_CONTAINER := {
 	"display_name": true, "inventory_data": true, "interaction_nodes": true,
@@ -220,6 +220,11 @@ func _allowlist_for_object(obj: Object) -> Dictionary:
 	if obj is CogitoSwitch:
 		return _ALLOW_SWITCH
 	if obj is CogitoButton:
+		var path: String = obj.get_script().resource_path
+		if path == "res://Scripts/Props/cogito_vendor.gd":
+			return _ALLOW_VENDOR
+		if path == "res://Scripts/Props/cogito_turnwheel.gd":
+			return _ALLOW_TURNWHEEL
 		return _ALLOW_BUTTON
 	if obj is CogitoKeypad:
 		return _ALLOW_KEYPAD
@@ -234,10 +239,6 @@ func _allowlist_for_object(obj: Object) -> Dictionary:
 	# Types without class_name: script path only.
 	var script = obj.get_script()
 	var script_path := str(script.resource_path) if script else ""
-	if script_path.ends_with("cogito_vendor.gd"):
-		return _ALLOW_VENDOR
-	if script_path.ends_with("cogito_turnwheel.gd"):
-		return _ALLOW_TURNWHEEL
 	if script_path.ends_with("cogito_pickup.gd"):
 		return _ALLOW_OBJECT
 	push_warning("CSM: no save allowlist for " + obj.get_class() + " (" + script_path + "); skipping property restore")

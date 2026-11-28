@@ -1,14 +1,14 @@
-[gd_resource type="Resource" script_class="ConsumableItemPD" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="ConsumableItemPD" format=3 uid="uid://b5lrag2dub7t8"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/ConsumableItemPD.gd" id="1_consumable"]
-[ext_resource type="Texture2D" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
-[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
+[ext_resource type="Script" uid="uid://dr5kneob1wta8" path="res://Scripts/Inventory/CustomResources/ConsumableItemPD.gd" id="1_consumable"]
+[ext_resource type="Script" uid="uid://dd216g7cnupju" path="res://Scripts/Inventory/CustomResources/ConsumableEffect.gd" id="1_ow2fk"]
+[ext_resource type="Texture2D" uid="uid://7nfqwnx2nney" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
 
 [resource]
 script = ExtResource("1_consumable")
 attribute_name = "hunger"
 attribute_change_amount = 25.0
-value_to_change = 0
 name = "Canned Food"
 description = "A sealed tin of provisions. Restores up to 25 hunger."
 icon = ExtResource("2_icon")
@@ -19,6 +19,4 @@ drop_scene = "res://Scene/Items/Consumables/pickup_canned_food.tscn"
 item_drop_size = 0.24
 hint_icon_on_use = ExtResource("2_icon")
 hint_text_on_use = "Canned Food restored up to 25 hunger."
-item_size = Vector2(1, 1)
 sound_pickup = ExtResource("3_pickup")
-can_auto_slot = false

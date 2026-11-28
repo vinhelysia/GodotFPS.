@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="AnimatedConsumableItem" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="AnimatedConsumableItem" format=3 uid="uid://bgv223cxfdxsa"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/animated_consumable_item.gd" id="1_consumable"]
-[ext_resource type="Texture2D" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
-[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
-[ext_resource type="PackedScene" path="res://Scene/Items/Consumables/water_drink_view.tscn" id="4_drink"]
+[ext_resource type="Script" uid="uid://citf1372sqq1l" path="res://Scripts/Inventory/animated_consumable_item.gd" id="1_consumable"]
+[ext_resource type="Script" uid="uid://dd216g7cnupju" path="res://Scripts/Inventory/CustomResources/ConsumableEffect.gd" id="1_fgwcl"]
+[ext_resource type="Texture2D" uid="uid://7nfqwnx2nney" path="res://Scene/Graybox/item_icon.tres" id="2_icon"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="3_pickup"]
+[ext_resource type="PackedScene" uid="uid://do2jh57ct4so6" path="res://Scene/Items/Consumables/water_drink_view.tscn" id="4_drink"]
 
 [resource]
 script = ExtResource("1_consumable")
 use_scene = ExtResource("4_drink")
 attribute_name = "thirst"
 attribute_change_amount = 40.0
-value_to_change = 0
 name = "Water Bottle"
 description = "A bottle of drinking water. Restores up to 40 thirst."
 icon = ExtResource("2_icon")
@@ -23,4 +23,3 @@ hint_icon_on_use = ExtResource("2_icon")
 hint_text_on_use = "Water Bottle restored up to 40 thirst."
 item_size = Vector2(1, 2)
 sound_pickup = ExtResource("3_pickup")
-can_auto_slot = false

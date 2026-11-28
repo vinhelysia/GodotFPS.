@@ -66,6 +66,21 @@ var installed_owner: WeakRef
 ## WieldableItemPD.name entries this fits ("AK-47", "M700"...). Empty = fits every weapon.
 @export var compatible_weapons: Array[String] = []
 
+@export_group("Preview Visual")
+## Clean 3D visual scene used by dynamic item icon rendering and world_model assembly.
+@export var preview_scene: PackedScene
+## Optional empty-magazine visual scene shown when this magazine has 0 loaded rounds.
+@export var empty_preview_scene: PackedScene
+## Surface indices on preview_scene representing visible top cartridge(s) hidden when empty.
+@export var empty_cartridge_surfaces: PackedInt32Array = PackedInt32Array()
+## Optional alternate mount marker name on world_model (defaults to Magazine_Mount for magazines).
+@export var preview_mount_name: StringName = &""
+## Optional visual scale override for preview_scene (e.g. extended practice magazine).
+@export var preview_scale: Vector3 = Vector3.ONE
+## Optional surface tint override for preview_scene (-1 = no tint).
+@export var preview_tint_surface: int = -1
+@export var preview_tint_color: Color = Color.WHITE
+
 
 ## The .tres this item is (or was copied from). Duplicates lose resource_path,
 ## and WieldableItemPD.attachments keys off the path, so always store this.

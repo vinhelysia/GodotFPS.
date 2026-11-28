@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctayai2vfegfy"]
+
+[ext_resource type="Script" uid="uid://c4dn1kcpbnmlj" path="res://Scripts/Weapons/shell_casing_fx.gd" id="1_fx"]
+[ext_resource type="PackedScene" uid="uid://dg1isutdiqpn2" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_shell_12ga.glb" id="2_mesh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_shell12"]
+height = 0.064
+radius = 0.01025
+
+[node name="Mp153ShellCasingFx" type="RigidBody3D" unique_id=932964164]
+collision_layer = 0
+mass = 0.045
+script = ExtResource("1_fx")
+eject_speed = 2.4
+eject_up = 0.65
+spin_speed = 12.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=528427767]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CylinderShape3D_shell12")
+
+[node name="ShellMesh" parent="." unique_id=1312261410 instance=ExtResource("2_mesh")]

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Faction" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="Faction" format=3 uid="uid://dfbi3ly2r2pbp"]
 
-[ext_resource type="Script" path="res://Scripts/Enemies/Faction.gd" id="1_faction"]
+[ext_resource type="Script" uid="uid://824lywrjvabs" path="res://Scripts/Enemies/FactionRelation.gd" id="1_8ryhb"]
+[ext_resource type="Script" uid="uid://dj8h1t5mpncpd" path="res://Scripts/Enemies/Faction.gd" id="1_faction"]
 
 [resource]
 script = ExtResource("1_faction")

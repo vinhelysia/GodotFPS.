@@ -1,7 +1,6 @@
-[gd_scene load_steps=42 format=3 uid="uid://0c32kepv0ahx"]
+[gd_scene format=3 uid="uid://0c32kepv0ahx"]
 
 [ext_resource type="Script" uid="uid://dc3bukoacyq60" path="res://Scripts/UI/player_hud_manager.gd" id="1_0wdkf"]
-[ext_resource type="Shader" path="res://Assets/Shaders/damage_vignette_ca.gdshader" id="damage_ca_shader"]
 [ext_resource type="PackedScene" uid="uid://dhlrhobg5d4dj" path="res://Scene/Components/UI/UI_PromptComponent.tscn" id="3_06ipe"]
 [ext_resource type="PackedScene" uid="uid://8ui13rrsahy8" path="res://Scene/Components/UI/UI_ObjectNameComponent.tscn" id="3_6j0b3"]
 [ext_resource type="Texture2D" uid="uid://cqlqo6ga2f71s" path="res://Assets/UI/Graphics/Crosshair.png" id="3_ahile"]
@@ -33,6 +32,7 @@
 [ext_resource type="Script" uid="uid://ckkoyeqge566i" path="res://Scripts/UI/Components/UI_HoldComponent.gd" id="29_j4em4"]
 [ext_resource type="PackedScene" uid="uid://c62m84iy6lkk5" path="res://Scene/Components/UI/UI_ProgressWheel.tscn" id="30_bdq5t"]
 [ext_resource type="PackedScene" path="res://Scripts/Inventory/EquipmentPanel.tscn" id="40_equippanel"]
+[ext_resource type="Shader" uid="uid://c7e7f8fu8w0kk" path="res://Assets/Shaders/damage_vignette_ca.gdshader" id="damage_ca_shader"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8x37p"]
 resource_local_to_scene = true
@@ -40,6 +40,17 @@ bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1f12m"]
 blend_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_damage_ca"]
+shader = ExtResource("damage_ca_shader")
+shader_parameter/r_displacement = Vector2(4, 0)
+shader_parameter/g_displacement = Vector2(0, 0)
+shader_parameter/b_displacement = Vector2(-4, 0)
+shader_parameter/height = 0.7
+shader_parameter/width = 0.5
+shader_parameter/fade = 0.7
+shader_parameter/tint_color = Color(0.55, 0.04, 0.04, 1)
+shader_parameter/intensity = 0.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_q4xln"]
 font_size = 36
@@ -68,18 +79,7 @@ content_margin_right = 0.0
 content_margin_bottom = 0.0
 bg_color = Color(0.101961, 0.101961, 0.101961, 0.784314)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_damage_ca"]
-shader = ExtResource("damage_ca_shader")
-shader_parameter/r_displacement = Vector2(4, 0)
-shader_parameter/g_displacement = Vector2(0, 0)
-shader_parameter/b_displacement = Vector2(-4, 0)
-shader_parameter/height = 0.7
-shader_parameter/width = 0.5
-shader_parameter/fade = 0.7
-shader_parameter/tint_color = Color(0.55, 0.04, 0.04, 1)
-shader_parameter/intensity = 0.0
-
-[node name="Player_HUD" type="Control" node_paths=PackedStringArray("fixed_stamina_bar", "ui_currency_area", "attribute_display_node")]
+[node name="Player_HUD" type="Control" unique_id=1140285456 node_paths=PackedStringArray("fixed_stamina_bar", "ui_currency_area", "attribute_display_node")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -99,7 +99,7 @@ ui_currency_area = NodePath("InventoryInterface/LayoutMargin/LayoutHBox/CogitoTa
 attribute_display_node = NodePath("InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes")
 ui_attribute_display_prefab = ExtResource("20_3jei3")
 
-[node name="FixedStaminaBar" parent="." instance=ExtResource("20_lscav")]
+[node name="FixedStaminaBar" parent="." unique_id=1595962990 instance=ExtResource("20_lscav")]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -119,10 +119,10 @@ blink_fade_at_value_max = true
 time_before_fadeout = 1.5
 bar_stylebox = SubResource("StyleBoxFlat_8x37p")
 
-[node name="AttributeLabel" parent="FixedStaminaBar/HBoxContainer" index="2"]
+[node name="AttributeLabel" parent="FixedStaminaBar/HBoxContainer" parent_id_path=PackedInt32Array(1595962990, 1192402506) index="2" unique_id=701134736]
 visible = false
 
-[node name="DamageOverlay" type="Control" parent="."]
+[node name="DamageOverlay" type="Control" parent="." unique_id=869498719]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -130,7 +130,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="DamageOverlay"]
+[node name="TextureRect" type="TextureRect" parent="DamageOverlay" unique_id=29856049]
 material = SubResource("CanvasItemMaterial_1f12m")
 layout_mode = 1
 anchors_preset = 15
@@ -141,7 +141,7 @@ grow_vertical = 2
 texture = ExtResource("3_lb6l4")
 expand_mode = 5
 
-[node name="DamageChromaticRect" type="ColorRect" parent="DamageOverlay"]
+[node name="DamageChromaticRect" type="ColorRect" parent="DamageOverlay" unique_id=1211153366]
 material = SubResource("ShaderMaterial_damage_ca")
 layout_mode = 1
 anchors_preset = 15
@@ -151,7 +151,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Crosshair" type="Control" parent="."]
+[node name="Crosshair" type="Control" parent="." unique_id=411913585]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -162,7 +162,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="Crosshair"]
+[node name="TextureRect" type="TextureRect" parent="Crosshair" unique_id=754880023]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -178,10 +178,10 @@ grow_vertical = 2
 texture = ExtResource("3_ahile")
 expand_mode = 1
 
-[node name="HintTimer" type="Timer" parent="."]
+[node name="HintTimer" type="Timer" parent="." unique_id=510275031]
 wait_time = 3.5
 
-[node name="PromptUI" type="Control" parent="."]
+[node name="PromptUI" type="Control" parent="." unique_id=361671092]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -191,9 +191,8 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("13_bdq5t")
-use_spatial_prompt = false
 
-[node name="PromptArea" type="VBoxContainer" parent="PromptUI"]
+[node name="PromptArea" type="VBoxContainer" parent="PromptUI" unique_id=414326223]
 physics_interpolation_mode = 0
 layout_mode = 1
 anchors_preset = 8
@@ -207,7 +206,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 2
 
-[node name="HoldUI" type="Control" parent="PromptUI" node_paths=PackedStringArray("prompt_area")]
+[node name="HoldUI" type="Control" parent="PromptUI" unique_id=215609149 node_paths=PackedStringArray("prompt_area")]
 physics_interpolation_mode = 0
 layout_mode = 1
 anchors_preset = 8
@@ -222,15 +221,15 @@ script = ExtResource("29_j4em4")
 buffer_time = 0.13
 prompt_area = NodePath("../PromptArea")
 
-[node name="ProgressWheel" parent="PromptUI/HoldUI" instance=ExtResource("30_bdq5t")]
+[node name="ProgressWheel" parent="PromptUI/HoldUI" unique_id=356199910 instance=ExtResource("30_bdq5t")]
 physics_interpolation_mode = 0
 layout_mode = 0
 radius = 12.0
 
-[node name="HoldTimer" type="Timer" parent="PromptUI/HoldUI"]
+[node name="HoldTimer" type="Timer" parent="PromptUI/HoldUI" unique_id=1521356642]
 one_shot = true
 
-[node name="MarginContainer_BottomUI" type="MarginContainer" parent="."]
+[node name="MarginContainer_BottomUI" type="MarginContainer" parent="." unique_id=1381948046]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -243,7 +242,7 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="WieldableHud" type="PanelContainer" parent="MarginContainer_BottomUI"]
+[node name="WieldableHud" type="PanelContainer" parent="MarginContainer_BottomUI" unique_id=1048556037]
 layout_mode = 2
 size_flags_horizontal = 8
 mouse_filter = 2
@@ -252,55 +251,55 @@ theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 script = ExtResource("8_2nbvg")
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer_BottomUI/WieldableHud"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer_BottomUI/WieldableHud" unique_id=691273046]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer" unique_id=1264659070]
 layout_mode = 2
 
-[node name="WieldableData" type="HBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer"]
+[node name="WieldableData" type="HBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer" unique_id=60551634]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="WieldableIcon" type="TextureRect" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/WieldableData"]
+[node name="WieldableIcon" type="TextureRect" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/WieldableData" unique_id=337994010]
 layout_mode = 2
 texture = ExtResource("9_1l2nt")
 expand_mode = 3
 
-[node name="WieldableChargeLabel" type="Label" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/WieldableData"]
+[node name="WieldableChargeLabel" type="Label" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/WieldableData" unique_id=632901460]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDLabel"
 text = "00"
 label_settings = SubResource("LabelSettings_q4xln")
 
-[node name="HSeparator" type="HSeparator" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer" unique_id=25671143]
 layout_mode = 2
 
-[node name="AmmoData" type="HBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer"]
+[node name="AmmoData" type="HBoxContainer" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer" unique_id=927710855]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="AmmoIcon" type="TextureRect" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/AmmoData"]
+[node name="AmmoIcon" type="TextureRect" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/AmmoData" unique_id=1242257067]
 layout_mode = 2
 texture = ExtResource("10_bnneb")
 expand_mode = 3
 
-[node name="AmmoLabel" type="Label" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/AmmoData"]
+[node name="AmmoLabel" type="Label" parent="MarginContainer_BottomUI/WieldableHud/MarginContainer/VBoxContainer/AmmoData" unique_id=1754412642]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDLabel"
 text = "00"
 label_settings = SubResource("LabelSettings_ossw8")
 
-[node name="MarginContainer_BottomLeft" type="MarginContainer" parent="."]
+[node name="MarginContainer_BottomLeft" type="MarginContainer" parent="." unique_id=709487147]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -315,9 +314,9 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="PlayerAttributes" type="PanelContainer" parent="MarginContainer_BottomLeft"]
-clip_contents = true
+[node name="PlayerAttributes" type="PanelContainer" parent="MarginContainer_BottomLeft" unique_id=79156290]
 custom_minimum_size = Vector2(0, 20)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
@@ -325,7 +324,7 @@ mouse_filter = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer_BottomLeft/PlayerAttributes"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer_BottomLeft/PlayerAttributes" unique_id=2082201512]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/margin_left = 4
@@ -333,12 +332,12 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer_BottomLeft/PlayerAttributes/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer_BottomLeft/PlayerAttributes/MarginContainer" unique_id=1780354309]
 layout_mode = 2
 size_flags_vertical = 8
 alignment = 1
 
-[node name="InventoryInterface" type="Control" parent="." node_paths=PackedStringArray("inventory_ui", "nodes_to_show")]
+[node name="InventoryInterface" type="Control" parent="." unique_id=1530299348 node_paths=PackedStringArray("inventory_ui", "nodes_to_show")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -352,7 +351,7 @@ is_using_hotbar = false
 nodes_to_show = [NodePath("LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent/PlayerCurrencies"), NodePath("LayoutMargin/LayoutHBox/CogitoTabMenu"), NodePath("LayoutMargin/LayoutHBox/RightColumn"), NodePath("Backdrop"), NodePath("BackButton"), NodePath("QuickUseHeader")]
 metadata/_edit_lock_ = true
 
-[node name="Backdrop" type="ColorRect" parent="InventoryInterface"]
+[node name="Backdrop" type="ColorRect" parent="InventoryInterface" unique_id=472454270]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -363,7 +362,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.025, 0.03, 0.025, 0.72)
 
-[node name="LayoutMargin" type="MarginContainer" parent="InventoryInterface"]
+[node name="LayoutMargin" type="MarginContainer" parent="InventoryInterface" unique_id=1600286362]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -376,12 +375,12 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 112
 
-[node name="LayoutHBox" type="HBoxContainer" parent="InventoryInterface/LayoutMargin"]
+[node name="LayoutHBox" type="HBoxContainer" parent="InventoryInterface/LayoutMargin" unique_id=713397518]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 24
 
-[node name="CogitoTabMenu" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox" node_paths=PackedStringArray("nodes_to_focus", "inventory_interface_reference")]
+[node name="CogitoTabMenu" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox" unique_id=1539414108 node_paths=PackedStringArray("nodes_to_focus", "inventory_interface_reference")]
 visible = false
 custom_minimum_size = Vector2(700, 0)
 layout_mode = 2
@@ -395,66 +394,66 @@ nodes_to_focus = [NodePath("TAB_player_inventory/StorageScroll/InventoryContent/
 inventory_interface_reference = NodePath("../../..")
 metadata/_custom_type_script = "uid://c656a651xkd0c"
 
-[node name="TAB_player_inventory" type="HBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu"]
+[node name="TAB_player_inventory" type="HBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu" unique_id=448613950]
 layout_mode = 2
 theme_override_constants/separation = 24
 metadata/_tab_index = 0
 
-[node name="EquipmentScroll" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory"]
+[node name="EquipmentScroll" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory" unique_id=35906461]
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="EquipmentPanel" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/EquipmentScroll" instance=ExtResource("40_equippanel")]
+[node name="EquipmentPanel" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/EquipmentScroll" unique_id=1440347426 instance=ExtResource("40_equippanel")]
 layout_mode = 2
 show_pockets = false
 header_text = "EQUIPMENT"
 
-[node name="StorageScroll" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory"]
+[node name="StorageScroll" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory" unique_id=1079813582]
 custom_minimum_size = Vector2(280, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 follow_focus = true
 
-[node name="InventoryContent" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll"]
+[node name="InventoryContent" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll" unique_id=1020116792]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="PocketsHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent"]
+[node name="PocketsHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=1909532871]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.77, 0.72, 1)
 theme_override_font_sizes/font_size = 12
 text = "POCKETS"
 
-[node name="InventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" instance=ExtResource("3_krf2d")]
+[node name="InventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=951421692 instance=ExtResource("3_krf2d")]
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="BackpackHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent"]
+[node name="BackpackHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=637963620]
 visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.77, 0.72, 1)
 theme_override_font_sizes/font_size = 12
 text = "BACKPACK"
 
-[node name="BackpackInventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" instance=ExtResource("3_krf2d")]
+[node name="BackpackInventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=274690362 instance=ExtResource("3_krf2d")]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="NoBackpack" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent"]
+[node name="NoBackpack" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=1992492169]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.47, 0.43, 1)
 theme_override_font_sizes/font_size = 11
 text = "NO BACKPACK EQUIPPED"
 
-[node name="PlayerCurrencies" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent"]
-clip_contents = true
+[node name="PlayerCurrencies" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent" unique_id=1633535219]
 custom_minimum_size = Vector2(0, 20)
+clip_contents = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -462,7 +461,7 @@ mouse_filter = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent/PlayerCurrencies"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent/PlayerCurrencies" unique_id=705161105]
 layout_mode = 2
 size_flags_vertical = 8
 theme_override_constants/margin_left = 4
@@ -470,11 +469,11 @@ theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent/PlayerCurrencies/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_player_inventory/StorageScroll/InventoryContent/PlayerCurrencies/MarginContainer" unique_id=1318338874]
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="TAB_quests" type="Control" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu" node_paths=PackedStringArray("player_hud")]
+[node name="TAB_quests" type="Control" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu" unique_id=1647646036 node_paths=PackedStringArray("player_hud")]
 visible = false
 layout_mode = 2
 script = ExtResource("15_kn51k")
@@ -484,7 +483,7 @@ player_hud = NodePath("../../../../..")
 metadata/_edit_use_anchors_ = true
 metadata/_tab_index = 1
 
-[node name="QuestDisplay" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests"]
+[node name="QuestDisplay" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests" unique_id=1339211811]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 0
 offset_right = 400.0
@@ -492,10 +491,10 @@ offset_bottom = 166.0
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay"]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay" unique_id=1632295171]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer"]
+[node name="Label" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer" unique_id=174313661]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"PromptLabel"
@@ -504,44 +503,44 @@ text = "LAB_quests"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TabContainer" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer"]
+[node name="TabContainer" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer" unique_id=1079883434]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 current_tab = 0
 
-[node name="QUESTS_active" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer"]
+[node name="QUESTS_active" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer" unique_id=894820046]
 layout_mode = 2
 focus_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_override_constants/separation = 4
 metadata/_tab_index = 0
 
-[node name="QuestEntry" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer/QUESTS_active" instance=ExtResource("16_qsjbq")]
+[node name="QuestEntry" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer/QUESTS_active" unique_id=1141979594 instance=ExtResource("16_qsjbq")]
 layout_mode = 2
 
-[node name="QuestEntry2" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer/QUESTS_active" instance=ExtResource("16_qsjbq")]
+[node name="QuestEntry2" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer/QUESTS_active" unique_id=1437183793 instance=ExtResource("16_qsjbq")]
 layout_mode = 2
 
-[node name="QUESTS_completed" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer"]
+[node name="QUESTS_completed" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer" unique_id=164292673]
 visible = false
 layout_mode = 2
 focus_mode = 2
 metadata/_tab_index = 1
 
-[node name="QUESTS_failed" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer"]
+[node name="QUESTS_failed" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_quests/QuestDisplay/VBoxContainer/TabContainer" unique_id=506431591]
 visible = false
 layout_mode = 2
 focus_mode = 2
 metadata/_tab_index = 2
 
-[node name="TAB_stats" type="Control" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu"]
+[node name="TAB_stats" type="Control" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu" unique_id=2018913345]
 visible = false
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 metadata/_edit_use_anchors_ = true
 metadata/_tab_index = 2
 
-[node name="StatsDisplay" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats"]
+[node name="StatsDisplay" type="PanelContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats" unique_id=1626678121]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 0
 offset_right = 400.0
@@ -549,10 +548,10 @@ offset_bottom = 166.0
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay"]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay" unique_id=391161251]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer"]
+[node name="Label" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer" unique_id=1470722839]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"PromptLabel"
@@ -561,31 +560,31 @@ text = "LAB_stats"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TabContainer" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer"]
+[node name="TabContainer" type="TabContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer" unique_id=327020256]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 current_tab = 0
 
-[node name="Attributes" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer"]
+[node name="Attributes" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer" unique_id=1563516428]
 layout_mode = 2
 focus_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_override_constants/separation = 4
 metadata/_tab_index = 0
 
-[node name="UiAttributeDisplay" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" instance=ExtResource("20_3jei3")]
+[node name="UiAttributeDisplay" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" unique_id=1149788249 instance=ExtResource("20_3jei3")]
 layout_mode = 2
 bar_stylebox = SubResource("StyleBoxFlat_3jei3")
 
-[node name="UiAttributeDisplay2" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" instance=ExtResource("20_3jei3")]
+[node name="UiAttributeDisplay2" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" unique_id=1737310063 instance=ExtResource("20_3jei3")]
 layout_mode = 2
 bar_stylebox = SubResource("StyleBoxFlat_eu3l5")
 
-[node name="UiAttributeDisplay3" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" instance=ExtResource("20_3jei3")]
+[node name="UiAttributeDisplay3" parent="InventoryInterface/LayoutMargin/LayoutHBox/CogitoTabMenu/TAB_stats/StatsDisplay/VBoxContainer/TabContainer/Attributes" unique_id=1673786190 instance=ExtResource("20_3jei3")]
 layout_mode = 2
 bar_stylebox = SubResource("StyleBoxFlat_vmpwe")
 
-[node name="RightColumn" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox"]
+[node name="RightColumn" type="ScrollContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox" unique_id=740164477]
 visible = false
 custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
@@ -593,41 +592,42 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 follow_focus = true
 
-[node name="RightContent" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn"]
+[node name="RightContent" type="VBoxContainer" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn" unique_id=1925933177]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="LootHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent"]
+[node name="LootHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" unique_id=1434758581]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.77, 0.72, 1)
 theme_override_font_sizes/font_size = 12
 text = "LOOT"
 
-[node name="EmptyLootHint" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent"]
+[node name="EmptyLootHint" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" unique_id=251948389]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.47, 0.43, 1)
 theme_override_font_sizes/font_size = 12
 text = "Open a container to view its contents."
 
-[node name="ExternalEquipmentPanel" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" instance=ExtResource("40_equippanel")]
+[node name="ExternalEquipmentPanel" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" unique_id=99553789 instance=ExtResource("40_equippanel")]
 visible = false
-show_pockets = false
 layout_mode = 2
+show_pockets = false
 
-[node name="ExternalPocketsHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent"]
+[node name="ExternalPocketsHeader" type="Label" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" unique_id=1452710180]
 visible = false
 layout_mode = 2
 text = "POCKETS"
 
-[node name="ExternalInventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" instance=ExtResource("3_krf2d")]
+[node name="ExternalInventoryUI" parent="InventoryInterface/LayoutMargin/LayoutHBox/RightColumn/RightContent" unique_id=1086755649 instance=ExtResource("3_krf2d")]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="BackButton" type="Button" parent="InventoryInterface"]
+[node name="BackButton" type="Button" parent="InventoryInterface" unique_id=593610218]
 visible = false
 layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -112.0
@@ -635,16 +635,17 @@ offset_top = 8.0
 offset_right = -24.0
 offset_bottom = 40.0
 grow_horizontal = 0
-flat = true
 theme_override_font_sizes/font_size = 13
 text = "BACK"
+flat = true
 
-[node name="QuickUseHeader" type="Label" parent="InventoryInterface"]
+[node name="QuickUseHeader" type="Label" parent="InventoryInterface" unique_id=1694764977]
 visible = false
 layout_mode = 1
+anchors_preset = 7
 anchor_left = 0.5
-anchor_right = 0.5
 anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -140.0
 offset_top = -108.0
@@ -656,7 +657,7 @@ theme_override_colors/font_color = Color(0.76, 0.77, 0.72, 1)
 theme_override_font_sizes/font_size = 11
 text = "QUICK USE"
 
-[node name="HotBarInventory" parent="InventoryInterface" instance=ExtResource("6_8odro")]
+[node name="HotBarInventory" parent="InventoryInterface" unique_id=1681735196 instance=ExtResource("6_8odro")]
 visible = false
 layout_mode = 1
 anchors_preset = 2
@@ -670,7 +671,7 @@ grow_vertical = 0
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"HUDPanel"
 
-[node name="QuickSlots" type="HBoxContainer" parent="InventoryInterface" node_paths=PackedStringArray("quickslot_containers")]
+[node name="QuickSlots" type="HBoxContainer" parent="InventoryInterface" unique_id=252365964 node_paths=PackedStringArray("quickslot_containers")]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5
@@ -687,32 +688,32 @@ theme_override_constants/separation = 8
 script = ExtResource("20_xe82q")
 quickslot_containers = [NodePath("CogitoQuickslotContainer1"), NodePath("CogitoQuickslotContainer2"), NodePath("CogitoQuickslotContainer3"), NodePath("CogitoQuickslotContainer4")]
 
-[node name="CogitoQuickslotContainer1" parent="InventoryInterface/QuickSlots" instance=ExtResource("21_q2hxa")]
+[node name="CogitoQuickslotContainer1" parent="InventoryInterface/QuickSlots" unique_id=1092197112 instance=ExtResource("21_q2hxa")]
 layout_mode = 2
 focus_neighbor_right = NodePath("../CogitoQuickslotContainer2")
 focus_mode = 2
 
-[node name="CogitoQuickslotContainer2" parent="InventoryInterface/QuickSlots" instance=ExtResource("21_q2hxa")]
+[node name="CogitoQuickslotContainer2" parent="InventoryInterface/QuickSlots" unique_id=1833258517 instance=ExtResource("21_q2hxa")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../CogitoQuickslotContainer1")
 focus_neighbor_right = NodePath("../CogitoQuickslotContainer3")
 focus_mode = 2
 input_action = "quickslot_2"
 
-[node name="CogitoQuickslotContainer3" parent="InventoryInterface/QuickSlots" instance=ExtResource("21_q2hxa")]
+[node name="CogitoQuickslotContainer3" parent="InventoryInterface/QuickSlots" unique_id=1017404636 instance=ExtResource("21_q2hxa")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../CogitoQuickslotContainer2")
 focus_neighbor_right = NodePath("../CogitoQuickslotContainer4")
 focus_mode = 2
 input_action = "quickslot_3"
 
-[node name="CogitoQuickslotContainer4" parent="InventoryInterface/QuickSlots" instance=ExtResource("21_q2hxa")]
+[node name="CogitoQuickslotContainer4" parent="InventoryInterface/QuickSlots" unique_id=820492591 instance=ExtResource("21_q2hxa")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../CogitoQuickslotContainer3")
 focus_mode = 2
 input_action = "quickslot_4"
 
-[node name="GrabbedSlot" parent="InventoryInterface" instance=ExtResource("5_juyvt")]
+[node name="GrabbedSlot" parent="InventoryInterface" unique_id=687951682 instance=ExtResource("5_juyvt")]
 visible = false
 modulate = Color(1, 1, 1, 0.498039)
 self_modulate = Color(1, 1, 1, 0.498039)
@@ -720,7 +721,7 @@ layout_mode = 0
 offset_right = 64.0
 offset_bottom = 64.0
 
-[node name="InfoPanel" type="PanelContainer" parent="InventoryInterface"]
+[node name="InfoPanel" type="PanelContainer" parent="InventoryInterface" unique_id=2120714119]
 custom_minimum_size = Vector2(200, 10)
 layout_mode = 0
 offset_right = 200.0
@@ -729,7 +730,7 @@ mouse_filter = 2
 theme = ExtResource("5_j6s1a")
 theme_override_styles/panel = SubResource("StyleBoxFlat_eka6m")
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel" unique_id=779283874]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
@@ -738,18 +739,18 @@ theme_override_constants/margin_top = 2
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer" unique_id=252896722]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="ItemName" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="ItemName" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=1043567458]
 layout_mode = 2
 theme = ExtResource("5_j6s1a")
 theme_type_variation = &"PromptLabel"
 text = "IGNORE_ItemName"
 
-[node name="ItemDescription" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="ItemDescription" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=1380312404]
 custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 size_flags_vertical = 0
@@ -758,12 +759,12 @@ theme_override_font_sizes/font_size = 14
 text = "IGNORE_Item description going over to lines. Testing overflow as well to make sure the panel container extends as needed."
 autowrap_mode = 3
 
-[node name="HBoxUse" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="HBoxUse" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=1436550307]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse" unique_id=1303035803]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -771,21 +772,21 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="BtnUse" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse/MarginContainer" instance=ExtResource("12_jgxar")]
+[node name="BtnUse" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse/MarginContainer" unique_id=1698552224 instance=ExtResource("12_jgxar")]
 position = Vector2(15, 15)
 scale = Vector2(0.5, 0.5)
 action_name = "inventory_use_item"
 
-[node name="TextUse" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse"]
+[node name="TextUse" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxUse" unique_id=461533127]
 layout_mode = 2
 text = "INTERFACE_Use"
 
-[node name="HBoxMove" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="HBoxMove" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=1260440937]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove" unique_id=2111636669]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -793,21 +794,21 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="BtnMove" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove/MarginContainer" instance=ExtResource("12_jgxar")]
+[node name="BtnMove" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove/MarginContainer" unique_id=1588905399 instance=ExtResource("12_jgxar")]
 position = Vector2(15, 15)
 scale = Vector2(0.5, 0.5)
 action_name = "inventory_move_item"
 
-[node name="TextMove" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove"]
+[node name="TextMove" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxMove" unique_id=529816254]
 layout_mode = 2
 text = "INTERFACE_Move"
 
-[node name="HBoxDrop" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="HBoxDrop" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=1537767497]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop" unique_id=1011723093]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -815,21 +816,21 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="BtnDrop" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop/MarginContainer" instance=ExtResource("12_jgxar")]
+[node name="BtnDrop" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop/MarginContainer" unique_id=413225334 instance=ExtResource("12_jgxar")]
 position = Vector2(15, 15)
 scale = Vector2(0.5, 0.5)
 action_name = "inventory_drop_item"
 
-[node name="TextDrop" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop"]
+[node name="TextDrop" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxDrop" unique_id=998943621]
 layout_mode = 2
 text = "INTERFACE_Drop"
 
-[node name="HBoxAssign" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer"]
+[node name="HBoxAssign" type="HBoxContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer" unique_id=730734119]
 layout_mode = 2
 size_flags_vertical = 0
 mouse_filter = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign"]
+[node name="MarginContainer" type="MarginContainer" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign" unique_id=176858732]
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
 theme_override_constants/margin_left = 15
@@ -837,20 +838,20 @@ theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="BtnDrop" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign/MarginContainer" instance=ExtResource("12_jgxar")]
+[node name="BtnDrop" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign/MarginContainer" unique_id=1261433039 instance=ExtResource("12_jgxar")]
 position = Vector2(15, 15)
 scale = Vector2(0.5, 0.5)
 action_name = "inventory_assign_item"
 
-[node name="TextAssign" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign"]
+[node name="TextAssign" type="Label" parent="InventoryInterface/InfoPanel/MarginContainer/VBoxContainer/HBoxAssign" unique_id=1464652873]
 layout_mode = 2
 text = "INTERFACE_AssignQuickslot"
 
-[node name="DeathScreen" parent="." instance=ExtResource("23_4avie")]
+[node name="DeathScreen" parent="." unique_id=314537424 instance=ExtResource("23_4avie")]
 visible = false
 layout_mode = 1
 
-[node name="HintArea" type="VBoxContainer" parent="."]
+[node name="HintArea" type="VBoxContainer" parent="." unique_id=1247262456]
 layout_mode = 1
 offset_bottom = 5.0
 theme = ExtResource("5_j6s1a")

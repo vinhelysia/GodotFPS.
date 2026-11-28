@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="EftRecoilProfile" format=3]
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3 uid="uid://d2lk0js5u22v5"]
 
-[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://ddhqomehed4xp" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1"]
+[ext_resource type="Script" uid="uid://f3pldoco4qq8" path="res://Scripts/Weapons/Helpers/eft_recoil_shot_group.gd" id="2_uiiig"]
 
 [resource]
 resource_name = "EFT native dynamics — SPEAR project calibration"
@@ -9,4 +10,3 @@ rotation_strength = Vector2(24, 30)
 position_strength = Vector2(22, 30)
 angle_degrees = Vector2(82, 98)
 camera_multipliers = Vector2(0.045, -0.035)
-progress_power = true

@@ -14,6 +14,10 @@ class_name AmmoItemPD
 @export var penetration_power : float = 20.0
 ## Recoil multiplier applied when this specific cartridge is fired.
 @export var recoil_multiplier : float = 1.0
+## Number of pellets fired per cartridge (> 1 for buckshot/multi-projectile loads).
+@export var pellet_count : int = 1
+## Spread cone half-angle in degrees for this cartridge (0.0 uses the weapon default).
+@export var spread_deg : float = 0.0
 
 
 func get_effective_caliber() -> String:

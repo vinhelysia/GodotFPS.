@@ -1,0 +1,551 @@
+[gd_scene format=3 uid="uid://eiou7mu56fjv"]
+
+[ext_resource type="Material" uid="uid://cgusf1vwjbin6" path="res://Scene/Range/prototype_dark.tres" id="dark"]
+[ext_resource type="Material" uid="uid://181rnh6qeht7" path="res://Scene/Range/prototype_green.tres" id="green"]
+[ext_resource type="Material" uid="uid://co0xk2jwsg8ax" path="res://Scene/Range/prototype_light.tres" id="light"]
+[ext_resource type="Material" uid="uid://bsrqeksrlos31" path="res://Scene/Range/prototype_orange.tres" id="orange"]
+[ext_resource type="PackedScene" uid="uid://kicjwmh02uwf" path="res://Scene/Player/cogito_player.tscn" id="player"]
+
+[sub_resource type="Environment" id="TownEnvironment"]
+background_mode = 1
+background_color = Color(0.52, 0.66, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.77, 0.84, 1, 1)
+ambient_light_energy = 0.66
+
+[sub_resource type="BoxMesh" id="Box_1"]
+material = ExtResource("green")
+size = Vector3(80, 1, 72)
+
+[sub_resource type="BoxShape3D" id="Box_1_shape"]
+size = Vector3(80, 1, 72)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+material = ExtResource("dark")
+size = Vector3(10, 0.08, 72)
+
+[sub_resource type="BoxShape3D" id="Box_2_shape"]
+size = Vector3(10, 0.08, 72)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+material = ExtResource("dark")
+size = Vector3(35, 0.08, 9)
+
+[sub_resource type="BoxShape3D" id="Box_3_shape"]
+size = Vector3(35, 0.08, 9)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+material = ExtResource("light")
+size = Vector3(35, 0.12, 31.5)
+
+[sub_resource type="BoxShape3D" id="Box_4_shape"]
+size = Vector3(35, 0.12, 31.5)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+material = ExtResource("orange")
+size = Vector3(0.14, 0.012, 2.5)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+material = ExtResource("light")
+size = Vector3(21, 10, 15)
+
+[sub_resource type="BoxShape3D" id="Box_6_shape"]
+size = Vector3(21, 10, 15)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+material = ExtResource("dark")
+size = Vector3(21.6, 0.32, 15.6)
+
+[sub_resource type="BoxShape3D" id="Box_7_shape"]
+size = Vector3(21.6, 0.32, 15.6)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+material = ExtResource("orange")
+size = Vector3(2, 2.3, 0.05)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+material = ExtResource("dark")
+size = Vector3(5.25, 0.9, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+material = ExtResource("dark")
+size = Vector3(4.2, 1.1, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+material = ExtResource("light")
+size = Vector3(18, 7, 13)
+
+[sub_resource type="BoxShape3D" id="Box_11_shape"]
+size = Vector3(18, 7, 13)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+material = ExtResource("dark")
+size = Vector3(18.6, 0.32, 13.6)
+
+[sub_resource type="BoxShape3D" id="Box_12_shape"]
+size = Vector3(18.6, 0.32, 13.6)
+
+[sub_resource type="BoxMesh" id="Box_13"]
+material = ExtResource("dark")
+size = Vector3(4.5, 0.9, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_14"]
+material = ExtResource("dark")
+size = Vector3(3.6, 1.1, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_15"]
+material = ExtResource("light")
+size = Vector3(15, 4, 9)
+
+[sub_resource type="BoxShape3D" id="Box_15_shape"]
+size = Vector3(15, 4, 9)
+
+[sub_resource type="BoxMesh" id="Box_16"]
+material = ExtResource("dark")
+size = Vector3(15.6, 0.32, 9.6)
+
+[sub_resource type="BoxShape3D" id="Box_16_shape"]
+size = Vector3(15.6, 0.32, 9.6)
+
+[sub_resource type="BoxMesh" id="Box_17"]
+material = ExtResource("dark")
+size = Vector3(3.75, 0.9, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_18"]
+material = ExtResource("light")
+size = Vector3(14, 5, 9)
+
+[sub_resource type="BoxShape3D" id="Box_18_shape"]
+size = Vector3(14, 5, 9)
+
+[sub_resource type="BoxMesh" id="Box_19"]
+material = ExtResource("dark")
+size = Vector3(14.6, 0.32, 9.6)
+
+[sub_resource type="BoxShape3D" id="Box_19_shape"]
+size = Vector3(14.6, 0.32, 9.6)
+
+[sub_resource type="BoxMesh" id="Box_20"]
+material = ExtResource("dark")
+size = Vector3(3.5, 0.9, 0.07)
+
+[sub_resource type="BoxMesh" id="Box_21"]
+material = ExtResource("light")
+size = Vector3(12, 3.2, 0.25)
+
+[sub_resource type="BoxShape3D" id="Box_21_shape"]
+size = Vector3(12, 3.2, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_22"]
+material = ExtResource("light")
+size = Vector3(0.25, 3.2, 10)
+
+[sub_resource type="BoxShape3D" id="Box_22_shape"]
+size = Vector3(0.25, 3.2, 10)
+
+[sub_resource type="BoxMesh" id="Box_23"]
+material = ExtResource("orange")
+size = Vector3(12.5, 0.4, 10.5)
+
+[sub_resource type="BoxShape3D" id="Box_23_shape"]
+size = Vector3(12.5, 0.4, 10.5)
+
+[sub_resource type="BoxMesh" id="Box_24"]
+material = ExtResource("green")
+size = Vector3(3, 0.62, 1.8)
+
+[sub_resource type="BoxShape3D" id="Box_24_shape"]
+size = Vector3(3, 0.62, 1.8)
+
+[sub_resource type="BoxMesh" id="Box_25"]
+material = ExtResource("dark")
+size = Vector3(80, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="Box_25_shape"]
+size = Vector3(80, 2, 0.5)
+
+[sub_resource type="BoxMesh" id="Box_26"]
+material = ExtResource("dark")
+size = Vector3(0.5, 2, 71)
+
+[sub_resource type="BoxShape3D" id="Box_26_shape"]
+size = Vector3(0.5, 2, 71)
+
+[node name="TownPlaceholder" type="Node3D" unique_id=1132337858]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1481327694]
+environment = SubResource("TownEnvironment")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1759900860]
+transform = Transform3D(0.8480481, 0.41758206, -0.32625088, 0, 0.6156615, 0.7880107, 0.52991927, -0.668271, 0.5221106, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=2087651344 instance=ExtResource("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.85, 31)
+
+[node name="Streets" type="Node3D" parent="." unique_id=1004593170]
+
+[node name="Ground" type="StaticBody3D" parent="Streets" unique_id=900541496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.54, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/Ground" unique_id=1192941698]
+mesh = SubResource("Box_1")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/Ground" unique_id=1180253325]
+shape = SubResource("Box_1_shape")
+
+[node name="MainStreet" type="StaticBody3D" parent="Streets" unique_id=1854586635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/MainStreet" unique_id=1711367941]
+mesh = SubResource("Box_2")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/MainStreet" unique_id=2101353552]
+shape = SubResource("Box_2_shape")
+
+[node name="CrossStreetWest" type="StaticBody3D" parent="Streets" unique_id=469918134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, -0.04, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/CrossStreetWest" unique_id=1855971359]
+mesh = SubResource("Box_3")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/CrossStreetWest" unique_id=2010089976]
+shape = SubResource("Box_3_shape")
+
+[node name="CrossStreetEast" type="StaticBody3D" parent="Streets" unique_id=1395179446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, -0.04, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/CrossStreetEast" unique_id=474379617]
+mesh = SubResource("Box_3")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/CrossStreetEast" unique_id=2059979756]
+shape = SubResource("Box_3_shape")
+
+[node name="NorthwestSidewalk" type="StaticBody3D" parent="Streets" unique_id=695305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 0.02, -20.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/NorthwestSidewalk" unique_id=1814776229]
+mesh = SubResource("Box_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/NorthwestSidewalk" unique_id=1237623928]
+shape = SubResource("Box_4_shape")
+
+[node name="NortheastSidewalk" type="StaticBody3D" parent="Streets" unique_id=2061996180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0.02, -20.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/NortheastSidewalk" unique_id=1784314013]
+mesh = SubResource("Box_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/NortheastSidewalk" unique_id=293911122]
+shape = SubResource("Box_4_shape")
+
+[node name="SouthwestSidewalk" type="StaticBody3D" parent="Streets" unique_id=972041833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5, 0.02, 20.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/SouthwestSidewalk" unique_id=388768776]
+mesh = SubResource("Box_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/SouthwestSidewalk" unique_id=1707094394]
+shape = SubResource("Box_4_shape")
+
+[node name="SoutheastSidewalk" type="StaticBody3D" parent="Streets" unique_id=749842593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0.02, 20.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Streets/SoutheastSidewalk" unique_id=2107244525]
+mesh = SubResource("Box_4")
+
+[node name="Collision" type="CollisionShape3D" parent="Streets/SoutheastSidewalk" unique_id=1326300048]
+shape = SubResource("Box_4_shape")
+
+[node name="LaneDashNorth31" type="MeshInstance3D" parent="Streets" unique_id=830388228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -31)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashNorth25" type="MeshInstance3D" parent="Streets" unique_id=575418710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -25)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashNorth19" type="MeshInstance3D" parent="Streets" unique_id=1776323440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -19)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashNorth13" type="MeshInstance3D" parent="Streets" unique_id=814720833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, -13)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashSouth13" type="MeshInstance3D" parent="Streets" unique_id=1253376970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 13)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashSouth19" type="MeshInstance3D" parent="Streets" unique_id=474542267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 19)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashSouth25" type="MeshInstance3D" parent="Streets" unique_id=409540545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 25)
+mesh = SubResource("Box_5")
+
+[node name="LaneDashSouth31" type="MeshInstance3D" parent="Streets" unique_id=601201272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 31)
+mesh = SubResource("Box_5")
+
+[node name="Buildings" type="Node3D" parent="." unique_id=1616423019]
+
+[node name="Apartments" type="Node3D" parent="Buildings" unique_id=194418438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.08, -22)
+
+[node name="Walls" type="StaticBody3D" parent="Buildings/Apartments" unique_id=281474222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Apartments/Walls" unique_id=1245268812]
+mesh = SubResource("Box_6")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Apartments/Walls" unique_id=1064001099]
+shape = SubResource("Box_6_shape")
+
+[node name="RoofCap" type="StaticBody3D" parent="Buildings/Apartments" unique_id=175486732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Apartments/RoofCap" unique_id=1092979592]
+mesh = SubResource("Box_7")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Apartments/RoofCap" unique_id=1764962993]
+shape = SubResource("Box_7_shape")
+
+[node name="DoorMarker" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=129164172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 7.52)
+mesh = SubResource("Box_8")
+
+[node name="LeftWindows" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=1959200934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 3.1, 7.52)
+mesh = SubResource("Box_9")
+
+[node name="RightWindows" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=1328123136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.1, 7.52)
+mesh = SubResource("Box_9")
+
+[node name="UpperWindows0" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=980464539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 8, 7.52)
+mesh = SubResource("Box_10")
+
+[node name="UpperWindows1" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=1586221371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 7.52)
+mesh = SubResource("Box_10")
+
+[node name="UpperWindows2" type="MeshInstance3D" parent="Buildings/Apartments" unique_id=1137068510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 8, 7.52)
+mesh = SubResource("Box_10")
+
+[node name="TownHall" type="Node3D" parent="Buildings" unique_id=2055433408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0.08, -23)
+
+[node name="Walls" type="StaticBody3D" parent="Buildings/TownHall" unique_id=511445007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/TownHall/Walls" unique_id=92967803]
+mesh = SubResource("Box_11")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/TownHall/Walls" unique_id=1929843834]
+shape = SubResource("Box_11_shape")
+
+[node name="RoofCap" type="StaticBody3D" parent="Buildings/TownHall" unique_id=1105007207]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/TownHall/RoofCap" unique_id=925474423]
+mesh = SubResource("Box_12")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/TownHall/RoofCap" unique_id=342070366]
+shape = SubResource("Box_12_shape")
+
+[node name="DoorMarker" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=1006234544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 6.52)
+mesh = SubResource("Box_8")
+
+[node name="LeftWindows" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=1554701538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 3.1, 6.52)
+mesh = SubResource("Box_13")
+
+[node name="RightWindows" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=2142072000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.1, 6.52)
+mesh = SubResource("Box_13")
+
+[node name="UpperWindows0" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=121613561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 5, 6.52)
+mesh = SubResource("Box_14")
+
+[node name="UpperWindows1" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=1694200408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 6.52)
+mesh = SubResource("Box_14")
+
+[node name="UpperWindows2" type="MeshInstance3D" parent="Buildings/TownHall" unique_id=1828174993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 5, 6.52)
+mesh = SubResource("Box_14")
+
+[node name="Storefront" type="Node3D" parent="Buildings" unique_id=240498350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0.08, 16)
+
+[node name="Walls" type="StaticBody3D" parent="Buildings/Storefront" unique_id=1571058522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Storefront/Walls" unique_id=2069679383]
+mesh = SubResource("Box_15")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Storefront/Walls" unique_id=915878479]
+shape = SubResource("Box_15_shape")
+
+[node name="RoofCap" type="StaticBody3D" parent="Buildings/Storefront" unique_id=1535912505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Storefront/RoofCap" unique_id=812822699]
+mesh = SubResource("Box_16")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Storefront/RoofCap" unique_id=71815658]
+shape = SubResource("Box_16_shape")
+
+[node name="DoorMarker" type="MeshInstance3D" parent="Buildings/Storefront" unique_id=1271441322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -4.52)
+mesh = SubResource("Box_8")
+
+[node name="LeftWindows" type="MeshInstance3D" parent="Buildings/Storefront" unique_id=457180909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 3.1, -4.52)
+mesh = SubResource("Box_17")
+
+[node name="RightWindows" type="MeshInstance3D" parent="Buildings/Storefront" unique_id=443609206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.1, -4.52)
+mesh = SubResource("Box_17")
+
+[node name="Workshop" type="Node3D" parent="Buildings" unique_id=272542133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29, 0.08, 28)
+
+[node name="Walls" type="StaticBody3D" parent="Buildings/Workshop" unique_id=747684781]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Workshop/Walls" unique_id=1075661766]
+mesh = SubResource("Box_18")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Workshop/Walls" unique_id=68642556]
+shape = SubResource("Box_18_shape")
+
+[node name="RoofCap" type="StaticBody3D" parent="Buildings/Workshop" unique_id=58709854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.16, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Buildings/Workshop/RoofCap" unique_id=984058344]
+mesh = SubResource("Box_19")
+
+[node name="Collision" type="CollisionShape3D" parent="Buildings/Workshop/RoofCap" unique_id=589265020]
+shape = SubResource("Box_19_shape")
+
+[node name="DoorMarker" type="MeshInstance3D" parent="Buildings/Workshop" unique_id=228270143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -4.52)
+mesh = SubResource("Box_8")
+
+[node name="LeftWindows" type="MeshInstance3D" parent="Buildings/Workshop" unique_id=362106911]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6666665, 3.1, -4.52)
+mesh = SubResource("Box_20")
+
+[node name="RightWindows" type="MeshInstance3D" parent="Buildings/Workshop" unique_id=1175968786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6666665, 3.1, -4.52)
+mesh = SubResource("Box_20")
+
+[node name="Market" type="Node3D" parent="." unique_id=116519580]
+
+[node name="PavilionBack" type="StaticBody3D" parent="Market" unique_id=790679861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 1.68, 22)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/PavilionBack" unique_id=2092049859]
+mesh = SubResource("Box_21")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/PavilionBack" unique_id=2141173413]
+shape = SubResource("Box_21_shape")
+
+[node name="PavilionWestWall" type="StaticBody3D" parent="Market" unique_id=619913091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.125, 1.68, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/PavilionWestWall" unique_id=16083736]
+mesh = SubResource("Box_22")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/PavilionWestWall" unique_id=1653208545]
+shape = SubResource("Box_22_shape")
+
+[node name="PavilionEastWall" type="StaticBody3D" parent="Market" unique_id=1608437847]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.875, 1.68, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/PavilionEastWall" unique_id=584478787]
+mesh = SubResource("Box_22")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/PavilionEastWall" unique_id=781341905]
+shape = SubResource("Box_22_shape")
+
+[node name="PavilionRoof" type="StaticBody3D" parent="Market" unique_id=10798319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 3.48, 17)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/PavilionRoof" unique_id=2119062406]
+mesh = SubResource("Box_23")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/PavilionRoof" unique_id=181092252]
+shape = SubResource("Box_23_shape")
+
+[node name="WestPlanter" type="StaticBody3D" parent="Market" unique_id=172634179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.39, 10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/WestPlanter" unique_id=2101196952]
+mesh = SubResource("Box_24")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/WestPlanter" unique_id=1332156315]
+shape = SubResource("Box_24_shape")
+
+[node name="EastPlanter" type="StaticBody3D" parent="Market" unique_id=265991722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0.39, 10)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/EastPlanter" unique_id=1582793084]
+mesh = SubResource("Box_24")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/EastPlanter" unique_id=210945405]
+shape = SubResource("Box_24_shape")
+
+[node name="SouthPlanter" type="StaticBody3D" parent="Market" unique_id=1219403385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0.39, 28)
+
+[node name="Mesh" type="MeshInstance3D" parent="Market/SouthPlanter" unique_id=1997666781]
+mesh = SubResource("Box_24")
+
+[node name="Collision" type="CollisionShape3D" parent="Market/SouthPlanter" unique_id=699318860]
+shape = SubResource("Box_24_shape")
+
+[node name="Boundary" type="Node3D" parent="." unique_id=301501014]
+
+[node name="North" type="StaticBody3D" parent="Boundary" unique_id=2028205074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, -35.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Boundary/North" unique_id=540944721]
+mesh = SubResource("Box_25")
+
+[node name="Collision" type="CollisionShape3D" parent="Boundary/North" unique_id=1455204164]
+shape = SubResource("Box_25_shape")
+
+[node name="South" type="StaticBody3D" parent="Boundary" unique_id=210211098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 35.75)
+
+[node name="Mesh" type="MeshInstance3D" parent="Boundary/South" unique_id=2062278310]
+mesh = SubResource("Box_25")
+
+[node name="Collision" type="CollisionShape3D" parent="Boundary/South" unique_id=1791102436]
+shape = SubResource("Box_25_shape")
+
+[node name="West" type="StaticBody3D" parent="Boundary" unique_id=781815625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.75, 0.96, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Boundary/West" unique_id=829291464]
+mesh = SubResource("Box_26")
+
+[node name="Collision" type="CollisionShape3D" parent="Boundary/West" unique_id=507605840]
+shape = SubResource("Box_26_shape")
+
+[node name="East" type="StaticBody3D" parent="Boundary" unique_id=248565297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.75, 0.96, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Boundary/East" unique_id=4501516]
+mesh = SubResource("Box_26")
+
+[node name="Collision" type="CollisionShape3D" parent="Boundary/East" unique_id=1956064037]
+shape = SubResource("Box_26_shape")

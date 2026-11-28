@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://dr1beck2k6k0n"]
+[gd_scene format=4 uid="uid://dr1beck2k6k0n"]
 
 [ext_resource type="Material" uid="uid://canwefv74vsd6" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Door_A_Mat.tres" id="1_4ploy"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7mfpv")
 
-[node name="Floor_Separator_3m" type="MeshInstance3D"]
+[node name="Floor_Separator_3m" type="MeshInstance3D" unique_id=929115720]
 mesh = SubResource("ArrayMesh_nlaxo")
-skeleton = NodePath("")

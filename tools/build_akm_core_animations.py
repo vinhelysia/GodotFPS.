@@ -101,6 +101,8 @@ def fitted_pose(ref, base_pose, fit, include_left=False, include_right_grip=Fals
             for joint, eul in enumerate(digit_joint_eulers(fit['left_fingers_2_to_5_deg'], digit), 1):
                 apply_bone_euler(ref, pose, f'Base HumanLDigit{digit}{joint}', eul)
     if include_right_grip:
+        for joint, eul in enumerate(fit.get('right_thumb_deg', []), 1):
+            apply_bone_euler(ref, pose, f'Base HumanRDigit1{joint}', eul)
         for digit in range(3, 6):
             for joint, eul in enumerate(digit_joint_eulers(fit['right_fingers_3_to_5_deg'], digit), 1):
                 apply_bone_euler(ref, pose, f'Base HumanRDigit{digit}{joint}', eul)

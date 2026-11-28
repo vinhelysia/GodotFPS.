@@ -45,9 +45,17 @@ var mod_prompt: Label
 var is_inventory_open : bool:
 	set(value):
 		is_inventory_open = value
-		set_process_input(is_inventory_open)
+		if is_inventory_open:
+			InputRouter.push(_route_inventory_input)
+		else:
+			InputRouter.remove(_route_inventory_input)
 		inventory_open.emit(is_inventory_open)
-var grabbed_slot_data: InventorySlotPD
+var grabbed_slot_data: InventorySlotPD:
+	set(value):
+		if grabbed_slot_data != value:
+			_grabbed_source = {}
+		grabbed_slot_data = value
+var _grabbed_source: Dictionary = {}
 var _mouse_drag_source: Dictionary = {}
 var _mouse_drag_slot: InventorySlotPD
 var _mouse_drag_snapshot: InventorySlotPD
@@ -179,13 +187,30 @@ func open_inventory():
 	hot_bar_inventory.hide()
 
 
-## Returns grabbed cursor item to player inventory. Fail-closed: only clears
-## the cursor when quantity is fully consumed. Partial remainder stays grabbed.
-func _try_return_grabbed_to_player() -> bool:
+## Restore the cursor item to its source, or leave it held if the source changed.
+func _try_return_grabbed_item() -> bool:
 	if not _mouse_drag_source.is_empty():
 		cancel_mouse_drag()
 	if grabbed_slot_data == null:
 		return true
+	var source = _grabbed_source.get("owner")
+	if source is CogitoInventory:
+		if not source.reset_to_valid_state(grabbed_slot_data, _grabbed_source["state"]):
+			return false
+	elif source is CogitoEquipment:
+		var slot_id: StringName = _grabbed_source["index"]
+		if source.get_equipped(slot_id) != null or not source.can_equip(slot_id, grabbed_slot_data):
+			return false
+		grabbed_slot_data.is_rotated = _grabbed_source["rotated"]
+		source.equip(slot_id, grabbed_slot_data)
+	else:
+		return _return_untracked_cursor_item()
+	grabbed_slot_data = null
+	update_grabbed_slot()
+	return true
+
+
+func _return_untracked_cursor_item() -> bool:
 	get_parent().player.inventory_data.pick_up_slot_data(grabbed_slot_data)
 	if grabbed_slot_data.quantity <= 0:
 		grabbed_slot_data = null
@@ -198,7 +223,9 @@ func _try_return_grabbed_to_player() -> bool:
 func close_inventory() -> bool:
 	if not is_inventory_open:
 		return true
-	if not _try_return_grabbed_to_player():
+	if not _try_return_grabbed_item():
+		Audio.play_sound(sound_error)
+		get_parent().player.player_interaction_component.send_hint(null, "Place the held item before closing the inventory.")
 		return false
 	is_inventory_open = false
 	get_viewport().gui_focus_changed.disconnect(_on_focus_changed)
@@ -596,6 +623,14 @@ func _mod_weapon_in_slot(slot_data: InventorySlotPD) -> void:
 	attachment_panel.toggle(weapon_item, get_parent().player.inventory_data, self)
 
 
+func _set_grid_cursor_item(inventory: CogitoInventory, slot: InventorySlotPD) -> void:
+	if slot == grabbed_slot_data:
+		return
+	grabbed_slot_data = slot
+	if slot != null:
+		_grabbed_source = {"owner": inventory, "state": inventory.refresh_valid_state(slot)}
+
+
 # Inventory handling on gamepad buttons
 func on_inventory_button_press(inventory_data: CogitoInventory, index: int, action: String, local_inventory_ui):
 	if action == "inventory_mouse_drag":
@@ -613,14 +648,14 @@ func on_inventory_button_press(inventory_data: CogitoInventory, index: int, acti
 					Audio.play_sound(sound_error)
 					CogitoGlobals.debug_log(true, "inventory_interface.gd", "Can't move item while its being wielded.")
 			else:
-				grabbed_slot_data = inventory_data.grab_slot_data(index)
+				_set_grid_cursor_item(inventory_data, inventory_data.grab_slot_data(index))
 		[_, "inventory_move_item"]:
-			grabbed_slot_data = inventory_data.drop_slot_data(grabbed_slot_data, index)
+			_set_grid_cursor_item(inventory_data, inventory_data.drop_slot_data(grabbed_slot_data, index))
 		[null, "inventory_use_item"]:
 			inventory_data.use_slot_data(index)
 		[_, "inventory_use_item"]:
 			print("Inventory_interface.gd: Gamepad use_item pressed while grabbed_slot_data. Calling drop_single_slot_data...")
-			grabbed_slot_data = inventory_data.drop_single_slot_data(grabbed_slot_data, index)
+			_set_grid_cursor_item(inventory_data, inventory_data.drop_single_slot_data(grabbed_slot_data, index))
 		[null, "inventory_drop_item"]:
 			if not _handle_grid_world_drop(inventory_data, index):
 				return
@@ -630,11 +665,11 @@ func on_inventory_button_press(inventory_data: CogitoInventory, index: int, acti
 				Audio.play_sound(sound_error)
 				return
 			CogitoGlobals.debug_log(true, "inventory_interface.gd", "Grabbing focus of quickslots.")
-			grabbed_slot_data = inventory_data.grab_slot_data(index)
+			_set_grid_cursor_item(inventory_data, inventory_data.grab_slot_data(index))
 			quick_slots.quickslot_containers[0].grab_focus.call_deferred()
 
 		[_, "inventory_assign_item"]: # When player cancels out assigning a quickslot on gamepad
-			_try_return_grabbed_to_player()
+			_try_return_grabbed_item()
 
 		[_, "inventory_drop_item"]:
 			Audio.play_sound(sound_error)
@@ -689,6 +724,7 @@ func _on_equipment_slot_pressed(equipment_instance: CogitoEquipment, slot_id: St
 					player.player_interaction_component.send_hint(null, "Can't move item while it is being wielded.")
 				else:
 					grabbed_slot_data = equipment_instance.unequip(slot_id)
+					_grabbed_source = {"owner": equipment_instance, "index": slot_id, "rotated": slot_to_grab.is_rotated}
 			else:
 				Audio.play_sound(sound_error)
 		[_, "inventory_move_item"]:
@@ -702,6 +738,8 @@ func _on_equipment_slot_pressed(equipment_instance: CogitoEquipment, slot_id: St
 			elif equipment_instance.can_equip(slot_id, grabbed_slot_data):
 				var newly_equipped := grabbed_slot_data
 				grabbed_slot_data = equipment_instance.equip(slot_id, grabbed_slot_data)
+				if grabbed_slot_data != null:
+					_grabbed_source = {"owner": equipment_instance, "index": slot_id, "rotated": grabbed_slot_data.is_rotated}
 				# Player-only auto-quickslot-bind, mirroring PocketInventory
 				# .pick_up_slot_data()'s auto-equip routing (which emits this
 				# same signal when a weapon lands in an equipment slot via
@@ -848,7 +886,7 @@ func update_grabbed_slot():
 		attachment_panel.refresh_compat_highlight(grabbed_slot_data)
 
 
-func _input(event: InputEvent) -> void:
+func _route_inventory_input(event: InputEvent) -> void:
 	if not _mouse_drag_source.is_empty():
 		if event is InputEventMouseMotion:
 			grabbed_slot_node.global_position = event.position + Vector2(5, 5)
@@ -868,6 +906,8 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory_rotate_item") and grabbed_slot_data:
 		get_viewport().set_input_as_handled()
 		rotate_item()
+		return
+	get_parent().player.handle_interface_input(event)
 
 
 func _is_slot_wielded(slot: InventorySlotPD) -> bool:
@@ -1238,9 +1278,8 @@ func _on_gui_input(event):
 func _on_visibility_changed():
 	if not visible:
 		cancel_mouse_drag()
-	# drop_slot_data is a no-op on the HUD side — return to inventory instead.
 	if not visible and grabbed_slot_data:
-		_try_return_grabbed_to_player()
+		_try_return_grabbed_item()
 
 
 func _on_inventory_ui_hidden() -> void:

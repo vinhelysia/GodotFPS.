@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://dul7u04fvqg2v"]
+
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dayh62o4blxpa" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_internal_10_icon.png" id="1_shil7"]
+[ext_resource type="Resource" uid="uid://hv4kejkdqbr7" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="2_ammo"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="3_exr8t"]
+[ext_resource type="PackedScene" uid="uid://cluprqquevi5" path="res://Scene/Weapons/Firearms/Carbines/SKS/Models/SksInternalMag10.glb" id="4_exr8t"]
+
+[resource]
+script = ExtResource("1_script")
+attachment_slot = 4
+magazine_capacity = 10
+magazine_ammo_item = ExtResource("2_ammo")
+is_internal_magazine = true
+compatible_weapons = Array[String](["SKS"])
+preview_scene = ExtResource("4_exr8t")
+empty_cartridge_surfaces = null
+name = "SKS Internal 10-round Magazine"
+description = "Fixed 10-round hinged internal box magazine for the SKS 7.62x39mm carbine. Top-loads loose cartridges with the bolt locked back."
+icon = ExtResource("1_shil7")
+drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

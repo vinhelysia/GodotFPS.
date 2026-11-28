@@ -1,6 +1,6 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c6mttufln1gx2"]
 
-[ext_resource type="Shader" path="res://Assets/Shaders/low_poly_concrete_grime.gdshader" id="1_shader"]
+[ext_resource type="Shader" uid="uid://dxrxbeifohkyx" path="res://Assets/Shaders/low_poly_concrete_grime.gdshader" id="1_shader"]
 
 [resource]
 render_priority = 0
@@ -13,3 +13,8 @@ shader_parameter/grime_color = Color(0.15, 0.14, 0.12, 1)
 shader_parameter/grime_amount = 0.55
 shader_parameter/grime_scale = 0.25
 shader_parameter/sharpness = 4.0
+shader_parameter/winter_enabled = true
+shader_parameter/snow_coverage = 0.68
+shader_parameter/min_lying_water = 0.78
+shader_parameter/snow_color = Color(0.84, 0.87, 0.91, 1)
+shader_parameter/slush_color = Color(0.32, 0.33, 0.35, 1)

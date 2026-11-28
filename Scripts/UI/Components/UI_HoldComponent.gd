@@ -113,6 +113,8 @@ func start_holding(_hold_interaction: HoldInteraction) -> void:
 
 
 func stop_holding() -> void:
+	if _is_live_node(hold_interaction):
+		hold_interaction.holding_stopped.emit()
 	hold_timer.stop()
 	hide()
 	is_holding = false

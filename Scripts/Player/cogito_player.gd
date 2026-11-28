@@ -3,6 +3,8 @@
 class_name CogitoPlayer
 extends CharacterBody3D
 
+const PlayerLedgeClimb = preload("res://Scripts/Player/player_ledge_climb.gd")
+
 ## Emits when ESC/Menu input map action is pressed. Can be used to exit out other interfaces, etc.
 signal menu_pressed(player_interaction_component: PlayerInteractionComponent)
 signal toggle_inventory_interface()
@@ -75,6 +77,8 @@ var LandingVolume: float = 0.8
 @export var CROUCH_JUMP_VELOCITY : float = 3.0
 @export var WALKING_SPEED : float = 5.0
 @export var SPRINTING_SPEED : float = 8.0
+@export_range(0.0, 20.0, 0.1) var MIN_SPEED: float = 0.5
+@export_range(0.1, 30.0, 0.1) var MAX_SPEED: float = 12.0
 @export var CROUCHING_SPEED : float = 3.0
 @export var CROUCHING_DEPTH : float = -0.9
 @export var CAN_CROUCH_JUMP = true
@@ -85,6 +89,8 @@ var LandingVolume: float = 0.8
 @export var SLIDING_SPEED : float = 5.0
 @export var SLIDE_JUMP_MOD : float = 1.5
 @export var disable_roll_anim : bool = false
+@export var roll_impact_speed: float = 7.5
+@export var free_fall_speed: float = 15.0
 @export var CAN_BUNNYHOP : bool = true
 @export var BUNNY_HOP_ACCELERATION : float = 0.1
 @export var INVERT_Y_AXIS : bool = true
@@ -175,7 +181,8 @@ var wiggle_current_intensity : float = 0.0
 var can_play_footstep : bool = true
 var bunny_hop_speed : float = SPRINTING_SPEED
 var last_velocity : Vector3= Vector3.ZERO
-var stand_after_roll : bool = false
+var is_free_falling: bool = false
+var _bunny_hop_airborne: bool = false
 var is_movement_paused : bool = false
 var is_dead : bool = false
 var slide_audio_player : AudioStreamPlayer3D
@@ -184,6 +191,7 @@ var radius : float
 #var external_gravity_force : Vector3 = Vector3.ZERO
 
 # Node caching
+@onready var ledge_climb := get_node_or_null("PlayerLedgeClimb") as PlayerLedgeClimb
 @onready var player_interaction_component: PlayerInteractionComponent = $PlayerInteractionComponent
 @onready var body: Node3D = $Body
 @onready var neck: Node3D = $Body/Neck
@@ -218,6 +226,8 @@ var radius : float
 #endregion
 
 func _ready():
+	InputRouter.push(_route_gameplay_input, player_interaction_component.route_unhandled_input)
+	InputRouter.input_observed.connect(_cache_look_input)
 	#Some Setup steps
 	CogitoSceneManager._current_player_node = self
 	if equipment == null:
@@ -386,7 +396,12 @@ func _notification(what: int) -> void:
 			joystick_v_event.axis_value = Input.get_joy_axis(joystick_v_event.device, joystick_v_event.axis)
 
 
-func _input(event):
+func _exit_tree() -> void:
+	InputRouter.remove(_route_gameplay_input)
+	InputRouter.input_observed.disconnect(_cache_look_input)
+
+
+func _route_gameplay_input(event: InputEvent) -> void:
 	# Hold Alt to free the cursor without opening a menu (useful after alt-tab).
 	# Only toggles when alive and no UI/menu is already controlling the mouse.
 	if event.is_action_pressed("free_cursor") and not is_dead and not is_movement_paused:
@@ -418,14 +433,26 @@ func _input(event):
 		mouse_movement.emit(look_movement)
 
 		
-	# Keep releases current while UI pauses look, so resume cannot reuse a held stick.
-	if event is InputEventJoypadMotion:
-		if event.get_axis() == 2:
-			joystick_v_event = event
-		if event.get_axis() == 3:
-			joystick_h_event = event
-	
-	
+	handle_interface_input(event)
+	if not get_viewport().is_input_handled():
+		player_interaction_component.route_action_input(event)
+
+
+func _cache_look_input(event: InputEvent) -> void:
+	# Keep receiving stick updates while inventory owns routed input.
+	if not can_process() or not event is InputEventJoypadMotion:
+		return
+	if event.axis == 2:
+		joystick_v_event = event
+	if event.axis == 3:
+		joystick_h_event = event
+
+
+func handle_interface_input(event: InputEvent) -> void:
+	if is_traversal_input_blocked() and not is_showing_ui:
+		if event.is_action_pressed("menu") or event.is_action_pressed("inventory"):
+			get_viewport().set_input_as_handled()
+		return
 	# Opens Pause Menu if Menu button is proessed.
 	if event.is_action_pressed("menu"):
 		if player_interaction_component.is_consumable_action_active():
@@ -435,10 +462,12 @@ func _input(event):
 		if CogitoSceneManager.is_currently_loading:
 			return
 		if is_showing_ui: #Behaviour when pressing ESC/menu while external UI is open (Readables, Keypad, etc)
+			get_viewport().set_input_as_handled()
 			menu_pressed.emit(player_interaction_component)
 			if get_node(player_hud).inventory_interface.is_inventory_open: #Behaviour when pressing ESC/menu while Inventory is open
 				toggle_inventory_interface.emit()
 		elif !is_movement_paused and !is_dead:
+			get_viewport().set_input_as_handled()
 			if !currently_tweening:
 				_on_pause_movement()
 				get_node(pause_menu).open_pause_menu()
@@ -448,9 +477,23 @@ func _input(event):
 	# Open/closes Inventory if Inventory button is pressed
 	if event.is_action_pressed("inventory") and !is_dead:
 		if !is_showing_ui: #Making sure now external UI is open.
+			get_viewport().set_input_as_handled()
 			toggle_inventory_interface.emit()
 		elif is_showing_ui and get_node(player_hud).inventory_interface.is_inventory_open: #Making sure Inventory is open, and if yes, close it.
+			get_viewport().set_input_as_handled()
 			toggle_inventory_interface.emit()
+
+
+func is_traversal_input_blocked() -> bool:
+	return is_free_falling or _is_landing_roll_active() or is_ledge_climbing()
+
+
+func is_ledge_climbing() -> bool:
+	return ledge_climb != null and ledge_climb.is_active()
+
+
+func _is_landing_roll_active() -> bool:
+	return animationPlayer.is_playing() and animationPlayer.current_animation == &"roll"
 
 
 func get_params(transform3d, motion):
@@ -819,9 +862,11 @@ func _process_on_sittable(delta):
 
 
 func _physics_process(delta):
-	#if is_movement_paused:
-		#return
 	if is_sitting:
+		is_free_falling = false
+		_bunny_hop_airborne = false
+		if ledge_climb != null:
+			ledge_climb.cancel()
 		_process_on_sittable(delta)
 		return
 		
@@ -831,8 +876,18 @@ func _physics_process(delta):
 	_update_landing_contact()
 
 	if on_ladder:
+		is_free_falling = false
+		_bunny_hop_airborne = false
+		if ledge_climb != null:
+			ledge_climb.cancel()
 		_process_on_ladder(delta)
 		return
+
+	is_free_falling = not is_on_floor() and main_velocity.y <= -free_fall_speed
+	if _advance_ledge_climb(delta):
+		return
+	if is_on_floor():
+		_bunny_hop_airborne = false
 	
 	# Getting input direction
 	var input_dir
@@ -849,7 +904,7 @@ func _physics_process(delta):
 
 	_update_grounded_gravity(delta)
 
-	_update_headbob_and_landing_pose(delta, input_dir)
+	_update_headbob(delta, input_dir)
 
 	_handle_jump_input()
 
@@ -864,15 +919,44 @@ func _physics_process(delta):
 	_update_movement_footsteps()
 
 
-## Keep stand-after-roll, crouched-jump and both sprint branches in their original order.
+func _advance_ledge_climb(delta: float) -> bool:
+	if ledge_climb == null:
+		return false
+	if is_dead or is_movement_paused or is_showing_ui:
+		ledge_climb.cancel()
+		return false
+	if not ledge_climb.is_active():
+		if (is_free_falling or _is_landing_roll_active() or standing_collision_shape.disabled
+				or not sliding_timer.is_stopped() or player_interaction_component.is_carrying
+				or player_interaction_component.is_consumable_action_active()):
+			return false
+		if not Input.is_action_just_pressed("jump") or not Input.is_action_pressed("forward"):
+			return false
+		if stamina_attribute and stamina_attribute.value_current < stamina_attribute.jump_exhaustion:
+			return false
+		var forward := -body.global_basis.z
+		forward.y = 0.0
+		if not ledge_climb.try_start(forward.normalized()):
+			return false
+		if stamina_attribute:
+			decrease_attribute("stamina", stamina_attribute.jump_exhaustion)
+		sliding_timer.stop()
+		jump_timer.start()
+		_bunny_hop_airborne = false
+		bunny_hop_speed = SPRINTING_SPEED
+		direction = Vector3.ZERO
+		main_velocity = Vector3.ZERO
+		velocity = Vector3.ZERO
+		gravity_vec = Vector3.ZERO
+		if is_instance_valid(player_interaction_component.equipped_wieldable_node):
+			player_interaction_component.attempt_action_primary(true)
+			player_interaction_component.attempt_action_secondary(true)
+	ledge_climb.advance(delta)
+	was_in_air = false
+	return true
+
+
 func _update_stance_and_speed(delta, input_dir) -> void:
-	if stand_after_roll:
-		if !is_movement_paused or !is_showing_ui:
-			CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "523: Standing after roll.")
-			head.position.y = lerp(head.position.y, 0.0, delta * LERP_SPEED)
-			standing_collision_shape.disabled = true
-			crouching_collision_shape.disabled = false
-			stand_after_roll = false
 	
 	var crouched_jump = false
 	if is_on_floor():
@@ -979,12 +1063,10 @@ func _update_grounded_gravity(delta) -> void:
 	###
 
 
-## Preserve eye bob, landing/roll animation and collider presentation before jump handling.
-func _update_headbob_and_landing_pose(delta, input_dir) -> void:
-	if not is_on_floor():
-		#velocity.y -= gravity * delta
-		pass
-	elif sliding_timer.is_stopped() and input_dir != Vector2.ZERO:
+func _update_headbob(delta, input_dir) -> void:
+	if _is_landing_roll_active() or not is_on_floor():
+		return
+	if sliding_timer.is_stopped() and input_dir != Vector2.ZERO:
 		wiggle_vector.y = sin(wiggle_index)
 		wiggle_vector.x = sin(wiggle_index / 2) + 0.5
 		var firearm := player_interaction_component.equipped_wieldable_node as CogitoFirearm
@@ -1006,19 +1088,11 @@ func _update_headbob_and_landing_pose(delta, input_dir) -> void:
 			#CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "668 Standing up...")
 			eyes.position.y = lerp(eyes.position.y, 0.0, delta * LERP_SPEED)
 			eyes.position.x = lerp(eyes.position.x, 0.0, delta * LERP_SPEED)
-			if last_velocity.y <= -7.5:
-				head.position.y = lerp(head.position.y, CROUCHING_DEPTH, delta * LERP_SPEED)
-				standing_collision_shape.disabled = false
-				crouching_collision_shape.disabled = true
-				if !disable_roll_anim:
-					animationPlayer.play("roll")
-			elif last_velocity.y <= -5.0:
-				animationPlayer.play("landing")
 
 
 ## Keep jump eligibility, stamina, slide impulse and platform carry exactly as before.
 func _handle_jump_input() -> void:
-	if Input.is_action_pressed("jump") and !is_movement_paused and is_on_floor() and jump_timer.is_stopped():
+	if Input.is_action_pressed("jump") and !is_movement_paused and is_on_floor() and jump_timer.is_stopped() and not _is_landing_roll_active():
 		jump_timer.start() # prevent spam
 		is_jumping = true
 		is_in_air = false
@@ -1052,7 +1126,8 @@ func _handle_jump_input() -> void:
 				main_velocity += platform_velocity
 			
 			if is_sprinting and CAN_BUNNYHOP:
-				bunny_hop_speed += BUNNY_HOP_ACCELERATION # if CAN_BUNNYHOP, bunny_hop_speed should currently be equal to SPRINTING_SPEED. On landing, bunny_hop_speed gets reset.
+				_bunny_hop_airborne = true
+				bunny_hop_speed = minf(bunny_hop_speed + BUNNY_HOP_ACCELERATION, MAX_SPEED)
 
 
 			#elif is_sprinting and !CAN_BUNNYHOP: # BUG: Since SPRINTING_SPEED is not altered if we can't bunnyhop, no need to adjust it back
@@ -1085,7 +1160,9 @@ func _update_horizontal_velocity(delta, input_dir) -> void:
 		direction = (body.global_transform.basis * Vector3(slide_vector.x, 0.0, slide_vector.y)).normalized()
 		current_speed = (sliding_timer.time_left / sliding_timer.wait_time + 0.5) * SLIDING_SPEED
 	
-	current_speed = clamp(current_speed, 0.5, 12.0)
+	if _bunny_hop_airborne and is_sprinting and sliding_timer.is_stopped():
+		current_speed = maxf(current_speed, bunny_hop_speed)
+	current_speed = clampf(current_speed, minf(MIN_SPEED, MAX_SPEED), MAX_SPEED)
 	
 	if direction:
 		main_velocity.x = direction.x * current_speed
@@ -1147,6 +1224,11 @@ func _update_landing_contact() -> void:
 		# movement/headbob and applied only once before airborne state is cleared.
 		if was_in_air and not on_ladder and fall_damage > 0 and last_velocity.y <= fall_damage_threshold:
 			decrease_attribute("health", fall_damage)
+		if was_in_air and not on_ladder and not is_dead:
+			if last_velocity.y <= -roll_impact_speed and not disable_roll_anim and not is_crouching and not is_showing_ui:
+				animationPlayer.play(&"roll")
+			elif last_velocity.y <= -5.0:
+				animationPlayer.play(&"landing")
 		was_in_air = false  # Reset airborne state
 	else:
 		was_in_air = true  # Set airborne state
@@ -1361,10 +1443,6 @@ func step_check(delta: float, is_jumping_: bool, step_result: StepResult):
 	
 func _on_sliding_timer_timeout():
 	is_free_looking = false
-
-
-func _on_animation_player_animation_finished(anim_name):
-	stand_after_roll = anim_name == 'roll' and !is_crouching
 
 
 func apply_external_force(force_vector: Vector3):

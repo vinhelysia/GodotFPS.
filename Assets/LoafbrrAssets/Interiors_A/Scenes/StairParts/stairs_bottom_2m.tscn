@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://bmioeosq78oy0"]
+[gd_scene format=4 uid="uid://bmioeosq78oy0"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_ctqwq"]
 [ext_resource type="Material" uid="uid://ckp17uxivi87k" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_B_Mat.tres" id="2_jo2pm"]
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_tlsm7")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ljyqw"]
 data = PackedVector3Array(0.999999, -0.2, 3.09944e-06, -1, -0.2, -0.000498652, 0.999999, -0.2, -0.000498652, 0.999999, -0.2, 3.09944e-06, -1, -0.2, 3.57628e-06, -1, -0.2, -0.000498652, -1, -0.2, 3.57628e-06, 0.999999, -1.62423e-06, -0.199996, -1, -1.60933e-06, -0.199996, -1, -0.2, 3.57628e-06, 0.999999, -0.2, 3.09944e-06, 0.999999, -1.62423e-06, -0.199996, 0.999999, -0.2, -0.000498652, -1, 0, -0.000498652, 0.999999, -1.49012e-08, -0.000498652, 0.999999, -0.2, -0.000498652, -1, -0.2, -0.000498652, -1, 0, -0.000498652)
 
-[node name="Stairs_Bottom_2m" type="MeshInstance3D"]
+[node name="Stairs_Bottom_2m" type="MeshInstance3D" unique_id=372998707]
 mesh = SubResource("ArrayMesh_oucjw")
-skeleton = NodePath("")
 
-[node name="Stairs_Bottom_2m" type="StaticBody3D" parent="."]
+[node name="Stairs_Bottom_2m" type="StaticBody3D" parent="." unique_id=236808634]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_Bottom_2m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_Bottom_2m" unique_id=840138466]
 shape = SubResource("ConcavePolygonShape3D_ljyqw")

@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://dayqxhseta6h2"]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dayqxhseta6h2"]
 
-[ext_resource type="Shader" uid="uid://cpr71xsk1h60i" path="res://assets/BinbunVFX/muzzle_flash/shader/base.gdshader" id="1_c46hx"]
-[ext_resource type="Texture2D" uid="uid://c00n3kbf73n06" path="res://assets/BinbunVFX/shared/texture/flash_long/flash_long_03.png" id="2_vsvuu"]
+[ext_resource type="Shader" uid="uid://cpr71xsk1h60i" path="res://Scene/VFX/MuzzleFlash/muzzle_flash/shader/base.gdshader" id="1_c46hx"]
+[ext_resource type="Texture2D" uid="uid://c00n3kbf73n06" path="res://Scene/VFX/MuzzleFlash/shared/texture/flash_long/flash_long_03.png" id="2_vsvuu"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_i1x42"]
 noise_type = 2
@@ -15,9 +15,9 @@ domain_warp_fractal_lacunarity = 4.145
 domain_warp_fractal_gain = 1.69
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ige36"]
+noise = SubResource("FastNoiseLite_i1x42")
 seamless = true
 seamless_blend_skirt = 0.975
-noise = SubResource("FastNoiseLite_i1x42")
 
 [resource]
 render_priority = 0

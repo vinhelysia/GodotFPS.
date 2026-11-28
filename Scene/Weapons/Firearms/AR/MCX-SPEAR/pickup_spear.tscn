@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://b84u1q17cr860"]
 
 [ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="10_alwnn"]
+[ext_resource type="Texture2D" uid="uid://cwqayexu3ivfu" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_icon.png" id="10_ngnrt"]
 [ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="11_ngnrt"]
 [ext_resource type="PackedScene" uid="uid://dopunkuuqo2n8" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear.tscn" id="12_07jr8"]
+[ext_resource type="PackedScene" uid="uid://cl0qaldgryrd8" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_drop.tscn" id="14_07jr8"]
 [ext_resource type="PackedScene" uid="uid://d1hbknlnudvo3" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearBody.glb" id="body"]
 [ext_resource type="PackedScene" uid="uid://citsupb3vvhfm" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearBolt.glb" id="bolt"]
 [ext_resource type="PackedScene" uid="uid://bvju5vwxlhrko" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearChargeHandle.glb" id="handle"]
@@ -14,29 +16,32 @@
 [ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="slot"]
 [ext_resource type="PackedScene" uid="uid://50vu4e1hytb2" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/SpearTrigger.glb" id="trigger"]
 
-[sub_resource type="Resource" id="Resource_po4a1"]
+[sub_resource type="Resource" id="Resource_07jr8"]
 resource_local_to_scene = true
 script = ExtResource("11_ngnrt")
 wieldable_scene = ExtResource("12_07jr8")
+wieldable_data_icon = ExtResource("10_ngnrt")
+quickslot_icon = ExtResource("10_ngnrt")
 charge_max = 21.0
 ammo_item_name = "6.8x51mm"
 charge_current = 21.0
 wieldable_range = 1000.0
 wieldable_damage = 42.0
-world_model = ExtResource("body")
+world_model = ExtResource("14_07jr8")
 attachments = {
 0: "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/xps2.tres",
 4: "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_mag_20.tres"
 }
 name = "MCX-SPEAR 6.8×51"
 description = "6.8×51 mm SPEAR equipped with an EOTech XPS2."
+icon = ExtResource("10_ngnrt")
 drop_scene = "res://Scene/Weapons/Firearms/AR/MCX-SPEAR/pickup_spear.tscn"
 can_auto_slot = true
 
-[sub_resource type="Resource" id="Resource_wnx5d"]
+[sub_resource type="Resource" id="Resource_po4a1"]
 resource_local_to_scene = true
 script = ExtResource("slot")
-inventory_item = SubResource("Resource_po4a1")
+inventory_item = SubResource("Resource_07jr8")
 
 [sub_resource type="BoxShape3D" id="PickupShape"]
 size = Vector3(0.092, 0.375, 1.258)
@@ -72,7 +77,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.067599, -0.064418)
 hold_interaction_text = "Wield"
 
 [node name="PickupComponent" parent="." unique_id=44391593 instance=ExtResource("pickup")]
-slot_data = SubResource("Resource_wnx5d")
+slot_data = SubResource("Resource_po4a1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1977931301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, -0.014, -0.015)

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Shotgun_Resource" format=3 uid="uid://bbqvpesgfsmv"]
+
+[ext_resource type="Script" uid="uid://cvy3b0fteehr4" path="res://Scripts/Weapons/Types/Shotgun_Resource.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://c3w0rgnlmuowb" path="res://Scene/Weapons/ProjectilesAndShells/45. ACP/45acp projectile.tscn" id="2_bullet"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_script")
+weaponName = "MP-153"
+recoilVertical = 0.14
+recoilHorizontal = 0.06
+recoilRecovery = 7.0
+Type = 2
+bulletProjectileToLoad = ExtResource("2_bullet")
+weaponVelocity = 415
+magazine_capacity = 4
+locks_open_on_empty = true
+auto_chambers_on_empty_reload = false

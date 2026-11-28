@@ -11,6 +11,8 @@ const AMMO := [
 	"res://Scene/Items/Bullets/76251/7_62x51mm_item.tres",
 	"res://Scene/Items/Bullets/45. ACP/45.ACP_Item.tres",
 	"res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres",
+	"res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp5_ammo.tres",
+	"res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres",
 ]
 
 @export var start_equipped: bool = false
@@ -24,7 +26,12 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	# Replace scene/shared templates before binding any practice items.
-	player.inventory_data = PocketInventory.new()
+	# Expand practice pockets to 2x(2x3) = 12 slots so 6 ammo stacks leave room for pickups (e.g. SLX 2x1).
+	var pockets := PocketInventory.new()
+	pockets.pocket_size = Vector2i(2, 3)
+	pockets.inventory_size = Vector2i(4, 3)
+	pockets.inventory_slots.resize(12)
+	player.inventory_data = pockets
 	player.inventory_data.owner = player
 	var hud := player.get_node(player.player_hud) as CogitoPlayerHudManager
 	hud.inventory_interface.set_player_inventory_data(player.inventory_data, player)

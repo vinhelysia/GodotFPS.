@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=4 uid="uid://cuykhyra73mla"]
+[gd_scene format=4 uid="uid://cuykhyra73mla"]
 
 [ext_resource type="Material" uid="uid://b7hge802pa85x" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Wall_A_Mat.tres" id="1_sh21l"]
 
@@ -39,11 +39,10 @@ shadow_mesh = SubResource("ArrayMesh_werb4")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_mr73y"]
 data = PackedVector3Array(1.5, 0.1125, 0.125, -1.5, 0.1125, 0.125, -1.5, 0.125, 0.1125, -1.5, 0.1125, -0.125, 1.5, 0.125, -0.1125, -1.5, 0.125, -0.1125, 1.5, -0.312499, -0.1125, -1.5, -0.312499, -0.1125, -1.5, -0.312499, 0.1125, 1.5, 0.125, -0.1125, -1.5, 0.125, 0.1125, -1.5, 0.125, -0.1125, -1.5, -0.299999, -0.125, -1.5, -0.312499, -0.1125, 1.5, -0.312499, -0.1125, 1.5, 0.125, -0.1125, 1.5, 0.125, 0.1125, -1.5, 0.125, 0.1125, -1.5, 0.1125, -0.125, 1.5, 0.1125, -0.125, 1.5, 0.125, -0.1125, -1.5, -0.299999, 0.125, 1.5, -0.299999, 0.125, 1.5, -0.312499, 0.1125, 1.5, -0.299999, -0.125, -1.5, 0.1125, -0.125, -1.5, -0.299999, -0.125, 1.5, 0.1125, 0.125, -1.5, 0.125, 0.1125, 1.5, 0.125, 0.1125, 1.5, 0.1125, 0.125, 1.5, -0.299999, 0.125, -1.5, -0.299999, 0.125, 1.5, -0.312499, -0.1125, -1.5, -0.312499, 0.1125, 1.5, -0.312499, 0.1125, -1.5, -0.299999, -0.125, 1.5, -0.312499, -0.1125, 1.5, -0.299999, -0.125, 1.5, -0.299999, -0.125, 1.5, 0.1125, -0.125, -1.5, 0.1125, -0.125, 1.5, 0.1125, 0.125, -1.5, -0.299999, 0.125, -1.5, 0.1125, 0.125, -1.5, -0.299999, 0.125, 1.5, -0.312499, 0.1125, -1.5, -0.312499, 0.1125)
 
-[node name="Wall_Edge_3m" type="MeshInstance3D"]
+[node name="Wall_Edge_3m" type="MeshInstance3D" unique_id=209216558]
 mesh = SubResource("ArrayMesh_8u3a1")
-skeleton = NodePath("")
 
-[node name="Wall_Edge_3m" type="StaticBody3D" parent="."]
+[node name="Wall_Edge_3m" type="StaticBody3D" parent="." unique_id=1516474513]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Edge_3m"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Wall_Edge_3m" unique_id=2002565807]
 shape = SubResource("ConcavePolygonShape3D_mr73y")

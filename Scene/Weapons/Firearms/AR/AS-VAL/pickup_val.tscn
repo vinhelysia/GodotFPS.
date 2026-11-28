@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cfxmuyr80fp6y"]
+
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="1_partslot"]
+[ext_resource type="Script" uid="uid://bkxgkf3pj8kb8" path="res://Scripts/Inventory/CustomResources/WieldableItemPD.gd" id="2_wieldable"]
+[ext_resource type="PackedScene" uid="uid://drr4xkt0d60pb" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val.tscn" id="3_val_scene"]
+[ext_resource type="PackedScene" uid="uid://bd4h1o5q3n45c" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_drop.tscn" id="4_drop_model"]
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="5_cogobj"]
+[ext_resource type="Texture2D" uid="uid://do3qb0j4yrm8r" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_icon.png" id="5_ljqd5"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="6_hold"]
+[ext_resource type="Texture2D" uid="uid://bhytbl82axiah" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_quick.png" id="7_6h4m6"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="7_pickup"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="8_slot"]
+
+[sub_resource type="Resource" id="Resource_ljqd5"]
+resource_local_to_scene = true
+script = ExtResource("2_wieldable")
+wieldable_scene = ExtResource("3_val_scene")
+wieldable_data_icon = ExtResource("7_6h4m6")
+quickslot_icon = ExtResource("7_6h4m6")
+charge_max = 21.0
+ammo_item_name = "9x39mm"
+charge_current = 21.0
+wieldable_range = 400.0
+wieldable_damage = 38.0
+world_model = ExtResource("4_drop_model")
+attachments = {
+4: "res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_20.tres"
+}
+name = "AS VAL"
+description = "9x39mm integrally suppressed select-fire assault rifle (SP-5/SP-6)."
+icon = ExtResource("5_ljqd5")
+slot_background_preset = 1
+drop_scene = "res://Scene/Weapons/Firearms/AR/AS-VAL/pickup_val.tscn"
+item_size = Vector2(4, 2)
+can_auto_slot = true
+
+[sub_resource type="Resource" id="Resource_6h4m6"]
+resource_local_to_scene = true
+script = ExtResource("8_slot")
+inventory_item = SubResource("Resource_ljqd5")
+
+[sub_resource type="BoxShape3D" id="PickupShape_val"]
+size = Vector3(0.065, 0.25, 0.9)
+
+[node name="PickupVal" type="RigidBody3D" unique_id=1272889464]
+collision_layer = 3
+mass = 2.9
+script = ExtResource("5_cogobj")
+cogito_name = "AS VAL"
+display_name = "AS VAL"
+
+[node name="Model" parent="." unique_id=118562346 instance=ExtResource("4_drop_model")]
+
+[node name="ExtendedPickupInteraction" parent="." unique_id=1496818322 instance=ExtResource("6_hold")]
+hold_interaction_text = "Wield"
+
+[node name="PickupComponent" parent="." unique_id=217041675 instance=ExtResource("7_pickup")]
+slot_data = SubResource("Resource_6h4m6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1195959078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.045, 0.01)
+shape = SubResource("PickupShape_val")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2132292322]
+bus = &"SFX"

@@ -9,9 +9,11 @@ extends SceneTree
 
 const BUILDINGS_DIR := "res://Assets/Environment/Buildings/"
 const BORDER_DIR := "res://Assets/Environment/BorderKit/"
+const BORDER_EMP_DIR := "res://Assets/Environment/BorderEmpKit/"
 const STORAGE_DIR := "res://Assets/Environment/Storage/Models/"
 const OUT_SCENE := "res://Scene/Town/town_structures.tscn"
 const COLLISION_SCRIPT := "res://Scripts/World/auto_trimesh_collision.gd"
+const APT_ORIGIN := Vector3(-62.0, 2.0, -34.0)
 
 # [name, glb, x, z, yaw_deg]
 const BUILDINGS := [
@@ -73,6 +75,30 @@ const STORAGE_PROPS := [
 	["Sto_East_Barrel", "Barrel_03.tscn", 90.0, 24.2, 0.0],
 ]
 
+# [name, glb, bx, by, bz, yaw_deg] (Blender Z-up local coords relative to B03_CourtyardApts)
+const APARTMENT_EMP_PROPS := [
+	["Emp_F1_S4_FieldPhone", "GOV_TA57_FieldPhoneDesk.glb", -2.90, -8.50, 0.0, 180.0],
+	["Emp_F1_S4_FileCabinet", "GOV_Filing_Cabinet_4Drawer.glb", 3.20, -8.60, 0.0, 180.0],
+	["Emp_F1_S1_Wardrobe", "GOV_Dorms_WoodenWardrobe.glb", -22.50, -2.20, 0.0, 0.0],
+	["Emp_F1_S3_JacketRack", "MIL_Jacket_LockerRack.glb", -4.80, -2.25, 0.0, 0.0],
+	["Emp_F1_N1_RifleSafe", "GOV_Tall_RifleSafe.glb", -16.10, 3.00, 0.0, -90.0],
+	["Emp_F1_N2_DuffelBag", "CNV_Sports_DuffelBag.glb", -8.40, 2.25, 0.0, 0.0],
+	["Emp_F1_N4_CampKitchen", "CNV_Propane_CampKitchen.glb", 7.55, 5.20, 0.0, -90.0],
+	["Emp_F2_S4_CompactSafe", "GOV_Dorms_CompactSafe.glb", -3.35, -8.70, 4.0, 180.0],
+	["Emp_F2_S4_PC_Tower", "CRP_PC_Block_SystemUnit.glb", 2.95, -8.82, 4.78, 180.0],
+	["Emp_F2_S1_Wardrobe", "GOV_Dorms_WoodenWardrobe.glb", -22.50, -2.20, 4.0, 0.0],
+	["Emp_F2_S2_LockerRack", "MIL_Jacket_LockerRack.glb", -16.65, -5.20, 4.0, 90.0],
+	["Emp_F2_S6_FieldPhone", "GOV_TA57_FieldPhoneDesk.glb", 11.20, -5.20, 4.0, 90.0],
+	["Emp_F2_S7_Toolbox", "MIL_Plastic_Toolbox.glb", 22.80, -2.30, 4.0, 0.0],
+	["Emp_F2_N1_Medbag", "CRP_SMU06_Medbag.glb", -22.80, 2.30, 4.0, 0.0],
+	["Emp_F2_N2_FileCabinet", "GOV_Filing_Cabinet_4Drawer.glb", -14.90, 2.35, 4.0, 0.0],
+	["Emp_F2_N3_TrenchStove", "MIL_Potbelly_TrenchStove.glb", -6.80, 2.35, 4.0, 0.0],
+	["Emp_F3_S4_CompactSafe", "GOV_Dorms_CompactSafe.glb", -3.35, -8.70, 8.0, 180.0],
+	["Emp_F3_S5_Wardrobe", "GOV_Dorms_WoodenWardrobe.glb", 5.10, -2.20, 8.0, 0.0],
+	["Emp_F3_N1_JacketRack", "MIL_Jacket_LockerRack.glb", -16.15, 3.00, 8.0, -90.0],
+	["Emp_F3_N3_PC_Tower", "CRP_PC_Block_SystemUnit.glb", -0.55, 8.82, 8.78, 180.0],
+]
+
 
 func _init() -> void:
 	var root := Node3D.new()
@@ -82,14 +108,14 @@ func _init() -> void:
 	var packed := PackedScene.new()
 	assert(packed.pack(root) == OK, "Failed to pack town_structures.tscn")
 	assert(ResourceSaver.save(packed, OUT_SCENE) == OK, "Failed to save town_structures.tscn")
-	print("SMALL_MED_BUILD|OK|buildings=%d|cover=%d|storage=%d|saved=%s" % [BUILDINGS.size(), COVER_PROPS.size(), STORAGE_PROPS.size(), OUT_SCENE])
+	print("SMALL_MED_BUILD|OK|buildings=%d|cover=%d|storage=%d|emp=%d|saved=%s" % [BUILDINGS.size(), COVER_PROPS.size(), STORAGE_PROPS.size(), APARTMENT_EMP_PROPS.size(), OUT_SCENE])
 	root.free()
 	quit(0)
 
 
 static func populate(root: Node3D, scene_owner: Node) -> void:
 	# Both Town and the standalone template use these same measured placements.
-	for label in ["Buildings", "BorderKit_Cover", "Storage_Props", "Siteworks"]:
+	for label in ["Buildings", "BorderKit_Cover", "Storage_Props", "BorderEmp_Props", "Siteworks"]:
 		var old := root.get_node_or_null(NodePath(label))
 		if old != null:
 			old.free()
@@ -121,6 +147,15 @@ static func populate(root: Node3D, scene_owner: Node) -> void:
 		_spawn_asset(storage_root, STORAGE_DIR, sp[1], Vector3(sp[2], 2.0, sp[3]), sp[4], sp[0], scene_owner)
 	# Measured height of the existing EUR-Pallet; the crate rests on its deck.
 	storage_root.get_node("Sto_WH_Crate").position.y = 2.144
+
+	var emp_root := Node3D.new()
+	emp_root.name = "BorderEmp_Props"
+	root.add_child(emp_root)
+	emp_root.owner = scene_owner
+
+	for ep in APARTMENT_EMP_PROPS:
+		_spawn_asset(emp_root, BORDER_EMP_DIR, ep[1], APT_ORIGIN + Vector3(ep[2], ep[4], -ep[3]), ep[5], ep[0], scene_owner)
+
 	_build_siteworks(root, scene_owner)
 
 

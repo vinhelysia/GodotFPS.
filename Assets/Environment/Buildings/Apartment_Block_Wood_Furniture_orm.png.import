@@ -9,7 +9,7 @@ metadata={
 "vram_texture": true
 }
 generator_parameters={
-"md5": "2070c4d3e062f5d88b39a482dd57671c"
+"md5": "322518225b9c902e2b34ab1586a91027"
 }
 
 [deps]
@@ -21,6 +21,7 @@ dest_files=["res://.godot/imported/Apartment_Block_Wood_Furniture_orm.png-1f8b12
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,8 +30,10 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
-roughness/mode=0
-roughness/src_normal=""
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
+roughness/mode=8
+roughness/src_normal="res://Assets/Environment/Buildings/Apartment_Block_Wood_Furniture_normal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

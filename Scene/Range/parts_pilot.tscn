@@ -1,7 +1,29 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://Scene/Range/shooting_range.tscn" id="1"]
-[ext_resource type="Script" path="res://Scripts/Range/parts_pilot.gd" id="2"]
-[node name="PartsPilot" instance=ExtResource("1")]
+[gd_scene format=3 uid="uid://cdqq3cvh23ntn"]
+
+[ext_resource type="PackedScene" uid="uid://u2jy8dgqxu7g" path="res://Scene/Range/shooting_range.tscn" id="1"]
+[ext_resource type="Script" uid="uid://cgfw3mpm0hdhr" path="res://Scripts/Range/parts_pilot.gd" id="2"]
+
+[node name="PartsPilot" unique_id=1030237530 instance=ExtResource("1")]
 script = ExtResource("2")
-[node name="Instructions" parent="RangeHUD"]
-text = "AK47 PARTS PILOT (project design)\nInventory > hover AK47 > M. Install rail, then child optic.\n1: equip/holster | HOME: reset | campaign saves disabled\nPBS-1 is a TEST INTERLOCK; rail/muzzle are data-only."
+
+[node name="Instructions" parent="RangeHUD" parent_id_path=PackedInt32Array(487027646) index="0" unique_id=1467346694]
+text = "AK47 PARTS PILOT (project design)
+Inventory > hover AK47 > M. Install rail, then child optic.
+1: equip/holster | HOME: reset | campaign saves disabled
+PBS-1 is a TEST INTERLOCK; rail/muzzle are data-only."
+
+[editable path="Targets/Target10"]
+[editable path="Targets/Target25"]
+[editable path="Targets/Target50"]
+[editable path="Targets/Target100"]
+[editable path="Player"]
+[editable path="SpearSupplies/SpareMagazine"]
+[editable path="SpearSupplies/SLX"]
+[editable path="NewWeaponSupplies/ValMag30"]
+[editable path="NewWeaponSupplies/ValAmmoSP5"]
+[editable path="NewWeaponSupplies/ValAmmoSP6"]
+[editable path="NewWeaponSupplies/SksMag20"]
+[editable path="NewWeaponSupplies/SksAmmo762"]
+[editable path="NewWeaponSupplies/MP153Tube7"]
+[editable path="NewWeaponSupplies/MP153AmmoBuckshot"]
+[editable path="NewWeaponSupplies/MP153AmmoSlug"]

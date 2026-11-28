@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=4 uid="uid://bjy4lvdccyei6"]
+[gd_scene format=4 uid="uid://bjy4lvdccyei6"]
 
 [ext_resource type="Material" uid="uid://cjg55dhp2epy1" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Misc_Trim_Mat.tres" id="1_mkf7y"]
 
@@ -34,6 +34,5 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7p5f1")
 
-[node name="Decal_Grate_2m" type="MeshInstance3D"]
+[node name="Decal_Grate_2m" type="MeshInstance3D" unique_id=1565687608]
 mesh = SubResource("ArrayMesh_uwtfk")
-skeleton = NodePath("")

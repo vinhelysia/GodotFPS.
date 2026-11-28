@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="AttachmentItemPD" format=3]
+[gd_resource type="Resource" script_class="AttachmentItemPD" format=3 uid="uid://y1jltaokluov"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://d3q3anq4gao7d" path="res://Scripts/Inventory/PartSlotPD.gd" id="2_1pmik"]
 [ext_resource type="Resource" uid="uid://p4tk4735s2bo" path="res://Scene/Items/Bullets/76251/7_62x51mm_item.tres" id="2_ammo"]
 
 [resource]
@@ -10,6 +11,7 @@ ads_time_multiplier = 1.08
 magazine_capacity = 10
 magazine_ammo_item = ExtResource("2_ammo")
 compatible_weapons = Array[String](["M700"])
+empty_cartridge_surfaces = null
 name = "AICS 10-rnd Mag (7.62x51)"
 description = "Detachable AICS box. Double the internal capacity — you stop feeding rounds and start shooting them."
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

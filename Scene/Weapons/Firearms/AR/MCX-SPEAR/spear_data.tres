@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="AssaultRifle_Resource" format=3]
+[gd_resource type="Resource" script_class="AssaultRifle_Resource" format=3 uid="uid://dx74ytnblxc6k"]
 
-[ext_resource type="Script" path="res://Scripts/Weapons/Types/AssaultRifle_Resource.gd" id="1"]
-[ext_resource type="PackedScene" path="res://Scene/Weapons/ProjectilesAndShells/7.62x51/7.62x51 projectile.tscn" id="2"]
+[ext_resource type="Script" uid="uid://n2v7dh3aksy2" path="res://Scripts/Weapons/Types/AssaultRifle_Resource.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://cmkpeaxchg5po" path="res://Scene/Weapons/ProjectilesAndShells/7.62x51/7.62x51 projectile.tscn" id="2"]
 
 [resource]
 script = ExtResource("1")

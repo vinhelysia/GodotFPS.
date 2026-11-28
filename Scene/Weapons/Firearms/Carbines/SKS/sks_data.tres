@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SemiAutoCarbine_Resource" format=3 uid="uid://botkvkenckowm"]
+
+[ext_resource type="PackedScene" uid="uid://bc8jxhqittw87" path="res://Scene/Weapons/ProjectilesAndShells/7.62x39/7.62x39 projectile.tscn" id="1_proj"]
+[ext_resource type="Script" uid="uid://c73l7dcsj13fi" path="res://Scripts/Weapons/Types/SemiAutoCarbine_Resource.gd" id="2_script"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_script")
+weaponName = "SKS"
+recoilVertical = 0.085
+recoilHorizontal = 0.05
+recoilRecovery = 5.5
+Type = 2
+bulletProjectileToLoad = ExtResource("1_proj")
+weaponVelocity = 735
+gunshot_loudness = 78.0
+magazine_capacity = 10
+locks_open_on_empty = true

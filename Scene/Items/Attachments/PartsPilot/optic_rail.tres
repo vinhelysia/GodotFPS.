@@ -14,6 +14,7 @@ script = ExtResource("1")
 part_slots = Array[ExtResource("2")]([SubResource("optic")])
 attachment_slot = 5
 compatible_weapons = Array[String](["AK-47"])
+empty_cartridge_surfaces = null
 name = "Pilot Optic Rail"
 description = "PROJECT-DESIGN PILOT: data-only rail. Accepts ELCAN or TAC30. Detaching keeps its optic. No EFT compatibility claim."
 drop_scene = "res://Scene/Items/Attachments/pickup_attachment.tscn"

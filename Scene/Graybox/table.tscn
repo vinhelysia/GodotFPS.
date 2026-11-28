@@ -1,16 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dc2iqhd5ihidp"]
+
 [sub_resource type="BoxMesh" id="Table_mesh"]
 size = Vector3(1.4, 0.84, 0.8)
 
 [sub_resource type="BoxShape3D" id="Table_shape"]
 size = Vector3(1.4, 0.84, 0.8)
 
-[node name="Table" type="Node3D"]
-[node name="Table" type="StaticBody3D" parent="."]
-position = Vector3(0, 0.42, 0)
+[node name="Table" type="Node3D" unique_id=1710188343]
 
-[node name="Mesh" type="MeshInstance3D" parent="Table"]
+[node name="Table" type="StaticBody3D" parent="." unique_id=764444583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Table" unique_id=102579244]
 mesh = SubResource("Table_mesh")
 
-[node name="Collision" type="CollisionShape3D" parent="Table"]
+[node name="Collision" type="CollisionShape3D" parent="Table" unique_id=1540279158]
 shape = SubResource("Table_shape")

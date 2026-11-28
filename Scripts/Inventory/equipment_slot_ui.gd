@@ -54,6 +54,8 @@ var _tracked_item: Object
 var _tracked_equipment: CogitoEquipment
 var _style_filled: StyleBoxFlat
 var _style_empty: StyleBoxFlat
+var _pending_icon_hash: String = ""
+var _applied_icon_hash: String = ""
 
 
 func _ready() -> void:
@@ -157,9 +159,10 @@ func _disconnect_tracked_inventory() -> void:
 
 func _on_inventory_updated(_inventory_data: CogitoInventory) -> void:
 	_refresh_ammo_counter()
-	# The "+N" mod badge can change without an equip/unequip — fitting an
-	# attachment mutates the item in place, and only signals inventory_updated.
+	# The "+N" mod badge and dynamic modded weapon icon can change without an
+	# equip/unequip — fitting an attachment mutates the item in place.
 	refresh_overlays(true)
+	_refresh_slot_icon()
 
 
 func _on_equipment_changed(changed_id: StringName) -> void:
@@ -172,12 +175,15 @@ func update_slot() -> void:
 	if slot_data:
 		# Use parent class set_slot_data with dummy index/size
 		set_slot_data(slot_data, -1, false, 1)
-		set_hotbar_icon()
+		_applied_icon_hash = ""
+		_refresh_slot_icon()
 		quantity_label.hide()
 		charge_label.hide() # superseded visually by ammo_label below
 		_apply_frame_style(true)
 	else:
 		item_data = null
+		_pending_icon_hash = ""
+		_applied_icon_hash = ""
 		texture_rect.texture = null
 		quantity_label.hide()
 		charge_label.hide()
@@ -213,6 +219,46 @@ func _track_item_charge_changed() -> void:
 
 func _on_item_charge_changed() -> void:
 	_refresh_ammo_counter()
+	_refresh_slot_icon()
+
+
+func _refresh_slot_icon() -> void:
+	if item_data == null:
+		_pending_icon_hash = ""
+		_applied_icon_hash = ""
+		return
+	var icon_svc := ItemIconService.get_for(self)
+	if icon_svc == null:
+		set_hotbar_icon()
+		return
+	var req := icon_svc.request_icon(item_data, &"grid")
+	var icon_hash := String(req.get("hash", ""))
+	var pending := bool(req.get("pending", false))
+	var tex := req.get("texture") as Texture2D
+	if icon_hash.is_empty():
+		_pending_icon_hash = ""
+		_applied_icon_hash = ""
+		set_hotbar_icon(tex)
+		return
+	if not pending:
+		_pending_icon_hash = ""
+		if icon_hash != _applied_icon_hash:
+			_applied_icon_hash = icon_hash
+			set_hotbar_icon(tex)
+		return
+	# Pending async render: show fallback if nothing is applied yet, then repaint on signal.
+	if _applied_icon_hash.is_empty():
+		set_hotbar_icon(tex)
+	_pending_icon_hash = icon_hash
+	if not icon_svc.icon_ready.is_connected(_on_dynamic_icon_ready):
+		icon_svc.icon_ready.connect(_on_dynamic_icon_ready)
+
+
+func _on_dynamic_icon_ready(icon_hash: String, texture: Texture2D) -> void:
+	if icon_hash == _pending_icon_hash and item_data != null and texture != null:
+		_pending_icon_hash = ""
+		_applied_icon_hash = icon_hash
+		set_hotbar_icon(texture)
 
 
 ## Shows "current/max" for whatever is actually equipped — driven by the

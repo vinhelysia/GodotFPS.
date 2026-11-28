@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://cfxd8tbelqpj3"]
+[gd_scene format=3 uid="uid://cfxd8tbelqpj3"]
 
 [ext_resource type="Texture2D" uid="uid://bl66h6wddat6m" path="res://Assets/VFX/Impacts/Textures/Drop.png" id="1_r5bra"]
 
@@ -10,9 +10,6 @@ albedo_color = Color(0.470588, 0.698039, 1, 0.678431)
 albedo_texture = ExtResource("1_r5bra")
 billboard_mode = 3
 billboard_keep_scale = true
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="Gradient" id="Gradient_y2e31"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -42,7 +39,7 @@ color_ramp = SubResource("GradientTexture1D_qaki8")
 
 [sub_resource type="QuadMesh" id="QuadMesh_h6fu1"]
 
-[node name="WaterDripping" type="GPUParticles3D"]
+[node name="WaterDripping" type="GPUParticles3D" unique_id=1566047416]
 material_override = SubResource("StandardMaterial3D_avvni")
 amount = 13
 lifetime = 1.3

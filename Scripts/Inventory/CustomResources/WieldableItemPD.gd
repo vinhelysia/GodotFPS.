@@ -549,9 +549,13 @@ func get_ammo_item(item_name_to_check_for: String) -> InventoryItemPD:
 	var inventory_to_check = _get_player_inventory()
 	if inventory_to_check != null:
 		for slot in inventory_to_check.inventory_slots:
-			if slot != null and slot.inventory_item != null and slot.inventory_item.name == item_name_to_check_for:
-				ammo_item = slot.inventory_item
-				
+			if slot == null or slot.inventory_item == null:
+				continue
+			if slot.inventory_item.name == item_name_to_check_for:
+				return slot.inventory_item
+			if ammo_item == null and slot.inventory_item is AmmoItemPD:
+				if (slot.inventory_item as AmmoItemPD).matches_caliber(item_name_to_check_for):
+					ammo_item = slot.inventory_item
 	return ammo_item
 
 
@@ -560,10 +564,16 @@ func get_item_amount_in_inventory(item_name_to_check_for: String) -> int:
 	var item_count : int = 0
 	var inventory_to_check = _get_player_inventory()
 	if inventory_to_check != null:
+		var seen: Array[InventorySlotPD] = []
 		for slot in inventory_to_check.inventory_slots:
-			if slot != null and slot.inventory_item != null and slot.inventory_item.name == item_name_to_check_for:
+			if slot == null or slot.inventory_item == null or seen.has(slot):
+				continue
+			seen.append(slot)
+			var matches: bool = slot.inventory_item.name == item_name_to_check_for
+			if not matches and slot.inventory_item is AmmoItemPD:
+				matches = (slot.inventory_item as AmmoItemPD).matches_caliber(item_name_to_check_for)
+			if matches:
 				item_count += slot.quantity
-				
 	return item_count
 
 

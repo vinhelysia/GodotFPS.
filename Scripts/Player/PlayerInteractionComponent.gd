@@ -70,7 +70,12 @@ var can_cycle_quickslots: bool = true
 
 func _ready():
 	player = get_parent() as CogitoPlayer
+	InputRouter.input_observed.connect(_release_held_actions)
 	cycle_quickslots_interrupt_timer.connect("timeout", Callable(self, "_on_can_cycle_quickslots_timeout"))
+
+
+func _exit_tree() -> void:
+	InputRouter.input_observed.disconnect(_release_held_actions)
 
 
 func exclude_player(rid: RID):
@@ -98,7 +103,9 @@ func _notification(what: int) -> void:
 		attempt_action_secondary(true)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func route_unhandled_input(event: InputEvent) -> void:
+	if player.is_traversal_input_blocked():
+		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("interact2"):
 		var action: String = "interact" if event.is_action_pressed("interact") else "interact2"
 		_handle_interaction(action)
@@ -110,26 +117,30 @@ func _unhandled_input(event: InputEvent) -> void:
 			attempt_weapon_chamber()
 
 
-func _input(event: InputEvent) -> void:
+func _release_held_actions(event: InputEvent) -> void:
+	if not can_process() or not is_wielding:
+		return
+	if event.is_action_released("action_primary"):
+		attempt_action_primary(true)
+	if event.is_action_released("action_secondary"):
+		attempt_action_secondary(true)
+
+
+func route_action_input(event: InputEvent) -> void:
+	if player.is_ledge_climbing():
+		return
 	if is_carrying and !get_parent().is_movement_paused and is_instance_valid(carried_object):
-		if Input.is_action_just_pressed("action_primary"):
+		if event.is_action_pressed("action_primary"):
 			_attempt_throw()
 			get_viewport().set_input_as_handled()
 
-	# Releases must still reach held actions after UI/death blocks new presses.
-	# Leave UI releases unhandled so inventory buttons and dragging receive them.
 	if is_wielding:
 		var input_blocked: bool = player.is_movement_paused or player.is_showing_ui or player.is_dead or is_consumable_action_active()
-		if event.is_action_released("action_primary"):
-			attempt_action_primary(true)
-			if not input_blocked:
-				get_viewport().set_input_as_handled()
-		if event.is_action_released("action_secondary"):
-			attempt_action_secondary(true)
-			if not input_blocked:
-				get_viewport().set_input_as_handled()
 		if input_blocked:
 			return
+
+		if event.is_action_released("action_primary") or event.is_action_released("action_secondary"):
+			get_viewport().set_input_as_handled()
 
 		if event.is_action_pressed("action_primary"):
 			attempt_action_primary(false)
@@ -307,27 +318,41 @@ func attempt_action_secondary(is_released: bool):
 func attempt_reload():
 	if is_changing_wieldables or is_consumable_action_active():
 		return
+	if equipped_wieldable_node == null or equipped_wieldable_item == null:
+		return
 	var inventory: CogitoInventory = get_parent().inventory_data
 	# Some safety checks if reload should even be triggered.
 	if inventory == null:
 		print("Player inventory was null!")
 		return
 
-	if equipped_wieldable_node.animation_player.is_playing():
-		print("Can't interrupt current action / animation")
-		return
-
 	# If the item doesn't use reloading, return.
 	if equipped_wieldable_item.no_reload:
+		return
+
+	if equipped_wieldable_item.player_interaction_component == null:
+		equipped_wieldable_item.update_wieldable_data(self)
+
+	# Firearms own caliber matching, spare magazine selection, chamber rack-only,
+	# and interrupting transient clips (e.g. fire_pose / dry_fire).
+	if equipped_wieldable_node is CogitoFirearm:
+		var firearm := equipped_wieldable_node as CogitoFirearm
+		if firearm._state != CogitoFirearm.WeaponState.IDLE:
+			return
+		firearm.reload()
+		if firearm._state != CogitoFirearm.WeaponState.IDLE:
+			_interrupt_wieldable_container_motion()
+			equipped_wieldable_item.update_wieldable_data(self)
+		return
+
+	if equipped_wieldable_node.animation_player.is_playing():
+		print("Can't interrupt current action / animation")
 		return
 
 	var ammo_needed: int = abs(equipped_wieldable_item.get_effective_charge_max() - equipped_wieldable_item.charge_current)
 	if ammo_needed <= 0:
 		print("Wieldable is fully charged.")
 		return
-
-	if equipped_wieldable_item.player_interaction_component == null:
-		equipped_wieldable_item.update_wieldable_data(self)
 
 	if equipped_wieldable_item.get_item_amount_in_inventory(equipped_wieldable_item.ammo_item_name) <= 0:
 		CogitoGlobals.debug_log(true,"PIC", "You have no ammo for this wieldable.")

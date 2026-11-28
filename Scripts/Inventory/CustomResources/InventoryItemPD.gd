@@ -53,18 +53,24 @@ var player_interaction_component
 var is_being_wielded : bool
 var wielded_item
 
-func get_region(x, y):
-	var image = icon.get_image()
-	var x_chunk = icon.get_width() / item_size.x
-	var y_chunk = icon.get_height() / item_size.y
+func get_region(x, y, source_texture: Texture2D = null):
+	var tex := source_texture if source_texture != null else icon
+	if tex == null:
+		return null
+	var image = tex.get_image()
+	var x_chunk = tex.get_width() / item_size.x
+	var y_chunk = tex.get_height() / item_size.y
 	var region = Rect2i(Vector2i(x * x_chunk, y * y_chunk), Vector2i(x_chunk, y_chunk))
 	return image.get_region(region)
 
 
 # Returns a chunk of the icon after rotating it 90° CW.
 # Caller iterates x in [0, item_size.y-1], y in [0, item_size.x-1] (swapped footprint).
-func get_region_rotated(x: int, y: int) -> Image:
-	var image: Image = icon.get_image().duplicate()
+func get_region_rotated(x: int, y: int, source_texture: Texture2D = null) -> Image:
+	var tex := source_texture if source_texture != null else icon
+	if tex == null:
+		return null
+	var image: Image = tex.get_image().duplicate()
 	image.rotate_90(CLOCKWISE)
 	var eff_w: int = int(item_size.y)
 	var eff_h: int = int(item_size.x)

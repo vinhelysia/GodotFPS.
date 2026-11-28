@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EftRecoilProfile" format=3 uid="uid://d1vhwdtcw27qp"]
+
+[ext_resource type="Script" uid="uid://ddhqomehed4xp" path="res://Scripts/Weapons/Helpers/eft_recoil_profile.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://f3pldoco4qq8" path="res://Scripts/Weapons/Helpers/eft_recoil_shot_group.gd" id="2_fy8oq"]
+
+[resource]
+resource_name = "EFT native dynamics — SKS 7.62x39 calibration"
+script = ExtResource("1_script")
+rotation_strength = Vector2(28, 35)
+position_strength = Vector2(26, 36)
+angle_degrees = Vector2(83, 97)
+camera_multipliers = Vector2(0.05, -0.035)

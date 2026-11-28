@@ -1,29 +1,22 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://02v0r7twl6l8"]
 
-[ext_resource type="Script" path="res://Scripts/Props/cogito_object.gd" id="1_object"]
-
-[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_pickup"]
-
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_object"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_pickup"]
 [ext_resource type="Resource" path="res://Scene/Items/Consumables/kalo_cola_item.tres" id="3_item"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
 
-[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
+[sub_resource type="BoxMesh" id="gray_item"]
+size = Vector3(0.1188, 0.20736, 0.1188)
+
+[sub_resource type="BoxShape3D" id="Collision"]
+size = Vector3(0.1188, 0.20736, 0.1188)
 
 [sub_resource type="Resource" id="Slot"]
 resource_local_to_scene = true
 script = ExtResource("4_slot")
 inventory_item = ExtResource("3_item")
-quantity = 1
-origin_index = -1
 
-
-[sub_resource type="BoxShape3D" id="Collision"]
-size = Vector3(0.1188, 0.20736, 0.1188)
-
-
-[sub_resource type="BoxMesh" id="gray_item"]
-size = Vector3(0.1188, 0.20736, 0.1188)
-
-[node name="Pickup_KaloCola" type="RigidBody3D"]
+[node name="Pickup_KaloCola" type="RigidBody3D" unique_id=782266698]
 collision_layer = 3
 mass = 0.2
 sleeping = true
@@ -31,16 +24,14 @@ script = ExtResource("1_object")
 cogito_name = "Kalo Cola"
 display_name = "Kalo Cola"
 
-
-[node name="Model" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.10368, 0)
+[node name="Model" type="MeshInstance3D" parent="." unique_id=636824597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10368, 0)
 mesh = SubResource("gray_item")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.10368, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=816274350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.10368, 0)
 shape = SubResource("Collision")
 
-
-[node name="PickupComponent" parent="." instance=ExtResource("2_pickup")]
+[node name="PickupComponent" parent="." unique_id=1057888092 instance=ExtResource("2_pickup")]
 slot_data = SubResource("Slot")
 display_item_name = true

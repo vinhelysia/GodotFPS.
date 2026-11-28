@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=4 uid="uid://clwevtfghef0i"]
+[gd_scene format=4 uid="uid://clwevtfghef0i"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_jt4di"]
 [ext_resource type="Material" uid="uid://k107765ilw3v" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_B_Mat.tres" id="2_x2grp"]
@@ -60,11 +60,10 @@ shadow_mesh = SubResource("ArrayMesh_relqb")
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_mloyn"]
 data = PackedVector3Array(1, -4.37114e-09, 0.099999, 0.0999985, -0.2, 0.0999996, 0.0999985, -4.37114e-09, 0.0999996, 1, -4.37114e-09, 0.099999, 1, -0.2, 0.099999, 0.0999985, -0.2, 0.0999996, 1, -0.2, 0.099999, 5.96046e-08, -0.2, -7.72876e-07, 0.0999985, -0.2, 0.0999996, 1, -0.2, 0.099999, 1, -0.2, -1.42456e-06, 5.96046e-08, -0.2, -7.72876e-07, 0.0999985, -4.37114e-09, 0.0999996, 0.0999996, -0.2, 1, 0.0999996, 0, 1, 0.0999985, -4.37114e-09, 0.0999996, 0.0999985, -0.2, 0.0999996, 0.0999996, -0.2, 1, 0.0999985, -0.2, 0.0999996, -7.7486e-07, -0.2, 1, 0.0999996, -0.2, 1, 0.0999985, -0.2, 0.0999996, 5.96046e-08, -0.2, -7.72876e-07, -7.7486e-07, -0.2, 1, 1, -4.37114e-09, 0.099999, 5.96046e-08, 0, -7.72876e-07, 1, 0, -1.42456e-06, 1, -4.37114e-09, 0.099999, 0.0999985, -4.37114e-09, 0.0999996, 5.96046e-08, 0, -7.72876e-07, 0.0999985, -4.37114e-09, 0.0999996, -7.7486e-07, 0, 1, 5.96046e-08, 0, -7.72876e-07, 0.0999985, -4.37114e-09, 0.0999996, 0.0999996, 0, 1, -7.7486e-07, 0, 1)
 
-[node name="Floor_Edge_Corner_A" type="MeshInstance3D"]
+[node name="Floor_Edge_Corner_A" type="MeshInstance3D" unique_id=1384482770]
 mesh = SubResource("ArrayMesh_p8ddg")
-skeleton = NodePath("")
 
-[node name="Floor_Edge_Corner_A" type="StaticBody3D" parent="."]
+[node name="Floor_Edge_Corner_A" type="StaticBody3D" parent="." unique_id=935205468]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_Corner_A"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor_Edge_Corner_A" unique_id=188730785]
 shape = SubResource("ConcavePolygonShape3D_mloyn")

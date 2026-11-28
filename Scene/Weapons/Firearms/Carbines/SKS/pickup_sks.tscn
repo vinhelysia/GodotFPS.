@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://baibgh5dp1ylg"]
+
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_obj"]
+[ext_resource type="PackedScene" uid="uid://hb6a2o6ljd5q" path="res://Scene/Components/Interactions/ExtendedPickupInteraction.tscn" id="2_ext"]
+[ext_resource type="Script" uid="uid://b0a3vpjf8hylo" path="res://Scripts/Interaction/PickupComponent.gd" id="3_pick"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
+[ext_resource type="Resource" uid="uid://dcvamc5l7inon" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_item.tres" id="5_item"]
+[ext_resource type="PackedScene" uid="uid://bjy6sv7ymrymh" path="res://Scene/Weapons/Firearms/Carbines/SKS/sks_drop.tscn" id="6_drop"]
+
+[sub_resource type="Resource" id="Resource_sks_slot"]
+script = ExtResource("4_slot")
+inventory_item = ExtResource("5_item")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sks"]
+size = Vector3(0.055, 0.165, 1.02)
+
+[node name="Pickup_SKS" type="RigidBody3D" unique_id=635625039]
+collision_layer = 3
+mass = 3.85
+script = ExtResource("1_obj")
+cogito_name = "SKS"
+display_name = "SKS 7.62x39"
+
+[node name="SksDrop" parent="." unique_id=658565093 instance=ExtResource("6_drop")]
+
+[node name="ExtendedPickupInteraction" parent="." unique_id=1984644724 instance=ExtResource("2_ext")]
+hold_interaction_text = "Wield"
+
+[node name="PickupComponent" type="Node3D" parent="." unique_id=786088503]
+script = ExtResource("3_pick")
+slot_data = SubResource("Resource_sks_slot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=385893352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, -0.04)
+shape = SubResource("BoxShape3D_sks")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1009602233]
+bus = &"SFX"

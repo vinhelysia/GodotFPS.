@@ -72,11 +72,15 @@ func pick_up(_player_interaction_component: PlayerInteractionComponent):
 	slot_data.quantity = handover_slot.quantity
 
 	# Update wieldable UI if we have picked up ammo for current wieldable
-	if _player_interaction_component.is_wielding:
-		var is_ammo: bool = slot_data.inventory_item.has_method("is_ammo_item")
-		var is_current_ammo: bool = _player_interaction_component.equipped_wieldable_item.ammo_item_name == slot_data.inventory_item.name
-		if is_ammo and is_current_ammo:
-			var equipped_wieldable = _player_interaction_component.equipped_wieldable_item
+	if _player_interaction_component.is_wielding and _player_interaction_component.equipped_wieldable_item != null:
+		var expected_ammo: String = _player_interaction_component.equipped_wieldable_item.ammo_item_name
+		var picked_ammo := slot_data.inventory_item as AmmoItemPD
+		var is_current_ammo: bool = false
+		if picked_ammo != null:
+			is_current_ammo = picked_ammo.matches_caliber(expected_ammo)
+		elif slot_data.inventory_item.has_method("is_ammo_item"):
+			is_current_ammo = expected_ammo == slot_data.inventory_item.name
+		if is_current_ammo:
 			_player_interaction_component.equipped_wieldable_item.update_wieldable_data(_player_interaction_component)
 
 	if picked_up_amount > 0:

@@ -1,5 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyg48rsa0kc1j"]
 
-[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://dopunkuuqo2n8" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear.tscn" id="1"]
 
-[node name="SpearArmsPilot" instance=ExtResource("1")]
+[node name="SpearArmsPilot" unique_id=1898391871 instance=ExtResource("1")]
+
+[editable path="FirstPersonArms/Model/FirstPersonArms/Skeleton3D/WeaponBone/Body"]

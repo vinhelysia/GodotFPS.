@@ -9,7 +9,7 @@ metadata={
 "vram_texture": true
 }
 generator_parameters={
-"md5": "9a82254f6f0e0f0ba4c6e87b372d3503"
+"md5": "e49f04e11d2593fac4cdea748b5db788"
 }
 
 [deps]
@@ -21,6 +21,7 @@ dest_files=["res://.godot/imported/Apartment_Block_Interior_Wainscot_albedo.png-
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

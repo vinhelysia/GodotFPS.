@@ -26,6 +26,7 @@ class_name CorpseContainer extends CogitoContainer
 ## Group tag set on mannequin_ragdoll.tscn's root — see _ensure_ragdoll().
 const RAGDOLL_GROUP := "corpse_ragdoll"
 const RAGDOLL_SCENE := preload("res://Scene/Enemies/mannequin_ragdoll.tscn")
+const Ragdoll := preload("res://Scripts/Enemies/cogito_ragdoll.gd")
 ## Topmost PhysicalBone3D in the rig: there is no "DEF-head" physical bone (the
 ## skeleton has that bone, the simulator does not), so the head volume rides the neck.
 const BONE_HEAD := "DEF-neck"
@@ -46,7 +47,8 @@ var _player: Node3D
 var _bone_head: PhysicalBone3D
 var _bone_torso: PhysicalBone3D
 var _bone_pelvis: PhysicalBone3D
-var _owned_ragdoll: Node3D
+var _owned_ragdoll: Ragdoll
+var ragdoll_pose: Dictionary = {}
 
 
 func _ready() -> void:
@@ -90,8 +92,7 @@ func _try_connect_hud() -> void:
 
 ## Own exactly one ragdoll under this corpse (auto-freed with the corpse).
 ## Prefer the unclaimed mannequin_ragdoll CogitoHealthAttribute already spawned
-## at the death position; otherwise spawn a fresh one. PhysicalBone poses are
-## never persisted — reload always rebinds / re-spawns.
+## at the death position; restores create their own rig.
 func _ensure_ragdoll() -> void:
 	if _owned_ragdoll != null and is_instance_valid(_owned_ragdoll):
 		return
@@ -99,7 +100,7 @@ func _ensure_ragdoll() -> void:
 	var best: Node3D = null
 	var best_dist := INF
 	for ragdoll in get_tree().get_nodes_in_group(RAGDOLL_GROUP):
-		if ragdoll.get_meta("claimed", false):
+		if not ragdoll_pose.is_empty() or ragdoll.is_queued_for_deletion() or ragdoll.get_meta("claimed", false):
 			continue
 		if ragdoll.get_parent() == self:
 			best = ragdoll as Node3D
@@ -118,13 +119,18 @@ func _ensure_ragdoll() -> void:
 		add_child(best)
 		best.global_position = global_position
 		best.global_rotation = global_rotation
-	else:
-		best.set_meta("claimed", true)
-		if best.get_parent() != self:
-			best.reparent(self, true)
+	elif best.get_parent() != self:
+		best.reparent(self, true)
 
-	_owned_ragdoll = best
+	best.set_meta("claimed", true)
+	_owned_ragdoll = best as Ragdoll
+	if not ragdoll_pose.is_empty():
+		_owned_ragdoll.restore_pose(ragdoll_pose)
 	_bind_ragdoll_bones(best)
+	if not ragdoll_pose.is_empty():
+		_track_bone(head_shape, _bone_head)
+		_track_bone(torso_shape, _bone_torso)
+		_track_bone(pelvis_shape, _bone_pelvis)
 
 
 func _bind_ragdoll_bones(ragdoll: Node3D) -> void:
@@ -176,7 +182,7 @@ func _physics_process(_delta: float) -> void:
 func _track_bone(shape: CollisionShape3D, bone: PhysicalBone3D) -> void:
 	if bone == null or not is_instance_valid(bone):
 		return
-	shape.global_position = bone.global_position
+	shape.global_position = _owned_ragdoll.bone_position(bone)
 
 
 ## CogitoContainer.save() (read-only base) has no idea `equipment` exists —
@@ -191,10 +197,12 @@ func _track_bone(shape: CollisionShape3D, bone: PhysicalBone3D) -> void:
 ## save() to add one extra key — not touching the save system itself — is
 ## the same pattern LootDropContainer.gd already uses for its own extra
 ## fields (start_time/end_time/time_left/initial_spawn).
-## PhysicalBone poses are intentionally NOT saved.
 func save() -> Dictionary:
 	var node_data: Dictionary = super.save()
 	node_data["equipment"] = equipment
+	var pose := _owned_ragdoll.capture_pose() if is_instance_valid(_owned_ragdoll) else ragdoll_pose
+	if not pose.is_empty():
+		node_data["ragdoll_pose"] = pose
 	return node_data
 
 
@@ -206,7 +214,7 @@ func save() -> Dictionary:
 ## Also verifies the save() fix above actually worked: if `equipment` still
 ## comes back null (e.g. a save file written before this fix existed), this
 ## does NOT crash — it just logs once so the gap is visible instead of silent.
-## Re-claims/spawns the owned ragdoll (poses not persisted) and retries HUD.
+## Re-claims/spawns the owned ragdoll and retries HUD.
 func set_state() -> void:
 	super.set_state()
 	pockets = inventory_data

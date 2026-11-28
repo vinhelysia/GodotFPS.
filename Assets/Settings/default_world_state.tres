@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="CogitoWorldState" format=3]
+[gd_resource type="Resource" script_class="CogitoWorldState" format=3 uid="uid://cn4n8x7i3devr"]
 
-[ext_resource type="Script" path="res://Scripts/SceneManagement/cogito_world_state.gd" id="world"]
+[ext_resource type="Script" uid="uid://ige5tj6m7h8m" path="res://Scripts/SceneManagement/cogito_world_state.gd" id="world"]
 
 [resource]
 script = ExtResource("world")
-world_dict = {}

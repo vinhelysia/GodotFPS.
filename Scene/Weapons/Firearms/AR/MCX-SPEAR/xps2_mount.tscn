@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://yd0hc68nwnjh"]
 
-[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/XPS2.glb" id="1"]
+[ext_resource type="PackedScene" uid="uid://dhw5mn8xbjvoq" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/Models/XPS2.glb" id="1"]
 
-[node name="XPS2" type="Node3D"]
+[node name="XPS2" type="Node3D" unique_id=1912034490]
 
-[node name="Model" parent="." instance=ExtResource("1")]
+[node name="Model" parent="." unique_id=1224904455 instance=ExtResource("1")]
 
-[node name="AimCamera" type="Marker3D" parent="."]
-position = Vector3(0, 0.043571, 0.16790516)
+[node name="AimCamera" type="Marker3D" parent="." unique_id=164053311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.043571, 0.16790517)

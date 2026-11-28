@@ -9,7 +9,7 @@ metadata={
 "vram_texture": true
 }
 generator_parameters={
-"md5": "ebd46fec7d22f0bb7212e05607981d28"
+"md5": "fd663e26cf2332db17152dff84803aea"
 }
 
 [deps]
@@ -21,6 +21,7 @@ dest_files=["res://.godot/imported/Apartment_Block_Roof_Metal_albedo.png-526f6b4
 
 compress/mode=2
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -29,6 +30,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

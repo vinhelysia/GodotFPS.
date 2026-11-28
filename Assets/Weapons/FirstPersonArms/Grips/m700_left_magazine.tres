@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="FirearmGripPose" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="FirearmGripPose" format=3 uid="uid://bambc0dj0mb0v"]
 
-[ext_resource type="Script" path="res://Scripts/Weapons/Helpers/firearm_grip_pose.gd" id="1_grip"]
+[ext_resource type="Script" uid="uid://cmnigt4i8lx5t" path="res://Scripts/Weapons/Helpers/firearm_grip_pose.gd" id="1_grip"]
 
 [resource]
 script = ExtResource("1_grip")

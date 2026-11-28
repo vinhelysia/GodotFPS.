@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4xjwff3xo80o"]
+
+[ext_resource type="Script" uid="uid://cm4c58atxjnxv" path="res://tools/capture_firearm_icons.gd" id="1_itg3o"]
+
+[node name="CaptureFirearmIcons" type="Node3D" unique_id=1200788257]
+script = ExtResource("1_itg3o")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="AmmoItemPD" format=3]
+[gd_resource type="Resource" script_class="AmmoItemPD" format=3 uid="uid://dd171sxc7arks"]
 
 [ext_resource type="Script" uid="uid://6vgnb68cqtwh" path="res://Scripts/Inventory/CustomResources/AmmoItemPD.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://bbpgq7jhre8l6" path="res://Scene/Items/Bullets/76251/7.62x51_Item.png" id="2_icon"]
@@ -18,4 +18,3 @@ is_stackable = true
 stack_size = 50
 drop_scene = "uid://u7tvrbwfpvb2"
 metadata/_custom_type_script = "uid://6vgnb68cqtwh"
-

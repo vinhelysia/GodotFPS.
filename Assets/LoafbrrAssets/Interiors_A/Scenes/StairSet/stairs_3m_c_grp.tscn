@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=4 uid="uid://bgyxoifg6q0uy"]
+[gd_scene format=4 uid="uid://bgyxoifg6q0uy"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_v5ox5"]
 [ext_resource type="Material" uid="uid://ckp17uxivi87k" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_B_Mat.tres" id="2_sekdx"]
@@ -300,56 +300,50 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_smgms")
 
-[node name="Stairs_3m_C_Grp" type="Node3D"]
+[node name="Stairs_3m_C_Grp" type="Node3D" unique_id=1758484615]
 
-[node name="Stairs_3m_C_Floor" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Floor" type="MeshInstance3D" parent="." unique_id=2010399262]
 mesh = SubResource("ArrayMesh_rs657")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_C_Floor" type="StaticBody3D" parent="Stairs_3m_C_Floor"]
+[node name="Stairs_3m_C_Floor" type="StaticBody3D" parent="Stairs_3m_C_Floor" unique_id=661639727]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Floor/Stairs_3m_C_Floor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Floor/Stairs_3m_C_Floor" unique_id=202457421]
 shape = SubResource("ConcavePolygonShape3D_q3od4")
 
-[node name="Stairs_3m_C_Rail_A" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Rail_A" type="MeshInstance3D" parent="." unique_id=667868677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 mesh = SubResource("ArrayMesh_uxhdr")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_C_Rail_A" type="StaticBody3D" parent="Stairs_3m_C_Rail_A"]
+[node name="Stairs_3m_C_Rail_A" type="StaticBody3D" parent="Stairs_3m_C_Rail_A" unique_id=1835502659]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Rail_A/Stairs_3m_C_Rail_A"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Rail_A/Stairs_3m_C_Rail_A" unique_id=1867852270]
 shape = SubResource("ConcavePolygonShape3D_ynr5y")
 
-[node name="Stairs_3m_C_Rail_B" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Rail_B" type="MeshInstance3D" parent="." unique_id=550468088]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 mesh = SubResource("ArrayMesh_2c0h0")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_C_Rail_B" type="StaticBody3D" parent="Stairs_3m_C_Rail_B"]
+[node name="Stairs_3m_C_Rail_B" type="StaticBody3D" parent="Stairs_3m_C_Rail_B" unique_id=1743451722]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Rail_B/Stairs_3m_C_Rail_B"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Rail_B/Stairs_3m_C_Rail_B" unique_id=2098120199]
 shape = SubResource("ConcavePolygonShape3D_mc7rt")
 
-[node name="Stairs_3m_C_Stair" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Stair" type="MeshInstance3D" parent="." unique_id=2032556138]
 mesh = SubResource("ArrayMesh_hamcb")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_C_Stair" type="StaticBody3D" parent="Stairs_3m_C_Stair"]
+[node name="Stairs_3m_C_Stair" type="StaticBody3D" parent="Stairs_3m_C_Stair" unique_id=1338888920]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Stair/Stairs_3m_C_Stair"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Stair/Stairs_3m_C_Stair" unique_id=2144663295]
 shape = SubResource("ConcavePolygonShape3D_rafbh")
 
-[node name="Stairs_3m_C_Wall" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Wall" type="MeshInstance3D" parent="." unique_id=1066376037]
 mesh = SubResource("ArrayMesh_r1js2")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_C_Wall" type="StaticBody3D" parent="Stairs_3m_C_Wall"]
+[node name="Stairs_3m_C_Wall" type="StaticBody3D" parent="Stairs_3m_C_Wall" unique_id=481661004]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Wall/Stairs_3m_C_Wall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_C_Wall/Stairs_3m_C_Wall" unique_id=1252962413]
 shape = SubResource("ConcavePolygonShape3D_014o3")
 
-[node name="Stairs_3m_C_Wall_Trim" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_C_Wall_Trim" type="MeshInstance3D" parent="." unique_id=1106808761]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.5)
 mesh = SubResource("ArrayMesh_yty20")
-skeleton = NodePath("")

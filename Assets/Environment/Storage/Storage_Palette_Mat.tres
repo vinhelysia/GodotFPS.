@@ -1,7 +1,7 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://tyln7jpy6l3n"]
 
-[ext_resource type="Shader" path="res://Assets/Shaders/storage_palette_weathered.gdshader" id="1_stor"]
-[ext_resource type="Texture2D" path="res://Assets/Environment/Storage/Palettes/Palette_Green.png" id="2_pal"]
+[ext_resource type="Shader" uid="uid://d0rv16fuo5t8v" path="res://Assets/Shaders/storage_palette_weathered.gdshader" id="1_stor"]
+[ext_resource type="Texture2D" uid="uid://bq8wkag301j4d" path="res://Assets/Environment/Storage/Palettes/Palette_Green.png" id="2_pal"]
 
 [resource]
 render_priority = 0
@@ -9,3 +9,6 @@ shader = ExtResource("1_stor")
 shader_parameter/palette_tex = ExtResource("2_pal")
 shader_parameter/grime_strength = 0.44
 shader_parameter/rust_strength = 0.36
+shader_parameter/winter_enabled = true
+shader_parameter/snow_amount = 0.84
+shader_parameter/snow_color = Color(0.86, 0.89, 0.93, 1)

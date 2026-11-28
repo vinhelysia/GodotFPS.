@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=4 uid="uid://bn04sv4xnmg2q"]
+[gd_scene format=4 uid="uid://bn04sv4xnmg2q"]
 
 [ext_resource type="Material" uid="uid://blggib5lan34i" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_A_Mat.tres" id="1_bnjvp"]
 [ext_resource type="Material" uid="uid://ckp17uxivi87k" path="res://Assets/LoafbrrAssets/Interiors_A/Materials/Surface_Floor_A_B_Mat.tres" id="2_6251a"]
@@ -245,47 +245,42 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_mc030")
 
-[node name="Stairs_3m_A_Grp_Flipped" type="Node3D"]
+[node name="Stairs_3m_A_Grp_Flipped" type="Node3D" unique_id=55762369]
 
-[node name="Stairs_3m_A_Floor_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_A_Floor_Flipped" type="MeshInstance3D" parent="." unique_id=148361290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 1.5)
 mesh = SubResource("ArrayMesh_l3f1j")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_A_Floor_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Floor_Flipped"]
+[node name="Stairs_3m_A_Floor_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Floor_Flipped" unique_id=1950992404]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Floor_Flipped/Stairs_3m_A_Floor_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Floor_Flipped/Stairs_3m_A_Floor_Flipped" unique_id=1943481902]
 shape = SubResource("ConcavePolygonShape3D_mlpyk")
 
-[node name="Stairs_3m_A_Rail_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_A_Rail_Flipped" type="MeshInstance3D" parent="." unique_id=2116981802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.5)
 mesh = SubResource("ArrayMesh_x18le")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_A_Rail_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Rail_Flipped"]
+[node name="Stairs_3m_A_Rail_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Rail_Flipped" unique_id=391136514]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Rail_Flipped/Stairs_3m_A_Rail_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Rail_Flipped/Stairs_3m_A_Rail_Flipped" unique_id=224203970]
 shape = SubResource("ConcavePolygonShape3D_0wx1l")
 
-[node name="Stairs_3m_A_Stair_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_A_Stair_Flipped" type="MeshInstance3D" parent="." unique_id=1440702063]
 mesh = SubResource("ArrayMesh_jnvlk")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_A_Stair_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Stair_Flipped"]
+[node name="Stairs_3m_A_Stair_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Stair_Flipped" unique_id=1091254839]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Stair_Flipped/Stairs_3m_A_Stair_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Stair_Flipped/Stairs_3m_A_Stair_Flipped" unique_id=1683491961]
 shape = SubResource("ConcavePolygonShape3D_1x7o8")
 
-[node name="Stairs_3m_A_Wall_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_A_Wall_Flipped" type="MeshInstance3D" parent="." unique_id=1568713156]
 mesh = SubResource("ArrayMesh_7tgjs")
-skeleton = NodePath("")
 
-[node name="Stairs_3m_A_Wall_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Wall_Flipped"]
+[node name="Stairs_3m_A_Wall_Flipped" type="StaticBody3D" parent="Stairs_3m_A_Wall_Flipped" unique_id=1749363901]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Wall_Flipped/Stairs_3m_A_Wall_Flipped"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stairs_3m_A_Wall_Flipped/Stairs_3m_A_Wall_Flipped" unique_id=1275413870]
 shape = SubResource("ConcavePolygonShape3D_88sj6")
 
-[node name="Stairs_3m_A_Wall_Trim_Flipped" type="MeshInstance3D" parent="."]
+[node name="Stairs_3m_A_Wall_Trim_Flipped" type="MeshInstance3D" parent="." unique_id=2039088287]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -1.5)
 mesh = SubResource("ArrayMesh_vjwxt")
-skeleton = NodePath("")
