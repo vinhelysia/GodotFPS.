@@ -34,7 +34,7 @@
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLean.cs" id="37_lean"]
 [ext_resource type="Texture2D" uid="uid://b5fiiscvfbsnl" path="res://Assets/UI/Icons/hunger.svg" id="38_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://vdhrlip0hf4n" path="res://Assets/UI/Icons/thirst.svg" id="39_thirst_icon"]
-[ext_resource type="Script" uid="uid://vpmwgs54qb7q" path="res://Scripts/Player/drink_action.gd" id="40_drink"]
+[ext_resource type="Script" path="res://Scripts/Player/DrinkAction.cs" id="40_drink"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLedgeClimb.cs" id="41_ledge"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLook.cs" id="42_look"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerMovement.cs" id="43_movement"]
@@ -259,10 +259,10 @@ stamina_attribute = NodePath("../StaminaAttribute")
 wieldable_container = NodePath("../Body/Neck/Head/Wieldables")
 consumable_action = NodePath("../DrinkAction")
 
-[node name="DrinkAction" type="Node" parent="." unique_id=1612641194 node_paths=PackedStringArray("camera", "interaction_component")]
+[node name="DrinkAction" type="Node" parent="." unique_id=1612641194 node_paths=PackedStringArray("Camera", "InteractionComponent")]
 script = ExtResource("40_drink")
-camera = NodePath("../Body/Neck/Head/Eyes/Camera")
-interaction_component = NodePath("../PlayerInteractionComponent")
+Camera = NodePath("../Body/Neck/Head/Eyes/Camera")
+InteractionComponent = NodePath("../PlayerInteractionComponent")
 
 [node name="GUI" type="Control" parent="." unique_id=947008994]
 layout_mode = 3
