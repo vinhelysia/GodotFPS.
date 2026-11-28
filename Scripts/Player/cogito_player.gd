@@ -67,8 +67,27 @@ var is_showing_ui : bool
 ## Lowest pitch for hardest landing sound
 @export var min_pitch = 0.7
 #Setup Dynamic Pitch & Volume for Landing Audio, used to store velocity based results
-var LandingPitch: float = 1.0
-var LandingVolume: float = 0.8
+var LandingPitch: float = 1.0:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"LandingPitch") if pm else LandingPitch
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"LandingPitch", value)
+		else:
+			LandingPitch = value
+
+var LandingVolume: float = 0.8:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"LandingVolume") if pm else LandingVolume
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"LandingVolume", value)
+		else:
+			LandingVolume = value
 
 @export_group("Movement Properties")
 @export var JUMP_VELOCITY : float= 4.5
@@ -150,10 +169,39 @@ const SPEED_CLAMP_AFTER_JUMP_COEFFICIENT : float = 0.3
 var STEP_HEIGHT_IN_AIR_DEFAULT : Vector3 = STEP_HEIGHT_DEFAULT
 var is_enabled_stair_stepping_in_air : bool = true
 var step_check_height : Vector3 = STEP_HEIGHT_DEFAULT / STEP_CHECK_COUNT
-var gravity_vec : Vector3 = Vector3.ZERO
+var gravity_vec : Vector3 = Vector3.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"GravityVec") if pm else gravity_vec
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"GravityVec", value)
+		else:
+			gravity_vec = value
+
 var head_offset : Vector3 = Vector3.ZERO
-var is_jumping : bool = false
-var is_in_air : bool = false
+var is_jumping : bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsJumping") if pm else is_jumping
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsJumping", value)
+		else:
+			is_jumping = value
+
+var is_in_air : bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsInAir") if pm else is_in_air
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsInAir", value)
+		else:
+			is_in_air = value
 
 var joystick_h_event
 var joystick_v_event
@@ -162,25 +210,205 @@ var initial_carryable_height #DEPRECATED Used to change carryable position based
 
 var config = ConfigFile.new()
 
-var current_speed : float = 5.0
-var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-var gravity_vector = ProjectSettings.get_setting("physics/3d/default_gravity_vector")
-var main_velocity : Vector3 = Vector3.ZERO
-var direction : Vector3 = Vector3.ZERO
-var is_walking : bool = false
-var is_sprinting : bool = false
-var is_crouching : bool = false
+var current_speed : float = 5.0:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"CurrentSpeed") if pm else current_speed
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"CurrentSpeed", value)
+		else:
+			current_speed = value
+
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity"):
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"Gravity") if pm else gravity
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"Gravity", value)
+		else:
+			gravity = value
+
+var gravity_vector = ProjectSettings.get_setting("physics/3d/default_gravity_vector"):
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"GravityVector") if pm else gravity_vector
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"GravityVector", value)
+		else:
+			gravity_vector = value
+
+var main_velocity : Vector3 = Vector3.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"MainVelocity") if pm else main_velocity
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"MainVelocity", value)
+		else:
+			main_velocity = value
+
+var direction : Vector3 = Vector3.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"Direction") if pm else direction
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"Direction", value)
+		else:
+			direction = value
+
+var is_walking : bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsWalking") if pm else is_walking
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsWalking", value)
+		else:
+			is_walking = value
+
+var is_sprinting : bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsSprinting") if pm else is_sprinting
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsSprinting", value)
+		else:
+			is_sprinting = value
+
+var is_crouching : bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsCrouching") if pm else is_crouching
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsCrouching", value)
+		else:
+			is_crouching = value
+
 var is_free_looking : bool  = false
-var try_crouch : bool
-var slide_vector : Vector2 = Vector2.ZERO
-var wiggle_vector : Vector2 = Vector2.ZERO
-var wiggle_index : float = 0.0
-var wiggle_current_intensity : float = 0.0
-var can_play_footstep : bool = true
-var bunny_hop_speed : float = SPRINTING_SPEED
-var last_velocity : Vector3= Vector3.ZERO
-var is_free_falling: bool = false
-var _bunny_hop_airborne: bool = false
+var try_crouch : bool:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"TryCrouch") if pm else try_crouch
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"TryCrouch", value)
+		else:
+			try_crouch = value
+
+var slide_vector : Vector2 = Vector2.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"SlideVector") if pm else slide_vector
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"SlideVector", value)
+		else:
+			slide_vector = value
+
+var wiggle_vector : Vector2 = Vector2.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"WiggleVector") if pm else wiggle_vector
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"WiggleVector", value)
+		else:
+			wiggle_vector = value
+
+var wiggle_index : float = 0.0:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"WiggleIndex") if pm else wiggle_index
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"WiggleIndex", value)
+		else:
+			wiggle_index = value
+
+var wiggle_current_intensity : float = 0.0:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"WiggleCurrentIntensity") if pm else wiggle_current_intensity
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"WiggleCurrentIntensity", value)
+		else:
+			wiggle_current_intensity = value
+
+var can_play_footstep : bool = true:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"CanPlayFootstep") if pm else can_play_footstep
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"CanPlayFootstep", value)
+		else:
+			can_play_footstep = value
+
+var bunny_hop_speed : float = SPRINTING_SPEED:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"BunnyHopSpeed") if pm else bunny_hop_speed
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"BunnyHopSpeed", value)
+		else:
+			bunny_hop_speed = value
+
+var last_velocity : Vector3= Vector3.ZERO:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"LastVelocity") if pm else last_velocity
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"LastVelocity", value)
+		else:
+			last_velocity = value
+
+var is_free_falling: bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"IsFreeFalling") if pm else is_free_falling
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"IsFreeFalling", value)
+		else:
+			is_free_falling = value
+
+var _bunny_hop_airborne: bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"BunnyHopAirborne") if pm else _bunny_hop_airborne
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"BunnyHopAirborne", value)
+		else:
+			_bunny_hop_airborne = value
+
 var is_movement_paused : bool = false
 var is_dead : bool = false
 var slide_audio_player : AudioStreamPlayer3D
@@ -191,6 +419,7 @@ var radius : float
 # Node caching
 @onready var ledge_climb := get_node_or_null("PlayerLedgeClimb")
 @onready var player_look: Node = $PlayerLook
+@onready var player_movement: Node = $PlayerMovement
 @onready var player_interaction_component: PlayerInteractionComponent = $PlayerInteractionComponent
 @onready var body: Node3D = $Body
 @onready var neck: Node3D = $Body/Neck
@@ -470,7 +699,17 @@ func is_ledge_climbing() -> bool:
 	return ledge_climb != null and ledge_climb.call(&"IsActive")
 
 
+func _get_player_movement() -> Node:
+	if player_movement != null:
+		return player_movement
+	player_movement = get_node_or_null("PlayerMovement")
+	return player_movement
+
+
 func _is_landing_roll_active() -> bool:
+	var pm := _get_player_movement()
+	if pm != null:
+		return pm.call(&"IsLandingRollActive")
 	return animationPlayer.is_playing() and animationPlayer.current_animation == &"roll"
 
 
@@ -767,8 +1006,27 @@ func _process_on_ladder(_delta):
 	if is_on_floor() and not ladder_on_cooldown:
 		on_ladder = false
 
-var jumped_from_slide = false
-var was_in_air = false
+var jumped_from_slide: bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"JumpedFromSlide") if pm else jumped_from_slide
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"JumpedFromSlide", value)
+		else:
+			jumped_from_slide = value
+
+var was_in_air: bool = false:
+	get:
+		var pm := _get_player_movement()
+		return pm.get(&"WasInAir") if pm else was_in_air
+	set(value):
+		var pm := _get_player_movement()
+		if pm:
+			pm.set(&"WasInAir", value)
+		else:
+			was_in_air = value
 
 
 ##Sittables Process
@@ -794,9 +1052,9 @@ func _process_on_sittable(delta):
 
 
 func _physics_process(delta):
+	var pm := _get_player_movement()
 	if is_sitting:
-		is_free_falling = false
-		_bunny_hop_airborne = false
+		pm.call(&"ClearAirborneTraversalState")
 		if ledge_climb != null:
 			ledge_climb.call(&"Cancel")
 		_process_on_sittable(delta)
@@ -808,14 +1066,13 @@ func _physics_process(delta):
 	_update_landing_contact()
 
 	if on_ladder:
-		is_free_falling = false
-		_bunny_hop_airborne = false
+		pm.call(&"ClearAirborneTraversalState")
 		if ledge_climb != null:
 			ledge_climb.call(&"Cancel")
 		_process_on_ladder(delta)
 		return
 
-	is_free_falling = not is_on_floor() and main_velocity.y <= -free_fall_speed
+	pm.call(&"UpdateFreeFallState")
 	if _advance_ledge_climb(delta):
 		return
 	if is_on_floor():
@@ -872,14 +1129,7 @@ func _advance_ledge_climb(delta: float) -> bool:
 			return false
 		if stamina_attribute:
 			decrease_attribute("stamina", stamina_attribute.jump_exhaustion)
-		sliding_timer.stop()
-		jump_timer.start()
-		_bunny_hop_airborne = false
-		bunny_hop_speed = SPRINTING_SPEED
-		direction = Vector3.ZERO
-		main_velocity = Vector3.ZERO
-		velocity = Vector3.ZERO
-		gravity_vec = Vector3.ZERO
+		_get_player_movement().call(&"ResetForMantle")
 		if is_instance_valid(player_interaction_component.equipped_wieldable_node):
 			player_interaction_component.attempt_action_primary(true)
 			player_interaction_component.attempt_action_secondary(true)
@@ -889,219 +1139,28 @@ func _advance_ledge_climb(delta: float) -> bool:
 
 
 func _update_stance_and_speed(delta, input_dir) -> void:
-	
-	var crouched_jump = false
-	if is_on_floor():
-		# reset our slide-jump state
-		jumped_from_slide = false
-	else:
-		# if we're jumping from a pure crouch (no slide), then we want to lock our crouch state
-		crouched_jump = is_crouching and not jumped_from_slide
-	
-	
-	# CROUCH HANDLING dependant on toggle_crouch
-	if !is_movement_paused:
-		if TOGGLE_CROUCH and Input.is_action_just_pressed("crouch"):
-			try_crouch = !try_crouch
-		elif !TOGGLE_CROUCH:
-			try_crouch = Input.is_action_pressed("crouch")
-	
-	
-	if crouched_jump or (not jumped_from_slide and is_on_floor() and try_crouch or crouch_raycast.is_colliding()):
-		# should we be sliding?
-		if is_sprinting and input_dir != Vector2.ZERO and is_on_floor():
-			sliding_timer.start()
-			slide_vector = input_dir
-		elif !Input.is_action_pressed("sprint"):
-			sliding_timer.stop()
-		
-		# are we sliding or slide-jumping? if so, don't adjust our speed
-		if not jumped_from_slide and sliding_timer.is_stopped():
-			current_speed = lerp(current_speed, CROUCHING_SPEED, delta * LERP_SPEED)
-		
-		head.position.y = lerp(head.position.y, CROUCHING_DEPTH, delta * LERP_SPEED)
-		standing_collision_shape.disabled = true
-		crouching_collision_shape.disabled = false
-		wiggle_current_intensity = WIGGLE_ON_CROUCHING_INTENSITY
-		wiggle_index += WIGGLE_ON_CROUCHING_SPEED * delta
-		is_walking = false
-		is_sprinting = false
-		is_crouching = true
-	else:
-		if !is_showing_ui or !is_movement_paused:
-			#CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "567: Standing up...")
-			head.position.y = lerp(head.position.y, 0.0, delta * LERP_SPEED)
-			if head.position.y < CROUCHING_DEPTH/4:
-				# still transitioning from state
-				crouching_collision_shape.disabled = false
-				standing_collision_shape.disabled = true
-			else:
-				standing_collision_shape.disabled = false
-				crouching_collision_shape.disabled = true
-			sliding_timer.stop()
-		# Prevent sprinting if player is out of stamina.
-		if Input.is_action_pressed("sprint") and stamina_attribute and stamina_attribute.value_current > 0:
-			if !Input.is_action_pressed("jump") and CAN_BUNNYHOP:
-				bunny_hop_speed = SPRINTING_SPEED
-				current_speed = lerp(current_speed, bunny_hop_speed, delta * LERP_SPEED)
-			elif !Input.is_action_pressed("jump") and !CAN_BUNNYHOP:
-				current_speed = lerp(current_speed, SPRINTING_SPEED, delta * LERP_SPEED)
-			wiggle_current_intensity = WIGGLE_ON_SPRINTING_INTENSITY * HEADBOBBLE
-			wiggle_index += WIGGLE_ON_SPRINTING_SPEED * delta
-			is_walking = false
-			if is_on_floor():
-				is_sprinting = true
-			if is_crouching:
-				is_crouching = false
-				try_crouch = false
-		elif Input.is_action_pressed("sprint") and !stamina_attribute:	
-			if !Input.is_action_pressed("jump") and CAN_BUNNYHOP:
-				bunny_hop_speed = SPRINTING_SPEED
-				current_speed = lerp(current_speed, bunny_hop_speed, delta * LERP_SPEED)
-			elif !Input.is_action_pressed("jump") and !CAN_BUNNYHOP:
-				current_speed = lerp(current_speed, SPRINTING_SPEED, delta * LERP_SPEED)
-			wiggle_current_intensity = WIGGLE_ON_SPRINTING_INTENSITY * HEADBOBBLE
-			wiggle_index += WIGGLE_ON_SPRINTING_SPEED * delta
-			is_walking = false
-			is_sprinting = true
-			if is_crouching:
-				is_crouching = false
-				try_crouch = false
-		else:
-			# STANDING UP HANDLING
-			if !is_showing_ui or !is_movement_paused:
-				CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "606 standing up...")
-				current_speed = lerp(current_speed, WALKING_SPEED, delta * LERP_SPEED)
-				wiggle_current_intensity = WIGGLE_ON_WALKING_INTENSITY * HEADBOBBLE
-				wiggle_index += WIGGLE_ON_WALKING_SPEED * delta
-				is_walking = true
-				is_sprinting = false
-				if is_crouching:
-					is_crouching = false
-					try_crouch = false
+	_get_player_movement().call(&"UpdateStanceAndSpeed", delta, input_dir)
 
 
 ## Ground flags and vertical gravity are established before headbob and jump input.
 func _update_grounded_gravity(delta) -> void:
-	### STAIR HANDLING, jumping and gravity
-	if is_on_floor():
-		is_jumping = false
-		is_in_air = false
-		main_velocity.y = 0
-		gravity_vec = Vector3.ZERO
-	else:
-		is_in_air = true
-		gravity_vec = gravity_vector * gravity * delta
-	###
+	_get_player_movement().call(&"UpdateGroundedGravity", delta)
 
 
 func _update_headbob(delta, input_dir) -> void:
-	if _is_landing_roll_active() or not is_on_floor():
-		return
-	if sliding_timer.is_stopped() and input_dir != Vector2.ZERO:
-		wiggle_vector.y = sin(wiggle_index)
-		wiggle_vector.x = sin(wiggle_index / 2) + 0.5
-		var firearm := player_interaction_component.equipped_wieldable_node as CogitoFirearm
-		var bob_intensity := wiggle_current_intensity
-		if firearm != null and firearm.is_ads_active():
-			bob_intensity *= ads_headbob_multiplier
-		eyes.position.y = lerp(
-			eyes.position.y,
-			wiggle_vector.y * (bob_intensity / 2.0),
-			delta * LERP_SPEED
-		)
-		eyes.position.x = lerp(
-			eyes.position.x,
-			wiggle_vector.x * bob_intensity,
-			delta * LERP_SPEED
-		)
-	else:
-		if !is_movement_paused or !is_showing_ui:
-			#CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "668 Standing up...")
-			eyes.position.y = lerp(eyes.position.y, 0.0, delta * LERP_SPEED)
-			eyes.position.x = lerp(eyes.position.x, 0.0, delta * LERP_SPEED)
+	var firearm := player_interaction_component.equipped_wieldable_node as CogitoFirearm
+	var is_ads_active := firearm != null and firearm.is_ads_active()
+	_get_player_movement().call(&"UpdateHeadbob", delta, input_dir, is_ads_active)
 
 
 ## Keep jump eligibility, stamina, slide impulse and platform carry exactly as before.
 func _handle_jump_input() -> void:
-	if Input.is_action_pressed("jump") and !is_movement_paused and is_on_floor() and jump_timer.is_stopped() and not _is_landing_roll_active():
-		jump_timer.start() # prevent spam
-		is_jumping = true
-		is_in_air = false
-		var doesnt_need_stamina = not stamina_attribute or stamina_attribute.value_current >= stamina_attribute.jump_exhaustion
-		var crouch_jump = not is_crouching or CAN_CROUCH_JUMP
-		
-		var jump_vel = CROUCH_JUMP_VELOCITY if is_crouching else JUMP_VELOCITY
-		
-		if doesnt_need_stamina and crouch_jump:
-			# If Stamina Component is used, this checks if there's enough stamina to jump and denies it if not.
-			if stamina_attribute:
-				decrease_attribute("stamina",stamina_attribute.jump_exhaustion)
-			
-			animationPlayer.play("jump")
-			Audio.play_sound(jump_sound)
-			if !sliding_timer.is_stopped():
-				# if we're doing a slide jump, use our standard JUMP_VELOCITY
-				main_velocity.y = JUMP_VELOCITY * SLIDE_JUMP_MOD
-				jumped_from_slide = true
-				sliding_timer.stop()
-			else:
-				main_velocity.y = jump_vel
-			
-			if platform_on_leave != PLATFORM_ON_LEAVE_DO_NOTHING:
-				var platform_velocity = get_platform_velocity()
-				# TODO: Make PLATFORM_ON_LEAVE_ADD_VELOCITY work... somehow. 
-				# Velocity X and Z gets overridden later, so you immediately lose the velocity
-				if PLATFORM_ON_LEAVE_ADD_UPWARD_VELOCITY:
-					platform_velocity.x = 0
-					platform_velocity.z = 0
-				main_velocity += platform_velocity
-			
-			if is_sprinting and CAN_BUNNYHOP:
-				_bunny_hop_airborne = true
-				bunny_hop_speed = minf(bunny_hop_speed + BUNNY_HOP_ACCELERATION, MAX_SPEED)
-
-
-			#elif is_sprinting and !CAN_BUNNYHOP: # BUG: Since SPRINTING_SPEED is not altered if we can't bunnyhop, no need to adjust it back
-				#SPRINTING_SPEED += SPRINTING_SPEED # NOTE: If we want to set a JumpAccel, we can do so in a similar way as the bunny_hop_speed is being handled
-			
-			if is_crouching:
-				#temporarily switch colliders to process jump correctly
-				standing_collision_shape.disabled = false
-				crouching_collision_shape.disabled = true
-		elif not doesnt_need_stamina:
-			CogitoGlobals.debug_log(is_logging, "cogito_player.gd","Not enough stamina to jump.")
+	_get_player_movement().call(&"HandleJumpInput")
 
 
 ## Direction smoothing and speed clamp precede the second last_velocity snapshot.
 func _update_horizontal_velocity(delta, input_dir) -> void:
-	if sliding_timer.is_stopped():
-		if is_on_floor():
-			direction = lerp(
-				direction,
-				(body.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),
-				delta * LERP_SPEED
-			)
-		elif input_dir != Vector2.ZERO:
-			direction = lerp(
-				direction,
-				(body.global_transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(),
-				delta * AIR_LERP_SPEED
-			)
-	else:
-		direction = (body.global_transform.basis * Vector3(slide_vector.x, 0.0, slide_vector.y)).normalized()
-		current_speed = (sliding_timer.time_left / sliding_timer.wait_time + 0.5) * SLIDING_SPEED
-	
-	if _bunny_hop_airborne and is_sprinting and sliding_timer.is_stopped():
-		current_speed = maxf(current_speed, bunny_hop_speed)
-	current_speed = clampf(current_speed, minf(MIN_SPEED, MAX_SPEED), MAX_SPEED)
-	
-	if direction:
-		main_velocity.x = direction.x * current_speed
-		main_velocity.z = direction.z * current_speed
-	else:
-		main_velocity.x = move_toward(main_velocity.x, 0, current_speed)
-		main_velocity.z = move_toward(main_velocity.z, 0, current_speed)
+	_get_player_movement().call(&"UpdateHorizontalVelocity", delta, input_dir)
 
 
 ## StepResult and is_step stay local across the one move_and_slide and post-move adjustments.
@@ -1141,29 +1200,7 @@ func _move_with_stair_step(delta) -> void:
 
 ## Landing runs after the first last_velocity snapshot and before the ladder early exit.
 func _update_landing_contact() -> void:
-	# Check if the player is on the ground
-	if is_on_floor():
-		# Only trigger landing sound if the player was airborne and the velocity exceeds the threshold
-		if was_in_air and last_velocity.y < landing_threshold:
-			# Calculate the volume and pitch based on the landing velocity
-			var velocity_ratio = clamp((last_velocity.y - min_landing_velocity) / (max_landing_velocity - min_landing_velocity), 0.0, 1.0)
-			# Set the volume and pitch of the landing sound
-			LandingVolume = lerp(min_volume_db, max_volume_db, velocity_ratio)
-			LandingPitch = lerp(max_pitch, min_pitch, velocity_ratio)
-			# Play the landing sound
-			footstep_player._play_interaction("landing")
-		# Damage belongs to the airborne -> grounded transition, independent of
-		# movement/headbob and applied only once before airborne state is cleared.
-		if was_in_air and not on_ladder and fall_damage > 0 and last_velocity.y <= fall_damage_threshold:
-			decrease_attribute("health", fall_damage)
-		if was_in_air and not on_ladder and not is_dead:
-			if last_velocity.y <= -roll_impact_speed and not disable_roll_anim and not is_crouching and not is_showing_ui:
-				animationPlayer.play(&"roll")
-			elif last_velocity.y <= -5.0:
-				animationPlayer.play(&"landing")
-		was_in_air = false  # Reset airborne state
-	else:
-		was_in_air = true  # Set airborne state
+	_get_player_movement().call(&"UpdateLandingContact")
 
 
 ## Preserve input polling and head/neck writes before stance handling.
@@ -1188,43 +1225,12 @@ func _update_free_look(delta) -> void:
 
 ## Push only collisions reported by the existing move_and_slide call.
 func _push_colliding_rigid_bodies() -> void:
-	# Pushing RigidBody3Ds
-	for col_idx in get_slide_collision_count():
-		var col := get_slide_collision(col_idx)
-		if col.get_collider() is RigidBody3D:
-			col.get_collider().apply_central_impulse(-col.get_normal() * PLAYER_PUSH_FORCE)
+	_get_player_movement().call(&"PushCollidingRigidBodies")
 
 
 ## Audio follows collision push, using the original floor/motion gates.
 func _update_movement_footsteps() -> void:
-	# FOOTSTEP SOUNDS SYSTEM = CHECK IF ON GROUND AND MOVING
-	if is_on_floor() and main_velocity.length() >= 0.2:
-		if not sliding_timer.is_stopped():
-			if !slide_audio_player.playing:
-				slide_audio_player.play()
-
-		else:
-			if slide_audio_player:
-				slide_audio_player.stop()
-			
-			_process_local_footsteps()
-				
-	elif slide_audio_player:
-		slide_audio_player.stop()
-
-
-func _process_local_footsteps() -> void:
-	if can_play_footstep && wiggle_vector.y > 0.9:
-		if is_walking:
-			footstep_player.volume_db = walk_volume_db
-		elif is_crouching:
-			footstep_player.volume_db = crouch_volume_db
-		elif is_sprinting:
-			footstep_player.volume_db = sprint_volume_db
-		footstep_player._play_interaction("footstep")
-		can_play_footstep = false
-	if !can_play_footstep && wiggle_vector.y < 0.9:
-		can_play_footstep = true
+	_get_player_movement().call(&"UpdateMovementFootsteps", slide_audio_player)
 
 
 func step_check(delta: float, is_jumping_: bool, step_result: StepResult):
@@ -1356,21 +1362,11 @@ func _on_sliding_timer_timeout():
 
 
 func apply_external_force(force_vector: Vector3):
-	if force_vector and force_vector.length() > 0:
-		CogitoGlobals.debug_log(is_logging, "cogito_player.gd", "Applying external force " + str(force_vector))
-		velocity += force_vector
-		move_and_slide()
+	_get_player_movement().call(&"ApplyExternalForce", force_vector)
 
 
 func override_gravity(_external_gravity_force : float, _external_gravity_vector: Vector3):
-	CogitoGlobals.debug_log(true, "cogito_player.gd", "override gravity with " + str(_external_gravity_force) + ", " + str(_external_gravity_vector))
-	gravity = _external_gravity_force
-	gravity_vector = _external_gravity_vector
-	
-#	Forcing a move and slide with new gravity
-	gravity_vec = gravity_vector * gravity
-	velocity += gravity_vec
-	move_and_slide()
+	_get_player_movement().call(&"OverrideGravity", _external_gravity_force, _external_gravity_vector)
 
 
 func _calculate_player_radius():

@@ -37,6 +37,7 @@
 [ext_resource type="Script" uid="uid://vpmwgs54qb7q" path="res://Scripts/Player/drink_action.gd" id="40_drink"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLedgeClimb.cs" id="41_ledge"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLook.cs" id="42_look"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerMovement.cs" id="43_movement"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -214,6 +215,19 @@ BodyNode = NodePath("../Body")
 NeckNode = NodePath("../Body/Neck")
 HeadNode = NodePath("../Body/Neck/Head")
 EyesNode = NodePath("../Body/Neck/Head/Eyes")
+
+[node name="PlayerMovement" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "HeadNode", "EyesNode", "AnimationPlayerNode", "StandingCollisionShape", "CrouchingCollisionShape", "CrouchRayCast", "SlidingTimer", "JumpTimer", "FootstepPlayer")]
+script = ExtResource("43_movement")
+BodyNode = NodePath("../Body")
+HeadNode = NodePath("../Body/Neck/Head")
+EyesNode = NodePath("../Body/Neck/Head/Eyes")
+AnimationPlayerNode = NodePath("../Body/Neck/Head/Eyes/AnimationPlayer")
+StandingCollisionShape = NodePath("../StandingCollisionShape")
+CrouchingCollisionShape = NodePath("../CrouchingCollisionShape")
+CrouchRayCast = NodePath("../CrouchRayCast")
+SlidingTimer = NodePath("../SlidingTimer")
+JumpTimer = NodePath("../JumpCooldownTimer")
+FootstepPlayer = NodePath("../FootstepPlayer")
 
 [node name="PlayerInteractionComponent" parent="." unique_id=1376914453 node_paths=PackedStringArray("interaction_raycast", "carryable_position", "stamina_attribute", "wieldable_container", "consumable_action") instance=ExtResource("20_4f25o")]
 interaction_raycast = NodePath("../Body/Neck/Head/Eyes/Camera/InteractionRaycast")
