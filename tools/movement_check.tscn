@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://d2narqgxku18m"]
-
-[ext_resource type="Script" uid="uid://uwpeys7rma27" path="res://tools/movement_check.gd" id="1"]
-
-[node name="MovementCheck" type="Node3D" unique_id=935258366]
-script = ExtResource("1")

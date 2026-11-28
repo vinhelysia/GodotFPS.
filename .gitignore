@@ -16,7 +16,6 @@ AGENTS.md
 GROK.md
 AI_CONTEXT.md
 addons/godot_mcp/
-tools/gen_codebase_map.sh
 
 # Godot re-creates these whenever it holds the LimboAI DLL open
 addons/limboai/bin/~*
@@ -34,9 +33,9 @@ Scripts/Weapons/Helpers/snap_trace_collector.gd*
 /exports/
 /rust/target/
 
-# Local debug arena and runner
+# Local development tools, fixtures, and debug arenas
 /test_arena/
-/tools/run_regressions.py
+/tools/
 
 # Markdown documentation anywhere in this game-source repository
 *.[mM][dD]

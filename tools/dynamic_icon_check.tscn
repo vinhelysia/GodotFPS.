@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://bnhc0m3tfdnr4"]
-
-[ext_resource type="Script" uid="uid://coh7bpxi0uuyg" path="res://tools/dynamic_icon_check.gd" id="1_4jpsk"]
-
-[node name="DynamicIconCheck" type="Node" unique_id=232642182]
-script = ExtResource("1_4jpsk")
