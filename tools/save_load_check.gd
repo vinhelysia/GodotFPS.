@@ -1,7 +1,7 @@
 extends Node
 
 const HUB := "res://Scene/Hideout/stash_hub.tscn"
-const TOWN := "res://Scene/Town.tscn"
+const RAID_FIXTURE := "res://tools/save_load_raid_fixture.tscn"
 const LOADING_SCREEN := "res://Scene/SceneManagement/LoadingScene.tscn"
 const MISSING_HUB := "res://tools/__save_load_check_missing_hub__.tscn"
 const SLOT := "Roundtrip"
@@ -143,6 +143,7 @@ func _check_rejected_saves(player: CogitoPlayer, weapon_slot: InventorySlotPD) -
 
 
 func _exercise_raid(hub) -> void:
+	hub.raid_scene_path = RAID_FIXTURE
 	var connector: String = hub.raid_connector
 	var saved_path: String = _manager.player_state_path(SLOT)
 	var saved_hash := FileAccess.get_sha256(saved_path)
@@ -163,11 +164,11 @@ func _exercise_raid(hub) -> void:
 	_check(departure != null and departure.slot == SLOT and departure.player_state != null
 		and departure.player_state.player_current_scene_path == HUB
 		and departure.display_name == hub.raid_display_name and departure.deployment_seconds == 0.0,
-		"Hub hands Town the prepared snapshot and deployment settings")
+		"Hub hands the raid the prepared snapshot and deployment settings")
 	var prepared_hub_hash := FileAccess.get_sha256(_manager.scene_state_path(SLOT, hub_name))
-	if not _check(await _wait_for(_raid_is_ready), "Deploy Hub to live Town raid"):
+	if not _check(await _wait_for(_raid_is_ready), "Deploy Hub to the live raid fixture"):
 		return
-	_check(_manager.raid_departure == null, "Town clears the handoff after committing the fallback")
+	_check(_manager.raid_departure == null, "Raid clears the handoff after committing the fallback")
 	var raid = get_tree().current_scene
 	_check_carried_gear(_manager._current_player_node)
 	_check(not raid.commit_save(SLOT), "Deployed raid blocks manual commit")
@@ -177,7 +178,7 @@ func _exercise_raid(hub) -> void:
 	_check(not prepared_hub_hash.is_empty()
 		and FileAccess.get_sha256(_manager.scene_state_path(SLOT, hub_name)) == prepared_hub_hash,
 		"Abandon fallback leaves the published Hub scene and stash intact")
-	if not _check(await _fail_hub_transition(raid.extract), "Failed extract load leaves the live Town scene in place"):
+	if not _check(await _fail_hub_transition(raid.extract), "Failed extract load leaves the live raid in place"):
 		return
 	_check(raid.active_raid and raid.process_mode == Node.PROCESS_MODE_INHERIT
 		and _manager.raid_return == null and _manager.fade_panel.modulate.a == 0.0,
@@ -188,6 +189,7 @@ func _exercise_raid(hub) -> void:
 	_check_carried_gear(_manager._current_player_node)
 	_check(_stash_quantity(hub) == 2, "Extraction preserves stash")
 	hub._close_result()
+	hub.raid_scene_path = RAID_FIXTURE
 	hub.deployment_seconds = 0.0
 	hub.start_raid()
 	if not _check(await _wait_for(_raid_is_ready), "Redeploy after extraction"):
@@ -195,13 +197,13 @@ func _exercise_raid(hub) -> void:
 	raid = get_tree().current_scene
 	var player := _manager._current_player_node as CogitoPlayer
 	if not _check(await _fail_hub_transition(func(): player.player_attributes["health"].subtract(10000.0)),
-		"Failed death load leaves Town in place"):
+		"Failed death load leaves the raid in place"):
 		return
 	var outcome := _manager.raid_return
 	var error_panel = raid.return_error
 	if not _check(raid.process_mode == Node.PROCESS_MODE_DISABLED and is_instance_valid(error_panel)
 		and error_panel.visible and outcome != null and not outcome.extracted and outcome.slot == SLOT,
-		"Failed death keeps Town frozen and exposes Retry for the staged outcome"):
+		"Failed death keeps the raid frozen and exposes Retry for the staged outcome"):
 		return
 	var staged_path: String = _manager.player_state_path("temp")
 	var staged_hash := FileAccess.get_sha256(staged_path)
@@ -222,7 +224,7 @@ func _fail_hub_transition(finish: Callable) -> bool:
 	get_tree().node_added.connect(_break_next_hub_load)
 	finish.call()
 	var failed := await _wait_for(func():
-		return (_in_scene(TOWN) and not get_tree().node_added.is_connected(_break_next_hub_load)
+		return (_in_scene(RAID_FIXTURE) and not get_tree().node_added.is_connected(_break_next_hub_load)
 			and not get_tree().current_scene.ending_raid))
 	if get_tree().node_added.is_connected(_break_next_hub_load):
 		get_tree().node_added.disconnect(_break_next_hub_load)
@@ -232,7 +234,7 @@ func _fail_hub_transition(finish: Callable) -> bool:
 func _break_next_hub_load(node: Node) -> void:
 	if node.scene_file_path == LOADING_SCREEN and node.get("next_scene_path") == HUB:
 		get_tree().node_added.disconnect(_break_next_hub_load)
-		# Fail after Town has staged the outcome and the real loader enters the tree.
+		# Fail after the raid has staged the outcome and the real loader enters the tree.
 		node.set("next_scene_path", MISSING_HUB)
 
 
@@ -299,7 +301,7 @@ func _in_scene(path: String) -> bool:
 
 
 func _raid_is_ready() -> bool:
-	return _in_scene(TOWN) and get_tree().current_scene.active_raid and not get_tree().current_scene.deploying
+	return _in_scene(RAID_FIXTURE) and get_tree().current_scene.active_raid and not get_tree().current_scene.deploying
 
 
 func _hub_returned() -> bool:

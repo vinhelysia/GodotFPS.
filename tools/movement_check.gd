@@ -206,7 +206,6 @@ func _reset(pos: Vector3) -> void:
 	player.is_crouching = false
 	player.is_sprinting = false
 	player.jumped_from_slide = false
-	player.stand_after_roll = false
 	player.sliding_timer.stop()
 	player.current_speed = player.WALKING_SPEED
 	await _ticks(8)
