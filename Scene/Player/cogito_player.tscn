@@ -38,6 +38,9 @@
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLedgeClimb.cs" id="41_ledge"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLook.cs" id="42_look"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerMovement.cs" id="43_movement"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerStairStep.cs" id="44_stairs"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLadder.cs" id="45_ladder"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerSeat.cs" id="46_seat"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -228,6 +231,26 @@ CrouchRayCast = NodePath("../CrouchRayCast")
 SlidingTimer = NodePath("../SlidingTimer")
 JumpTimer = NodePath("../JumpCooldownTimer")
 FootstepPlayer = NodePath("../FootstepPlayer")
+
+[node name="PlayerStairStep" type="Node" parent="." node_paths=PackedStringArray("HeadNode", "MovementNode")]
+script = ExtResource("44_stairs")
+HeadNode = NodePath("../Body/Neck/Head")
+MovementNode = NodePath("../PlayerMovement")
+
+[node name="PlayerLadder" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "CameraNode", "LookNode", "MovementNode")]
+script = ExtResource("45_ladder")
+BodyNode = NodePath("../Body")
+CameraNode = NodePath("../Body/Neck/Head/Eyes/Camera")
+LookNode = NodePath("../PlayerLook")
+MovementNode = NodePath("../PlayerMovement")
+
+[node name="PlayerSeat" type="Node" parent="." node_paths=PackedStringArray("NeckNode", "StandingCollisionShape", "CrouchingCollisionShape", "NavigationAgent", "LookNode")]
+script = ExtResource("46_seat")
+NeckNode = NodePath("../Body/Neck")
+StandingCollisionShape = NodePath("../StandingCollisionShape")
+CrouchingCollisionShape = NodePath("../CrouchingCollisionShape")
+NavigationAgent = NodePath("../NavigationAgent3D")
+LookNode = NodePath("../PlayerLook")
 
 [node name="PlayerInteractionComponent" parent="." unique_id=1376914453 node_paths=PackedStringArray("interaction_raycast", "carryable_position", "stamina_attribute", "wieldable_container", "consumable_action") instance=ExtResource("20_4f25o")]
 interaction_raycast = NodePath("../Body/Neck/Head/Eyes/Camera/InteractionRaycast")
