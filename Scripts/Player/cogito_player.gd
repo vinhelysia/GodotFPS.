@@ -190,6 +190,7 @@ var radius : float
 
 # Node caching
 @onready var ledge_climb := get_node_or_null("PlayerLedgeClimb")
+@onready var player_look: Node = $PlayerLook
 @onready var player_interaction_component: PlayerInteractionComponent = $PlayerInteractionComponent
 @onready var body: Node3D = $Body
 @onready var neck: Node3D = $Body/Neck
@@ -407,28 +408,7 @@ func _route_gameplay_input(event: InputEvent) -> void:
 	elif event.is_action_released("free_cursor") and not is_dead and not is_movement_paused:
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	if event is InputEventMouseMotion and !is_movement_paused and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var look_movement: Vector2 = Vector2(0.0,0.0)
-		
-		#If players sitting & look marker is present, use sittable look handling
-		if is_sitting and CogitoSceneManager._current_sittable_node.look_marker_node:
-			handle_sitting_look(event)
-		else:
-			if is_free_looking:
-				neck.rotate_y(deg_to_rad(-event.relative.x * MOUSE_SENS))
-				neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-120), deg_to_rad(120))
-			else:
-				body.rotate_y(deg_to_rad(-event.relative.x * MOUSE_SENS))
-				look_movement.x = -event.relative.x
-			
-			if INVERT_Y_AXIS:
-				head.rotation.x -= deg_to_rad(-event.relative.y * MOUSE_SENS)
-				look_movement.y = -event.relative.y
-			else:
-				head.rotation.x += deg_to_rad(-event.relative.y * MOUSE_SENS)
-				look_movement.y = event.relative.y
-			head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-			
-		mouse_movement.emit(look_movement)
+		_apply_mouse_look(event.relative)
 
 		
 	handle_interface_input(event)
@@ -538,47 +518,21 @@ func _on_seat_move_requested(sittable: Node):
 	_sit_down()
 
 
+func _apply_mouse_look(relative: Vector2) -> void:
+	var look_movement: Vector2 = Vector2.ZERO
+	# If players sitting & look marker is present, use sittable look handling
+	if is_sitting and CogitoSceneManager._current_sittable_node.look_marker_node:
+		var sittable = CogitoSceneManager._current_sittable_node
+		player_look.call(&"ApplySittingMouseLook", relative, sittable_look_marker, sittable_look_angle, sittable.vertical_look_angle, MOUSE_SENS, INVERT_Y_AXIS)
+	else:
+		look_movement = player_look.call(&"ApplyMouseLook", relative, is_free_looking, MOUSE_SENS, INVERT_Y_AXIS)
+	mouse_movement.emit(look_movement)
+
+
 func handle_sitting_look(event):
 	#TODO - Fix for vehicles by handling dynamic look marker, Fix for controller support
-	var neck_position = neck.global_transform.origin
-	var look_marker_position = sittable_look_marker
-	var target_direction = Vector2(look_marker_position.x - neck_position.x, look_marker_position.z - neck_position.z).normalized()
-
-	# Get the current neck forward direction
-	var neck_forward = neck.global_transform.basis.z
-	var neck_direction = Vector2(neck_forward.x, neck_forward.z).normalized()
-
-	# Angle between neck direction and look marker direction
-	var angle_to_marker = rad_to_deg(neck_direction.angle_to(target_direction))
-
-	# Apply mouse input to rotate neck
-	neck.rotate_y(deg_to_rad(-event.relative.x * MOUSE_SENS))
-
-	# Updated neck direction after rotation
-	neck_forward = neck.global_transform.basis.z
-	neck_direction = Vector2(neck_forward.x, neck_forward.z).normalized()
-
-	# New angle after rotation
-	var new_angle_to_marker = rad_to_deg(neck_direction.angle_to(target_direction))
-	new_angle_to_marker = wrapf(new_angle_to_marker, 0, 360)
-	
-	# Check if the new angle is within the limits
-	if not (new_angle_to_marker > 180-sittable_look_angle and new_angle_to_marker < (180 + sittable_look_angle)):
-		neck.rotation.y -= deg_to_rad(-event.relative.x * MOUSE_SENS)
-	
-	if INVERT_Y_AXIS:
-		head.rotate_x(-deg_to_rad(-event.relative.y * MOUSE_SENS))
-	else:
-		head.rotate_x(deg_to_rad(-event.relative.y * MOUSE_SENS))
-	
 	var sittable = CogitoSceneManager._current_sittable_node
-	
-	if sittable.physics_sittable == false:
-		#static sittables are fine to be clamped this way
-		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-sittable.vertical_look_angle), deg_to_rad(sittable.vertical_look_angle))
-	else:
-		# TODO replace with dynamic vertical look range based on look marker
-		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-sittable.vertical_look_angle), deg_to_rad(sittable.vertical_look_angle))
+	player_look.call(&"ApplySittingMouseLook", event.relative, sittable_look_marker, sittable_look_angle, sittable.vertical_look_angle, MOUSE_SENS, INVERT_Y_AXIS)
 
 
 func _sit_down():
@@ -792,18 +746,8 @@ func _process_on_ladder(_delta):
 	var jump = Input.is_action_pressed("jump")
 
 	# Processing analog stick mouselook
-	if joystick_h_event and !is_movement_paused:
-			if abs(joystick_h_event.get_axis_value()) > JOY_DEADZONE:
-				if INVERT_Y_AXIS:
-					head.rotation.x += deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS)
-				else:
-					head.rotation.x -= deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS)
-				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-
-	if joystick_v_event and !is_movement_paused:
-		if abs(joystick_v_event.get_axis_value()) > JOY_DEADZONE:
-			neck.rotate_y(deg_to_rad(-joystick_v_event.get_axis_value() * JOY_V_SENS))
-			neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-120), deg_to_rad(120))
+	if !is_movement_paused:
+		player_look.call(&"ApplyGamepadLook", joystick_h_event, joystick_v_event, JOY_DEADZONE, JOY_H_SENS, JOY_V_SENS, INVERT_Y_AXIS)
 
 	var look_vector = camera.get_camera_transform().basis
 	var looking_down = look_vector.z.dot(Vector3.UP) > 0.5
@@ -831,18 +775,8 @@ var was_in_air = false
 func _process_on_sittable(delta):
 	var sittable = CogitoSceneManager._current_sittable_node
 	# Processing analog stick mouselook  TODO Rewrite for Look angle marker support
-	if joystick_h_event and !is_movement_paused:
-			if abs(joystick_h_event.get_axis_value()) > JOY_DEADZONE:
-				if INVERT_Y_AXIS:
-					head.rotate_x(deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS))
-				else:
-					head.rotate_x(-deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS))
-				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-sittable.horizontal_look_angle), deg_to_rad(sittable.horizontal_look_angle))
-				
-	if joystick_v_event and !is_movement_paused:
-		if abs(joystick_v_event.get_axis_value()) > JOY_DEADZONE:
-			neck.rotate_y(deg_to_rad(-joystick_v_event.get_axis_value() * JOY_V_SENS))
-			neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-180), deg_to_rad(180))
+	if !is_movement_paused:
+		player_look.call(&"ApplySittingGamepadLook", joystick_h_event, joystick_v_event, JOY_DEADZONE, JOY_H_SENS, JOY_V_SENS, INVERT_Y_AXIS, sittable.horizontal_look_angle, 180.0)
 
 	#avoids instantly moving to seat before tween is finished
 	if not currently_tweening:
@@ -1235,43 +1169,21 @@ func _update_landing_contact() -> void:
 ## Preserve input polling and head/neck writes before stance handling.
 func _update_gamepad_look() -> void:
 	# Processing analog stick mouselook
-	if joystick_h_event and !is_movement_paused:
-			if abs(joystick_h_event.get_axis_value()) > JOY_DEADZONE:
-				if INVERT_Y_AXIS:
-					head.rotation.x += deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS)
-				else:
-					head.rotation.x -= deg_to_rad(joystick_h_event.get_axis_value() * JOY_H_SENS)
-				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
-				
-	if joystick_v_event and !is_movement_paused:
-		if abs(joystick_v_event.get_axis_value()) > JOY_DEADZONE:
-			neck.rotate_y(deg_to_rad(-joystick_v_event.get_axis_value() * JOY_V_SENS))
-			neck.rotation.y = clamp(neck.rotation.y, deg_to_rad(-120), deg_to_rad(120))
+	if !is_movement_paused:
+		player_look.call(&"ApplyGamepadLook", joystick_h_event, joystick_v_event, JOY_DEADZONE, JOY_H_SENS, JOY_V_SENS, INVERT_Y_AXIS)
 
 
 ## Stance has already updated slide state; preserve the existing free-look precedence.
 func _update_free_look(delta) -> void:
-	if Input.is_action_pressed("free_look") or !sliding_timer.is_stopped() and !is_movement_paused:
-		is_free_looking = true
-		if sliding_timer.is_stopped():
-			eyes.rotation.z = -deg_to_rad(
-				neck.rotation.y * FREE_LOOK_TILT_AMOUNT
-			)
-		else:
-			eyes.rotation.z = lerp(
-				eyes.rotation.z,
-				deg_to_rad(4.0), 
-				delta * LERP_SPEED
-			)
-	else:
-		is_free_looking = false
-		body.rotation.y += neck.rotation.y
-		neck.rotation.y = 0
-		eyes.rotation.z = lerp(
-			eyes.rotation.z,
-			0.0,
-			delta*LERP_SPEED
-		)
+	is_free_looking = player_look.call(
+		&"UpdateFreeLook",
+		delta,
+		Input.is_action_pressed("free_look"),
+		not sliding_timer.is_stopped(),
+		is_movement_paused,
+		FREE_LOOK_TILT_AMOUNT,
+		LERP_SPEED
+	)
 
 
 ## Push only collisions reported by the existing move_and_slide call.

@@ -31,11 +31,12 @@
 [ext_resource type="PackedScene" uid="uid://bnlt0es031dsf" path="res://Scene/Components/AutoConsumes/HealthAutoConsume.tscn" id="32_s725a"]
 [ext_resource type="PackedScene" uid="uid://txkg0abvpsj7" path="res://Scene/Components/AutoConsumes/StaminaAutoConsume.tscn" id="35_wx2rv"]
 [ext_resource type="Script" uid="uid://dw0bupxm1mn0q" path="res://Scripts/Weapons/weapon_recoil.gd" id="36_recoil"]
-[ext_resource type="Script" uid="uid://bvma48wp2tabr" path="res://Scripts/Player/player_lean.gd" id="37_lean"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLean.cs" id="37_lean"]
 [ext_resource type="Texture2D" uid="uid://b5fiiscvfbsnl" path="res://Assets/UI/Icons/hunger.svg" id="38_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://vdhrlip0hf4n" path="res://Assets/UI/Icons/thirst.svg" id="39_thirst_icon"]
 [ext_resource type="Script" uid="uid://vpmwgs54qb7q" path="res://Scripts/Player/drink_action.gd" id="40_drink"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLedgeClimb.cs" id="41_ledge"]
+[ext_resource type="Script" path="res://Scripts/Player/PlayerLook.cs" id="42_look"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -206,6 +207,13 @@ one_shot = true
 
 [node name="PlayerLean" type="Node" parent="." unique_id=1186405643]
 script = ExtResource("37_lean")
+
+[node name="PlayerLook" type="Node" parent="." node_paths=PackedStringArray("BodyNode", "NeckNode", "HeadNode", "EyesNode")]
+script = ExtResource("42_look")
+BodyNode = NodePath("../Body")
+NeckNode = NodePath("../Body/Neck")
+HeadNode = NodePath("../Body/Neck/Head")
+EyesNode = NodePath("../Body/Neck/Head/Eyes")
 
 [node name="PlayerInteractionComponent" parent="." unique_id=1376914453 node_paths=PackedStringArray("interaction_raycast", "carryable_position", "stamina_attribute", "wieldable_container", "consumable_action") instance=ExtResource("20_4f25o")]
 interaction_raycast = NodePath("../Body/Neck/Head/Eyes/Camera/InteractionRaycast")

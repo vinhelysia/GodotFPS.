@@ -78,8 +78,8 @@ func save_node_transforms(player):
 	head_lean_neutralized = false
 	# The optional project lean component owns its transient Head contribution.
 	var lean = player.get_node_or_null("PlayerLean")
-	if lean != null and lean.has_method("get_neutral_head_transform"):
-		head_transform = lean.get_neutral_head_transform()
+	if lean != null and lean.has_method(&"GetNeutralHeadTransform"):
+		head_transform = lean.call(&"GetNeutralHeadTransform")
 		head_lean_neutralized = true
 	eyes_transform = player.get_node("Body/Neck/Head/Eyes").transform
 	camera_transform = player.get_node("Body/Neck/Head/Eyes/Camera").transform
@@ -87,11 +87,11 @@ func save_node_transforms(player):
 
 func load_node_transforms(player):
 	var lean = player.get_node_or_null("PlayerLean")
-	if lean != null and lean.has_method("reset"):
-		lean.reset()
+	if lean != null and lean.has_method(&"Reset"):
+		lean.call(&"Reset")
 	var restored_head_transform := head_transform
-	if not head_lean_neutralized and lean != null and lean.has_method("get_legacy_neutral_head_transform"):
-		restored_head_transform = lean.get_legacy_neutral_head_transform(head_transform)
+	if not head_lean_neutralized and lean != null and lean.has_method(&"GetLegacyNeutralHeadTransform"):
+		restored_head_transform = lean.call(&"GetLegacyNeutralHeadTransform", head_transform)
 	player.get_node("Body").transform = body_transform
 	player.get_node("Body/Neck").transform = neck_transform
 	player.get_node("Body/Neck/Head").transform = restored_head_transform
