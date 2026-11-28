@@ -15,7 +15,7 @@ var look_vector: Vector3
 var device_id: int = -1  # Used for displaying correct input prompts depending on input device.
 
 ## Raycast3D for interaction check.
-@export var interaction_raycast: InteractionRayCast
+@export var interaction_raycast: RayCast3D
 @export var carryable_position: Node3D
 
 var interactable: # Updated via signals from InteractionRayCast
