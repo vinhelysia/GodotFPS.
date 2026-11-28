@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d0k6gridruleschk"]
+
+[ext_resource type="Script" path="res://tools/inventory_grid_rules_check.gd" id="1_rules"]
+
+[node name="InventoryGridRulesCheck" type="Node3D"]
+script = ExtResource("1_rules")
