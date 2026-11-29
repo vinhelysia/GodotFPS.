@@ -253,15 +253,28 @@ func _process(delta: float) -> void:
 	if _setup_valid:
 		if _state == WeaponState.RELOADING:
 			_advance_reload_keyframes()
-		if _shoot_motion.native_model != null:
-			_shoot_motion.native_model.advance(delta, _trigger_held)
+		var native_model := _shoot_motion.native_model
+		if native_model != null:
+			native_model.advance(delta, _trigger_held)
 			var recoil_node := _get_recoil_node()
 			if recoil_node:
-				var intended := _shoot_motion.native_model.get_camera_rotation(true)
+				var intended := native_model.get_camera_rotation(true)
 				var applied: Vector3 = recoil_node.set_native_recoil(intended)
 				if not is_equal_approx(applied.x, intended.x):
-					_shoot_motion.native_model.accept_camera_pitch(applied.x)
+					native_model.accept_camera_pitch(applied.x)
+				if not recoil_node.set_camera_shake_rotation(native_model.get_camera_shake_rotation()):
+					native_model.reset_camera_shake()
 		_shoot_motion.advance(delta)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED:
+		reset_camera_shake()
+
+
+func reset_camera_shake() -> void:
+	if _shoot_motion != null and _shoot_motion.native_model != null:
+		_shoot_motion.native_model.reset_camera_shake()
 
 
 func _physics_process(delta: float) -> void:
@@ -1398,6 +1411,7 @@ func _apply_rest_pose() -> void:
 
 
 func _reset_state() -> void:
+	reset_camera_shake()
 	_state = WeaponState.IDLE
 	_obstruction_blocked = false
 	_fire_cooldown = 0.0

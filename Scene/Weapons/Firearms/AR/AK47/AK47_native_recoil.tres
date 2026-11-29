@@ -11,4 +11,5 @@ point_count = 2
 [resource]
 resource_name = "EFT native dynamics — project AK47 calibration"
 script = ExtResource("1")
+camera_shake_gain = 0.35
 return_speed_curve = SubResource("return_curve")

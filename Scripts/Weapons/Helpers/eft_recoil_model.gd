@@ -3,6 +3,8 @@ extends RefCounted
 ## Native shot dynamics, fixed project clock and interpolated render pose.
 
 const WEAPON_AXES := Basis(Vector3.RIGHT, Vector3.BACK, Vector3.UP)
+const CAMERA_SHAKE_LIMIT_DEGREES := Vector3(0.70, 0.30, 0.25)
+const CAMERA_SHAKE_REST_THRESHOLD_SQUARED := 0.01 * 0.01
 var profile: EftRecoilProfile
 var rotation := EftRotationRecoilProcess.new()
 var position := EftRecoilProcess.new()
@@ -13,6 +15,8 @@ var _accumulator := 0.0
 var _previous_rotation := Vector3.ZERO
 var _previous_position := Vector3.ZERO
 var _previous_camera := Vector3.ZERO
+var _camera_shake: EftRecoilProcess
+var _previous_camera_shake := Vector3.ZERO
 
 
 func _init(settings: EftRecoilProfile) -> void:
@@ -61,8 +65,17 @@ func fire(is_aiming: bool, attachment_multiplier: float) -> void:
 	rotation.add_acceleration(0, direction.x * 0.15)
 	rotation.add_acceleration(2, direction.y * 0.15)
 	position.add_acceleration(1, direction.z * 0.0007)
-	camera.add_acceleration(0, direction.x * profile.camera_multipliers.x)
-	camera.add_acceleration(1, direction.y * profile.camera_multipliers.y)
+	var camera_force := Vector2(direction.x, direction.y) * profile.camera_multipliers
+	camera.add_acceleration(0, camera_force.x)
+	camera.add_acceleration(1, camera_force.y)
+	if profile.camera_shake_gain > 0.0:
+		if _camera_shake == null:
+			_camera_shake = EftRecoilProcess.new()
+			_camera_shake.return_speed = 0.24
+			_camera_shake.damping = 0.62
+		var shake_force := Vector3(-camera_force.x, camera_force.y, 0.65 * camera_force.y) * profile.camera_shake_gain
+		for axis in 3:
+			_camera_shake.add_acceleration(axis, shake_force[axis])
 
 
 func advance(delta: float, auto_firing: bool) -> void:
@@ -81,7 +94,26 @@ func advance(delta: float, auto_firing: bool) -> void:
 		position.step(step)
 		camera.step(step)
 		rotation.step(step)
+		if _camera_shake != null:
+			_advance_camera_shake(step)
 		_accumulator -= step
+
+
+func _advance_camera_shake(step: float) -> void:
+	_previous_camera_shake = _camera_shake.current
+	if not _camera_shake.needs_update and _camera_shake.current == Vector3.ZERO \
+			and _camera_shake.velocity == Vector3.ZERO:
+		return
+	_camera_shake.step(step)
+	var limits := CAMERA_SHAKE_LIMIT_DEGREES
+	_camera_shake.current = _camera_shake.current.clamp(-limits, limits)
+	for axis in 3:
+		var angle := _camera_shake.current[axis]
+		if absf(angle) >= limits[axis] and angle * _camera_shake.velocity[axis] > 0.0:
+			_camera_shake.velocity[axis] = 0.0
+	if _camera_shake.current.length_squared() < CAMERA_SHAKE_REST_THRESHOLD_SQUARED \
+			and _camera_shake.velocity.length_squared() < CAMERA_SHAKE_REST_THRESHOLD_SQUARED:
+		_camera_shake.reset()
 
 
 func get_position(interpolated: bool = false) -> Vector3:
@@ -103,6 +135,19 @@ func get_camera_rotation(interpolated: bool = false) -> Vector3:
 	return Vector3(-value.x, value.y, -value.z) * (PI / 180.0)
 
 
+func get_camera_shake_rotation(interpolated: bool = true) -> Vector3:
+	if _camera_shake == null:
+		return Vector3.ZERO
+	var current := _camera_shake.current
+	return (_previous_camera_shake.lerp(current, _render_fraction()) if interpolated else current) * (PI / 180.0)
+
+
+func reset_camera_shake() -> void:
+	if _camera_shake != null:
+		_camera_shake.reset()
+	_previous_camera_shake = Vector3.ZERO
+
+
 func accept_camera_pitch(pitch: float) -> void:
 	# Shift both samples so interpolation cannot reintroduce pitch blocked by the player.
 	var correction := -rad_to_deg(pitch - get_camera_rotation(true).x)
@@ -120,6 +165,7 @@ func reset() -> void:
 	rotation.reset()
 	position.reset()
 	camera.reset()
+	reset_camera_shake()
 	shot_count = 0
 	_accumulator = 0.0
 	_previous_rotation = Vector3.ZERO

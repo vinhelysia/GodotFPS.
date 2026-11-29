@@ -6,6 +6,7 @@
 [resource]
 resource_name = "EFT native dynamics — MP-153 12x70 calibration"
 script = ExtResource("1_script")
+camera_shake_gain = 0.35
 rotation_strength = Vector2(18, 24)
 position_strength = Vector2(12, 20)
 angle_degrees = Vector2(82, 98)

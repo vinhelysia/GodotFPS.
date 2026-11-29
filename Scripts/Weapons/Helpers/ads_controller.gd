@@ -96,7 +96,9 @@ func align_eye_position(eye_point: Marker3D, rest_rotation_degrees: Vector3, fal
 		return fallback
 	var rest_basis := Basis.from_euler(rest_rotation_degrees * (PI / 180.0), _owner.rotation_order)
 	var eye_in_weapon := _owner.to_local(eye_point.global_position)
-	var camera_in_head := head.to_local(camera.get_camera_transform().origin)
+	var recoil_node := head.get_node_or_null("CameraRecoil")
+	var view_pose: Transform3D = recoil_node.get_unshaken_camera_transform(camera) if recoil_node != null else camera.get_camera_transform()
+	var camera_in_head := head.to_local(view_pose.origin)
 	# Eyes moves with footsteps. Use its neutral translation so entering ADS mid-step cannot bake in bob.
 	var eyes := head.get_node_or_null("Eyes") as Node3D
 	if eyes != null and camera.get_parent() == eyes:

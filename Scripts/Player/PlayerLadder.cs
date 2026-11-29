@@ -25,6 +25,7 @@ public partial class PlayerLadder : Node
     public bool LadderOnCooldown { get; set; }
 
     private CogitoPlayer? _player;
+    private Node3D? _aimAnchor;
 
     public override void _Ready()
     {
@@ -42,7 +43,7 @@ public partial class PlayerLadder : Node
         if (_player is null || ladder is null || CameraNode is null)
             return;
 
-        Basis lookVector = CameraNode.GetCameraTransform().Basis;
+        Basis lookVector = _aimAnchor?.GlobalBasis.Orthonormalized() ?? CameraNode.GetCameraTransform().Basis;
         bool lookingAway = lookVector.Z.Dot(ladderDir) < 0.33f;
         bool lookingDown = lookVector.Z.Dot(Vector3.Up) > 0.5f;
         if (lookingDown || !lookingAway)
@@ -96,7 +97,7 @@ public partial class PlayerLadder : Node
                 _player.INVERT_Y_AXIS);
         }
 
-        Basis lookVector = CameraNode.GetCameraTransform().Basis;
+        Basis lookVector = _aimAnchor?.GlobalBasis.Orthonormalized() ?? CameraNode.GetCameraTransform().Basis;
         bool lookingDown = lookVector.Z.Dot(Vector3.Up) > 0.5f;
         float yDir = lookingDown ? 1.0f : -1.0f;
 
@@ -134,6 +135,7 @@ public partial class PlayerLadder : Node
 
         BodyNode ??= _player.GetNodeOrNull<Node3D>("Body");
         CameraNode ??= _player.GetNodeOrNull<Camera3D>("Body/Neck/Head/Eyes/Camera");
+        _aimAnchor ??= _player.GetNodeOrNull<Node3D>("Body/Neck/Head/Eyes/AimAnchor");
         LookNode ??= _player.GetNodeOrNull<PlayerLook>("PlayerLook");
         MovementNode ??= _player.GetNodeOrNull<PlayerMovement>("PlayerMovement");
     }

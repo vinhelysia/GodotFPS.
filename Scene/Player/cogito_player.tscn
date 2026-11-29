@@ -69,7 +69,7 @@ collision_layer = 16
 script = ExtResource("1_87we8")
 pause_menu = NodePath("GUI/Panel/AspectRatioContainer/PauseMenu")
 player_hud = NodePath("GUI/Panel/AspectRatioContainer/Player_HUD")
-item_drop_shapecast = NodePath("Body/Neck/Head/Eyes/Camera/ItemDropShapeCast")
+item_drop_shapecast = NodePath("Body/Neck/Head/Eyes/AimAnchor/ItemDropShapeCast")
 fall_damage = 10
 inventory_data = ExtResource("2_iyhv4")
 jump_sound = ExtResource("3_7ds3n")
@@ -162,14 +162,16 @@ libraries/ = ExtResource("10_tp6cj")
 
 [node name="Camera" type="Camera3D" parent="Body/Neck/Head/Eyes" unique_id=371341059]
 
-[node name="InteractionRaycast" parent="Body/Neck/Head/Eyes/Camera" unique_id=965846353 instance=ExtResource("10_2dndr")]
+[node name="AimAnchor" type="Node3D" parent="Body/Neck/Head/Eyes"]
+
+[node name="InteractionRaycast" parent="Body/Neck/Head/Eyes/AimAnchor" unique_id=965846353 instance=ExtResource("10_2dndr")]
 collision_mask = 7
 
-[node name="CarryablePosition" type="Marker3D" parent="Body/Neck/Head/Eyes/Camera" unique_id=155559737]
+[node name="CarryablePosition" type="Marker3D" parent="Body/Neck/Head/Eyes/AimAnchor" unique_id=155559737]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8)
 
-[node name="ItemDropShapeCast" type="ShapeCast3D" parent="Body/Neck/Head/Eyes/Camera" unique_id=400920349]
+[node name="ItemDropShapeCast" type="ShapeCast3D" parent="Body/Neck/Head/Eyes/AimAnchor" unique_id=400920349]
 shape = SubResource("BoxShape3D_bpb0d")
 target_position = Vector3(0, 0, -2)
 collision_mask = 3
@@ -253,8 +255,8 @@ NavigationAgent = NodePath("../NavigationAgent3D")
 LookNode = NodePath("../PlayerLook")
 
 [node name="PlayerInteractionComponent" parent="." unique_id=1376914453 node_paths=PackedStringArray("interaction_raycast", "carryable_position", "stamina_attribute", "wieldable_container", "consumable_action") instance=ExtResource("20_4f25o")]
-interaction_raycast = NodePath("../Body/Neck/Head/Eyes/Camera/InteractionRaycast")
-carryable_position = NodePath("../Body/Neck/Head/Eyes/Camera/CarryablePosition")
+interaction_raycast = NodePath("../Body/Neck/Head/Eyes/AimAnchor/InteractionRaycast")
+carryable_position = NodePath("../Body/Neck/Head/Eyes/AimAnchor/CarryablePosition")
 stamina_attribute = NodePath("../StaminaAttribute")
 wieldable_container = NodePath("../Body/Neck/Head/Wieldables")
 consumable_action = NodePath("../DrinkAction")
@@ -311,6 +313,6 @@ _player_interaction_component = NodePath("../PlayerInteractionComponent")
 
 [connection signal="mouse_movement" from="." to="Body/Neck/Head/Wieldables" method="sway"]
 [connection signal="player_state_loaded" from="." to="." method="_on_player_state_loaded"]
-[connection signal="InteractableSeen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
-[connection signal="InteractableUnseen" from="Body/Neck/Head/Eyes/Camera/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
+[connection signal="InteractableSeen" from="Body/Neck/Head/Eyes/AimAnchor/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_seen"]
+[connection signal="InteractableUnseen" from="Body/Neck/Head/Eyes/AimAnchor/InteractionRaycast" to="PlayerInteractionComponent" method="_on_interaction_raycast_interactable_unseen"]
 [connection signal="timeout" from="SlidingTimer" to="." method="_on_sliding_timer_timeout"]

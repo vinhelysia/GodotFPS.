@@ -82,7 +82,8 @@ func save_node_transforms(player):
 		head_transform = lean.call(&"GetNeutralHeadTransform")
 		head_lean_neutralized = true
 	eyes_transform = player.get_node("Body/Neck/Head/Eyes").transform
-	camera_transform = player.get_node("Body/Neck/Head/Eyes/Camera").transform
+	var recoil = player.get_node_or_null("Body/Neck/Head/CameraRecoil")
+	camera_transform = recoil.get_camera_base_transform() if recoil != null else player.get_node("Body/Neck/Head/Eyes/Camera").transform
 
 
 func load_node_transforms(player):
@@ -96,7 +97,16 @@ func load_node_transforms(player):
 	player.get_node("Body/Neck").transform = neck_transform
 	player.get_node("Body/Neck/Head").transform = restored_head_transform
 	player.get_node("Body/Neck/Head/Eyes").transform = eyes_transform
-	player.get_node("Body/Neck/Head/Eyes/Camera").transform = camera_transform
+	var recoil = player.get_node_or_null("Body/Neck/Head/CameraRecoil")
+	if recoil != null:
+		recoil.restore_camera_transform(camera_transform)
+	else:
+		player.get_node("Body/Neck/Head/Eyes/Camera").transform = camera_transform
+	var interaction = player.player_interaction_component
+	if is_instance_valid(interaction):
+		var wieldable = interaction.equipped_wieldable_node
+		if is_instance_valid(wieldable) and wieldable.has_method(&"reset_camera_shake"):
+			wieldable.reset_camera_shake()
 
 
 # Save the state of the player's collision shapes

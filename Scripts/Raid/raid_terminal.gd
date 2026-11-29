@@ -58,7 +58,7 @@ func begin_view(player: CogitoPlayer, destination_name: String) -> bool:
 		return false
 	_player = player
 	_previous_camera = previous_camera
-	_previous_camera_pose = previous_camera.get_camera_transform()
+	_previous_camera_pose = _player_view_pose()
 	_previous_fov = previous_camera.fov
 	_previous_process_mode = player.process_mode
 	_previous_mouse_mode = Input.mouse_mode
@@ -108,7 +108,13 @@ func close_view(immediate: bool = false) -> void:
 	if immediate:
 		_finish_close()
 	else:
-		_move_camera(_previous_camera_pose, _previous_fov, _finish_close)
+		var return_pose := _player_view_pose() if is_instance_valid(_previous_camera) else _previous_camera_pose
+		_move_camera(return_pose, _previous_fov, _finish_close)
+
+
+func _player_view_pose() -> Transform3D:
+	var recoil := _player.get_node_or_null("Body/Neck/Head/CameraRecoil") if is_instance_valid(_player) else null
+	return recoil.get_unshaken_camera_transform(_previous_camera) if recoil != null else _previous_camera.get_camera_transform()
 
 
 func _move_camera(target_pose: Transform3D, target_fov: float, finished: Callable) -> void:

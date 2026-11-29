@@ -6,6 +6,7 @@
 [resource]
 resource_name = "EFT native dynamics — SKS 7.62x39 calibration"
 script = ExtResource("1_script")
+camera_shake_gain = 0.35
 rotation_strength = Vector2(28, 35)
 position_strength = Vector2(26, 36)
 angle_degrees = Vector2(83, 97)

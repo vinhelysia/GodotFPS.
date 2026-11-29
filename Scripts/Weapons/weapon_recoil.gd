@@ -5,7 +5,7 @@ extends Node3D
 ## Yaw is applied on Body about world-up. Do not yaw in Head local space while
 ## leaned — local UP tilts with lean roll and spray snaps toward the lean side.
 ##
-## Trauma shake is camera-only; gameplay aim excludes this presentation offset.
+## AimAnchor holds gameplay aim. Only the rendered camera receives shake.
 
 # ── Constants ────────────────────────────────────────────────────────────────
 
@@ -72,10 +72,13 @@ var _shake_time: float = 0.0
 var _shake_noise: FastNoiseLite
 var _shake_offset: Vector3 = Vector3.ZERO
 var _shake_roll: float = 0.0
+var _camera_shake_rotation := Vector3.ZERO
 
 var _head_node: Node3D
 var _body_node: Node3D
 var _camera_node: Camera3D
+var _aim_anchor: Node3D
+var _camera_base_transform := Transform3D.IDENTITY
 
 
 static func smoothing_weight(speed: float, delta: float) -> float:
@@ -86,9 +89,17 @@ func _ready() -> void:
 	_head_node = get_parent() as Node3D
 	_body_node = _resolve_body(_head_node)
 	_camera_node = _head_node.get_node_or_null("Eyes/Camera") as Camera3D
+	_aim_anchor = _head_node.get_node_or_null("Eyes/AimAnchor") as Node3D
+	if _camera_node != null:
+		_camera_base_transform = _camera_node.transform
 	_shake_noise = FastNoiseLite.new()
 	_shake_noise.noise_type = FastNoiseLite.TYPE_PERLIN
 	_shake_noise.seed = randi()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DISABLED:
+		clear_camera_shake()
 
 
 func _resolve_body(head: Node3D) -> Node3D:
@@ -115,6 +126,9 @@ func _process(delta: float) -> void:
 			_apply_recoil_deltas(delta_rot)
 		_prev_rotation = current_rotation
 
+	if is_instance_valid(_camera_node) and not _camera_node.is_current():
+		clear_camera_shake()
+		return
 	_trauma = maxf(0.0, _trauma - shake_trauma_decay * delta)
 	_shake_time += delta
 	_apply_shake()
@@ -198,6 +212,23 @@ func add_trauma(amount: float) -> void:
 	_trauma = minf(1.0, _trauma + amount)
 
 
+## The firearm drops its pending view response when another camera takes over.
+func set_camera_shake_rotation(offset_radians: Vector3) -> bool:
+	if not is_instance_valid(_camera_node) or not _camera_node.is_current():
+		clear_camera_shake()
+		return false
+	if offset_radians.is_finite() and offset_radians != _camera_shake_rotation:
+		_camera_shake_rotation = offset_radians
+		_apply_camera_pose()
+	return true
+
+
+func clear_camera_shake() -> void:
+	_trauma = 0.0
+	_camera_shake_rotation = Vector3.ZERO
+	_apply_shake()
+
+
 func reset_recoil() -> void:
 	if is_instance_valid(_head_node):
 		_apply_recoil_deltas(-_prev_rotation)
@@ -208,50 +239,61 @@ func reset_recoil() -> void:
 	_shot_count = 0
 	_burst_drift = 0.0
 	_time_since_last_shot = 0.0
-	_trauma = 0.0
-	_apply_shake()
+	clear_camera_shake()
 
 
 ## Preserve mouse aim, head recoil, lean and headbob, excluding only our camera shake.
 func get_aim_transform(camera: Camera3D) -> Transform3D:
 	if camera != _camera_node:
 		return camera.global_transform
-	var local_pose := camera.transform
-	local_pose.origin -= _shake_offset
-	var unshaken_rotation := camera.rotation
-	unshaken_rotation.z -= deg_to_rad(_shake_roll)
-	local_pose.basis = Basis.from_euler(unshaken_rotation, camera.rotation_order).scaled_local(camera.scale)
-	return camera.get_parent_node_3d().global_transform * local_pose
+	return camera.get_parent_node_3d().global_transform * get_camera_base_transform()
+
+
+## Match Camera3D viewport offsets for ADS and transitions, with a steady camera pose.
+func get_unshaken_camera_transform(camera: Camera3D) -> Transform3D:
+	if camera != _camera_node:
+		return camera.get_camera_transform()
+	var pose := get_aim_transform(camera).orthonormalized()
+	pose.origin += pose.basis.x * camera.h_offset + pose.basis.y * camera.v_offset
+	return pose
+
+
+func get_camera_base_transform() -> Transform3D:
+	return _aim_anchor.transform if is_instance_valid(_aim_anchor) else _camera_base_transform
+
+
+func restore_camera_transform(base_transform: Transform3D) -> void:
+	_camera_base_transform = base_transform
+	if is_instance_valid(_aim_anchor):
+		_aim_anchor.transform = base_transform
+	clear_camera_shake()
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_camera_node):
-		_camera_node.position -= _shake_offset
-		_camera_node.rotation_degrees.z -= _shake_roll
+	clear_camera_shake()
 
 
 func _apply_shake() -> void:
-	var parent := _camera_node
-	if not parent:
-		return
-
-	# Subtract previous contribution, then re-add without changing the authored camera pose.
-	parent.position -= _shake_offset
-	parent.rotation_degrees.z -= _shake_roll
-
 	if _trauma <= 0.001:
 		_shake_offset = Vector3.ZERO
 		_shake_roll = 0.0
+	else:
+		var shake: float = pow(_trauma, shake_trauma_power)
+		var t: float = _shake_time * shake_noise_frequency
+		_shake_offset = Vector3(
+			_shake_noise.get_noise_2d(t, 0.0) * shake_max_offset.x * shake,
+			_shake_noise.get_noise_2d(0.0, t) * shake_max_offset.y * shake,
+			0.0
+		)
+		_shake_roll = _shake_noise.get_noise_2d(t, 100.0) * shake_max_roll_deg * shake
+	_apply_camera_pose()
+
+
+func _apply_camera_pose() -> void:
+	if not is_instance_valid(_camera_node):
 		return
-
-	var shake: float = pow(_trauma, shake_trauma_power)
-	var t: float = _shake_time * shake_noise_frequency
-	_shake_offset = Vector3(
-		_shake_noise.get_noise_2d(t, 0.0) * shake_max_offset.x * shake,
-		_shake_noise.get_noise_2d(0.0, t) * shake_max_offset.y * shake,
-		0.0
-	)
-	_shake_roll = _shake_noise.get_noise_2d(t, 100.0) * shake_max_roll_deg * shake
-
-	parent.position += _shake_offset
-	parent.rotation_degrees.z += _shake_roll
+	var angles := _camera_shake_rotation + Vector3(0.0, 0.0, deg_to_rad(_shake_roll))
+	var shake_pose := Transform3D(Basis.from_euler(angles, _camera_node.rotation_order), _shake_offset)
+	var pose := get_camera_base_transform() * shake_pose
+	if _camera_node.transform != pose:
+		_camera_node.transform = pose

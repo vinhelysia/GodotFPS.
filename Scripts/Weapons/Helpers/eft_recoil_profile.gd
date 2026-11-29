@@ -9,6 +9,8 @@ extends Resource
 @export var angle_degrees := Vector2(80.0, 100.0)
 @export_range(0.0, 2.0) var ads_multiplier: float = 0.6
 @export var camera_multipliers := Vector2(0.04, -0.04)
+## Rendered camera shake driven by the same shot as the gameplay camera recoil.
+@export_range(0.0, 1.0, 0.01) var camera_shake_gain: float = 0.0
 @export var shot_groups: Array[EftRecoilShotGroup] = []
 
 @export_group("Native process coefficients: return, damping, intensity")
@@ -41,4 +43,5 @@ func is_valid() -> bool:
 			return false
 	return is_finite(simulation_hz) and simulation_hz >= 10.0 and simulation_hz <= 240.0 \
 		and rotation_strength.is_finite() and position_strength.is_finite() and angle_degrees.is_finite() \
-		and camera_multipliers.is_finite() and stable_shot > 0 and is_finite(ads_multiplier)
+		and camera_multipliers.is_finite() and stable_shot > 0 and is_finite(ads_multiplier) \
+		and camera_shake_gain >= 0.0 and camera_shake_gain <= 1.0
