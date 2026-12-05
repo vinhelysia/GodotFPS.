@@ -1,223 +1,909 @@
-[gd_scene format=3 uid="uid://kix4qjkyem53"]
+[gd_scene format=3 uid="uid://bc3o2htupth0"]
 
 [ext_resource type="Script" uid="uid://cdpndmag5ehj6" path="res://Scripts/Raid/stash_hub_scene.gd" id="1_scene"]
+[ext_resource type="PackedScene" path="res://Scene/Hideout/Environment/hideout_bunker_layout.tscn" id="2_fgqjd"]
 [ext_resource type="PackedScene" uid="uid://kicjwmh02uwf" path="res://Scene/Player/cogito_player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://dao35smkvkodh" path="res://Scene/Graybox/stash_container.tscn" id="3_container"]
 [ext_resource type="Script" uid="uid://btnha2whsheir" path="res://Scripts/Inventory/cogito_inventory.gd" id="5_48b3i"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="6_bbwiq"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="7_c7vsp"]
 [ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="11_7hntb"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="11_vlhkj"]
 [ext_resource type="PackedScene" uid="uid://dc2iqhd5ihidp" path="res://Scene/Graybox/table.tscn" id="12_kuuxs"]
 [ext_resource type="Script" uid="uid://cmt86kjfbkdge" path="res://Scripts/Inventory/pocket_inventory.gd" id="12_ssyg2"]
+[ext_resource type="Script" uid="uid://c3revcq7cg2lr" path="res://Scripts/Hideout/hideout_medstation.gd" id="13_fhrc3"]
+[ext_resource type="Script" uid="uid://dlyp12lpy2q7k" path="res://Scripts/Hideout/hideout_staff_poser.gd" id="13_ikfdt"]
+[ext_resource type="AudioStream" uid="uid://npav2p2tk10i" path="res://Assets/SFX/Kenney/handleSmallLeather.ogg" id="14_6diwi"]
+[ext_resource type="PackedScene" uid="uid://x70cuy51ljv0" path="res://Assets/Characters/BlankTarkovBase/blank_tarkov_operator.glb" id="14_l6nho"]
 [ext_resource type="PackedScene" uid="uid://dfqbbyfh171u2" path="res://Scene/Hideout/bunker_terminal.tscn" id="14_terminal"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_light_prop.tres" id="15_igj4b"]
+[ext_resource type="Script" uid="uid://cyb776auhoxsw" path="res://Scripts/Props/cogito_vendor.gd" id="15_lbqh2"]
+[ext_resource type="PackedScene" uid="uid://8m1mwoi5qca0" path="res://Scene/Items/Pickups/pickup_emergency_injector.tscn" id="16_myboc"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_red_prop.tres" id="16_wgtqk"]
+[ext_resource type="PackedScene" uid="uid://l61jtpfxu5x5" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="17_dwwyr"]
+[ext_resource type="Script" uid="uid://c8h6pdyjknbpv" path="res://Scripts/Hideout/hideout_intel_fence.gd" id="19_3gn3k"]
+[ext_resource type="PackedScene" path="res://Scene/Items/Pickups/pickup_lockpick.tscn" id="19_fhrc3"]
+[ext_resource type="PackedScene" uid="uid://0lrnchk2da5j" path="res://Scene/Items/Pickups/pickup_backpack.tscn" id="20_6diwi"]
+[ext_resource type="AudioStream" uid="uid://btoufmp0rtgi" path="res://Assets/SFX/Kenney/beltHandle2.ogg" id="20_sa33t"]
+[ext_resource type="PackedScene" uid="uid://cpoyxgguqsn3m" path="res://Scene/Weapons/Firearms/AR/AK47/pickup_ak47.tscn" id="21_igj4b"]
+[ext_resource type="PackedScene" uid="uid://chd7a7f0b3rmg" path="res://Scene/Range/range_target.tscn" id="22_wgtqk"]
+[ext_resource type="PackedScene" uid="uid://ckukvw522vy6q" path="res://Scene/Weapons/Firearms/Pistol/USP/pickup_usp.tscn" id="23_3gn3k"]
+[ext_resource type="PackedScene" uid="uid://dkhrd4yxowafl" path="res://Scene/Items/Bullets/45. ACP/45.ACP_Item.tscn" id="24_sa33t"]
+[ext_resource type="Script" uid="uid://d2p1484pot8i6" path="res://Scripts/Hideout/hideout_generator_controller.gd" id="25_58gde"]
+[ext_resource type="Script" uid="uid://rltxf7xw8qyh" path="res://Scripts/Hideout/hideout_range_controller.gd" id="29_58gde"]
+[ext_resource type="AudioStream" uid="uid://dvbd46d7c28ee" path="res://Assets/SFX/Kenney/bookPlace1.ogg" id="30_81ty1"]
+[ext_resource type="Script" uid="uid://b4cfmnk8b7nru" path="res://Scripts/Props/cogito_switch.gd" id="33_6gxs4"]
+[ext_resource type="AudioStream" uid="uid://fpsrovlbib0d" path="res://Assets/SFX/Vehicles/Helicopter/eft_helicopter_idle_loop.wav" id="34_s8q8v"]
 
-[sub_resource type="Environment" id="gray_environment"]
+[sub_resource type="Environment" id="Environment_fhrc3"]
 background_mode = 1
-background_color = Color(0.18, 0.2, 0.22, 1)
-ambient_light_source = 3
-ambient_light_color = Color(0.8, 0.8, 0.8, 1)
+background_color = Color(0.05, 0.06, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.24, 0.27, 0.31, 1)
+tonemap_mode = 3
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.06
 
-[sub_resource type="BoxMesh" id="Floor_mesh"]
-size = Vector3(16, 0.5, 16)
-
-[sub_resource type="BoxShape3D" id="Floor_shape"]
-size = Vector3(16, 0.5, 16)
-
-[sub_resource type="BoxMesh" id="SideWall_mesh"]
-size = Vector3(0.3, 3, 16)
-
-[sub_resource type="BoxShape3D" id="SideWall_shape"]
-size = Vector3(0.3, 3, 16)
-
-[sub_resource type="BoxMesh" id="EndWall_mesh"]
-size = Vector3(16, 3, 0.3)
-
-[sub_resource type="BoxShape3D" id="EndWall_shape"]
-size = Vector3(16, 3, 0.3)
-
-[sub_resource type="Resource" id="Resource_48b3i"]
+[sub_resource type="Resource" id="Resource_6diwi"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(4, 2)
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_0eijj"]
+[sub_resource type="BoxMesh" id="BoxMesh_igj4b"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_wgtqk"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(4, 2)
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_6kxx4"]
+[sub_resource type="BoxMesh" id="BoxMesh_3gn3k"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_sa33t"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(4, 3)
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_u5smi"]
+[sub_resource type="BoxMesh" id="BoxMesh_58gde"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_81ty1"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(4, 2)
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_7hntb"]
+[sub_resource type="BoxMesh" id="BoxMesh_6gxs4"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_s8q8v"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(6, 2)
+inventory_size = Vector2i(8, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_ssyg2"]
+[sub_resource type="BoxMesh" id="BoxMesh_xbxu7"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_48xdp"]
 resource_local_to_scene = true
 script = ExtResource("5_48b3i")
 grid = true
-inventory_size = Vector2i(4, 2)
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])
 
-[sub_resource type="Resource" id="Resource_s1jli"]
+[sub_resource type="BoxMesh" id="BoxMesh_u0676"]
+size = Vector3(0.88, 0.08, 0.88)
+
+[sub_resource type="Resource" id="Resource_2653j"]
 resource_local_to_scene = true
 script = ExtResource("12_ssyg2")
 grid = true
 inventory_size = Vector2i(4, 2)
 inventory_slots = Array[ExtResource("11_7hntb")]([null, null, null, null, null, null, null, null])
 
-[node name="StashHub" type="Node3D" unique_id=1115350447 node_paths=PackedStringArray("connectors")]
+[sub_resource type="BoxMesh" id="BoxMesh_7p4p3"]
+size = Vector3(1.8, 0.86, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5fbox"]
+size = Vector3(1.88, 0.08, 0.78)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5c36d"]
+size = Vector3(0.46, 0.46, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w1dtd"]
+albedo_color = Color(0.2, 0.98, 0.58, 1)
+emission_enabled = true
+emission = Color(0.18, 0.96, 0.54, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_w3knw"]
+size = Vector3(0.58, 0.36, 0.12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8rnv"]
+size = Vector3(1.88, 1.56, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8nm6u"]
+size = Vector3(2.1, 0.88, 0.84)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3bxo8"]
+size = Vector3(2.2, 0.08, 0.92)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vrjc8"]
+size = Vector3(0.42, 0.56, 0.42)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_titff"]
+albedo_color = Color(0.24, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.2, 0.85, 1, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_ucxhd"]
+size = Vector3(0.6, 0.4, 0.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4u6if"]
+size = Vector3(2.2, 1.5, 0.92)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w83kw"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tjru6"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5da30"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0e6ly"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r8fu8"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_me8mn"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7v5gc"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8u8t0"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v0k83"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_emgle"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m116d"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jes8q"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ophah"]
+size = Vector3(0.46, 0.28, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5c2q7"]
+size = Vector3(0.22, 0.06, 0.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_io6d6"]
+size = Vector3(0.5, 0.36, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xvwyb"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w2jby"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_43r2b"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8ox6y"]
+size = Vector3(0.56, 0.32, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7mq7l"]
+size = Vector3(0.52, 0.06, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h5aej"]
+size = Vector3(0.58, 0.38, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a8q3h"]
+size = Vector3(0.54, 1.1, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7w0fg"]
+size = Vector3(0.58, 0.36, 0.42)
+
+[node name="StashHub" type="Node3D" unique_id=1102854460 node_paths=PackedStringArray("connectors")]
 script = ExtResource("1_scene")
 connectors = [NodePath("RaidReturn")]
 
-[node name="RaidReturn" type="Marker3D" parent="." unique_id=519647133]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 6)
+[node name="RaidReturn" type="Marker3D" parent="." unique_id=1941584327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 6)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1884919179]
-environment = SubResource("gray_environment")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2035041797]
+environment = SubResource("Environment_fhrc3")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1601451860]
-transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
-shadow_enabled = true
+[node name="HideoutBunkerLayout" parent="." unique_id=2102124942 instance=ExtResource("2_fgqjd")]
 
-[node name="Floor" type="StaticBody3D" parent="." unique_id=1737664435]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+[node name="StashCrate_A" parent="." unique_id=1424974958 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2, 0, -4.5)
+display_name = "STASH A — PRIMARY WEAPONS [6x4]"
+inventory_data = SubResource("Resource_6diwi")
 
-[node name="Mesh" type="MeshInstance3D" parent="Floor" unique_id=1208672231]
-mesh = SubResource("Floor_mesh")
+[node name="Mesh" parent="StashCrate_A" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
 
-[node name="Collision" type="CollisionShape3D" parent="Floor" unique_id=1997747149]
-shape = SubResource("Floor_shape")
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_A" unique_id=1728189920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_igj4b")
 
-[node name="WestWall" type="StaticBody3D" parent="." unique_id=1741788122]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="WestWall" unique_id=946150893]
-mesh = SubResource("SideWall_mesh")
-
-[node name="Collision" type="CollisionShape3D" parent="WestWall" unique_id=535155731]
-shape = SubResource("SideWall_shape")
-
-[node name="EastWall" type="StaticBody3D" parent="." unique_id=1964595864]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 0)
-
-[node name="Mesh" type="MeshInstance3D" parent="EastWall" unique_id=1006668504]
-mesh = SubResource("SideWall_mesh")
-
-[node name="Collision" type="CollisionShape3D" parent="EastWall" unique_id=1489276495]
-shape = SubResource("SideWall_shape")
-
-[node name="NorthWall" type="StaticBody3D" parent="." unique_id=1096168210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -8)
-
-[node name="Mesh" type="MeshInstance3D" parent="NorthWall" unique_id=1839886762]
-mesh = SubResource("EndWall_mesh")
-
-[node name="Collision" type="CollisionShape3D" parent="NorthWall" unique_id=335122420]
-shape = SubResource("EndWall_shape")
-
-[node name="SouthWall" type="StaticBody3D" parent="." unique_id=1508104757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 8)
-
-[node name="Mesh" type="MeshInstance3D" parent="SouthWall" unique_id=306946804]
-mesh = SubResource("EndWall_mesh")
-
-[node name="Collision" type="CollisionShape3D" parent="SouthWall" unique_id=798625623]
-shape = SubResource("EndWall_shape")
-
-[node name="StashCrate_A" parent="." unique_id=518242430 instance=ExtResource("3_container")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3)
-display_name = "STASH A"
-inventory_data = SubResource("Resource_48b3i")
-
-[node name="StashLabel" type="Label3D" parent="StashCrate_A" unique_id=571874355]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="StashLabel" type="Label3D" parent="StashCrate_A" unique_id=188776405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH A"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH A — PRIMARY WEAPONS [6x4]"
+outline_size = 8
 
-[node name="StashCrate_B" parent="." unique_id=1547965345 instance=ExtResource("3_container")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3)
-display_name = "STASH B"
-inventory_data = SubResource("Resource_0eijj")
+[node name="StashCrate_B" parent="." unique_id=2063686731 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2, 0, -1.5)
+display_name = "STASH B — AMMO & MAGS [6x4]"
+inventory_data = SubResource("Resource_wgtqk")
 
-[node name="StashLabel" type="Label3D" parent="StashCrate_B" unique_id=1406261501]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="Mesh" parent="StashCrate_B" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
+
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_B" unique_id=1004499073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_3gn3k")
+
+[node name="StashLabel" type="Label3D" parent="StashCrate_B" unique_id=1195848704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH B"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH B — AMMO & MAGS [6x4]"
+outline_size = 8
 
-[node name="StashCrate_C" parent="." unique_id=1467306266 instance=ExtResource("3_container")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, -3)
-display_name = "STASH C"
-inventory_data = SubResource("Resource_6kxx4")
+[node name="StashCrate_C" parent="." unique_id=1059573604 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.2, 0, 1.5)
+display_name = "STASH C — ARMOR & RIGS [6x4]"
+inventory_data = SubResource("Resource_sa33t")
 
-[node name="StashLabel" type="Label3D" parent="StashCrate_C" unique_id=1627675221]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="Mesh" parent="StashCrate_C" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
+
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_C" unique_id=1454681015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_58gde")
+
+[node name="StashLabel" type="Label3D" parent="StashCrate_C" unique_id=1219971012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH C"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH C — ARMOR & RIGS [6x4]"
+outline_size = 8
 
-[node name="StashCrate_D" parent="." unique_id=1826864928 instance=ExtResource("3_container")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
-display_name = "STASH D"
-inventory_data = SubResource("Resource_u5smi")
+[node name="StashCrate_D" parent="." unique_id=205876316 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.2, 0, -5)
+display_name = "STASH D — MEDICAL & STIMS [6x4]"
+inventory_data = SubResource("Resource_81ty1")
 
-[node name="StashLabel" type="Label3D" parent="StashCrate_D" unique_id=105614099]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="Mesh" parent="StashCrate_D" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
+
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_D" unique_id=1139397652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_6gxs4")
+
+[node name="StashLabel" type="Label3D" parent="StashCrate_D" unique_id=1584493078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH D"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH D — MEDICAL & STIMS [6x4]"
+outline_size = 8
 
-[node name="StashCrate_E" parent="." unique_id=535091366 instance=ExtResource("3_container")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -3, 0, 0)
-display_name = "STASH E"
-inventory_data = SubResource("Resource_7hntb")
+[node name="StashCrate_E" parent="." unique_id=1041646439 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.2, 0, -2.2)
+display_name = "STASH E — LONG GUN VAULT [8x4]"
+inventory_data = SubResource("Resource_s8q8v")
 
-[node name="StashLabel" type="Label3D" parent="StashCrate_E" unique_id=2047949860]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="Mesh" parent="StashCrate_E" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
+
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_E" unique_id=1906169707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_xbxu7")
+
+[node name="StashLabel" type="Label3D" parent="StashCrate_E" unique_id=1556543558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH E"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH E — LONG GUN VAULT [8x4]"
+outline_size = 8
 
-[node name="StashCrate_F" parent="." unique_id=643122497 instance=ExtResource("3_container")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3, 0, 0)
-display_name = "STASH F"
-inventory_data = SubResource("Resource_ssyg2")
+[node name="StashCrate_F" parent="." unique_id=1864911279 instance=ExtResource("3_container")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.2, 0, 4.5)
+display_name = "STASH F — HIGH-VALUE LOOT [6x4]"
+inventory_data = SubResource("Resource_48xdp")
 
-[node name="StashLabel" type="Label3D" parent="StashCrate_F" unique_id=1056662001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
-pixel_size = 0.0015
+[node name="Mesh" parent="StashCrate_F" index="1" unique_id=171952877]
+material_override = ExtResource("6_bbwiq")
+
+[node name="LockerLidTrim" type="MeshInstance3D" parent="StashCrate_F" unique_id=2123490654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_u0676")
+
+[node name="StashLabel" type="Label3D" parent="StashCrate_F" unique_id=154558693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, 0)
+pixel_size = 0.0028
 billboard = 1
-modulate = Color(0.76, 0.85, 0.79, 1)
-text = "STASH F"
+modulate = Color(0.82, 0.95, 0.86, 1)
+text = "STASH F — HIGH-VALUE LOOT [6x4]"
+outline_size = 8
 
-[node name="Player" parent="." unique_id=1532385616 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 6)
-inventory_data = SubResource("Resource_s1jli")
+[node name="Player" parent="." unique_id=220182115 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 6)
+inventory_data = SubResource("Resource_2653j")
 
-[node name="Props" type="Node3D" parent="." unique_id=1076131317]
+[node name="Props" type="Node3D" parent="." unique_id=1247754477]
 
-[node name="Table" parent="Props" unique_id=1769800870 instance=ExtResource("12_kuuxs")]
+[node name="Table" parent="Props" unique_id=1710188343 instance=ExtResource("12_kuuxs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07749319, -7.445)
 
-[node name="Terminal" parent="Props/Table" unique_id=1502498432 instance=ExtResource("14_terminal")]
+[node name="Mesh" parent="Props/Table/Table" parent_id_path=PackedInt32Array(1710188343, 764444583) index="0" unique_id=102579244]
+material_override = ExtResource("11_vlhkj")
+
+[node name="Terminal" parent="Props/Table" unique_id=150291231 instance=ExtResource("14_terminal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013696432, 0.7069187, -0.10579872)
-display_name = "TERMINAL"
+
+[node name="HideoutStations" type="Node3D" parent="." unique_id=933826322]
+
+[node name="HideoutMedstation" type="StaticBody3D" parent="HideoutStations" unique_id=111799562 node_paths=PackedStringArray("status_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.8, 0, -8.25)
+collision_layer = 3
+script = ExtResource("13_fhrc3")
+heal_sound = ExtResource("14_6diwi")
+status_lamp = NodePath("VitalsMonitorLamp")
+cogito_name = "HideoutMedstation"
+
+[node name="MedBaseCabinet" type="MeshInstance3D" parent="HideoutStations/HideoutMedstation" unique_id=774628130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+material_override = ExtResource("15_igj4b")
+mesh = SubResource("BoxMesh_7p4p3")
+
+[node name="MedStainlessTop" type="MeshInstance3D" parent="HideoutStations/HideoutMedstation" unique_id=1898179078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_5fbox")
+
+[node name="MedCrossPlaque" type="MeshInstance3D" parent="HideoutStations/HideoutMedstation" unique_id=1451239359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 1.28, -0.26)
+material_override = ExtResource("16_wgtqk")
+mesh = SubResource("BoxMesh_5c36d")
+
+[node name="VitalsMonitorLamp" type="MeshInstance3D" parent="HideoutStations/HideoutMedstation" unique_id=220148299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 1.22, -0.18)
+material_override = SubResource("StandardMaterial3D_w1dtd")
+mesh = SubResource("BoxMesh_w3knw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/HideoutMedstation" unique_id=549986151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("BoxShape3D_o8rnv")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="HideoutStations/HideoutMedstation" unique_id=1752606200]
+
+[node name="BasicInteraction" parent="HideoutStations/HideoutMedstation" unique_id=1002268529 instance=ExtResource("17_dwwyr")]
+interaction_text = "Use Medstation (Restore 100% Health & Vitals)"
+
+[node name="MedLabel" type="Label3D" parent="HideoutStations/HideoutMedstation" unique_id=1491025085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+modulate = Color(0.35, 1, 0.65, 1)
+text = "MEDSTATION — TRAUMA & RECOVERY"
+font_size = 44
+outline_size = 10
+
+[node name="HideoutIntelFence" type="StaticBody3D" parent="HideoutStations" unique_id=404252729]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -14.6, 0, -3.2)
+collision_layer = 3
+script = ExtResource("19_3gn3k")
+payout_sound = ExtResource("20_sa33t")
+cogito_name = "HideoutIntelFence"
+
+[node name="FenceDeskBase" type="MeshInstance3D" parent="HideoutStations/HideoutIntelFence" unique_id=920048851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_8nm6u")
+
+[node name="FenceDeskTop" type="MeshInstance3D" parent="HideoutStations/HideoutIntelFence" unique_id=1146372863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+material_override = ExtResource("6_bbwiq")
+mesh = SubResource("BoxMesh_3bxo8")
+
+[node name="EncryptedServer" type="MeshInstance3D" parent="HideoutStations/HideoutIntelFence" unique_id=1076955533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 1.24, -0.14)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_vrjc8")
+
+[node name="IntelScreen" type="MeshInstance3D" parent="HideoutStations/HideoutIntelFence" unique_id=1129952559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.2, -0.1)
+material_override = SubResource("StandardMaterial3D_titff")
+mesh = SubResource("BoxMesh_ucxhd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/HideoutIntelFence" unique_id=1109906711]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_4u6if")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="HideoutStations/HideoutIntelFence" unique_id=694917081]
+
+[node name="BasicInteraction" parent="HideoutStations/HideoutIntelFence" unique_id=1463109492 instance=ExtResource("17_dwwyr")]
+interaction_text = "Sell Raid Intel (+120 Cr) & Deposit Coins"
+
+[node name="FenceLabel" type="Label3D" parent="HideoutStations/HideoutIntelFence" unique_id=1407679986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 0)
+modulate = Color(0.38, 0.92, 1, 1)
+text = "INTEL FENCE & COIN EXCHANGE"
+font_size = 44
+outline_size = 10
+
+[node name="FenceOperatorNPC" type="Node3D" parent="HideoutStations" unique_id=2045297247 node_paths=PackedStringArray("operator_node")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.65, 0, -3.2)
+script = ExtResource("13_ikfdt")
+pose_mode = 1
+operator_node = NodePath("Operator")
+phase_offset = 1.4
+
+[node name="Operator" parent="HideoutStations/FenceOperatorNPC" unique_id=1239070134 instance=ExtResource("14_l6nho")]
+
+[node name="RoleTag" type="Label3D" parent="HideoutStations/FenceOperatorNPC" unique_id=1207718522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+pixel_size = 0.0036
+billboard = 2
+modulate = Color(0.86, 0.94, 1, 1)
+text = "FENCE — INTEL & CRYPTO"
+font_size = 36
+outline_size = 10
+
+[node name="QuartermasterNPC" type="Node3D" parent="HideoutStations" unique_id=971274170 node_paths=PackedStringArray("operator_node")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -15.2, 0, 3.8)
+script = ExtResource("13_ikfdt")
+operator_node = NodePath("Operator")
+
+[node name="Operator" parent="HideoutStations/QuartermasterNPC" unique_id=36379387 instance=ExtResource("14_l6nho")]
+
+[node name="RoleTag" type="Label3D" parent="HideoutStations/QuartermasterNPC" unique_id=450442232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)
+pixel_size = 0.0036
+billboard = 2
+modulate = Color(0.86, 0.94, 1, 1)
+text = "QUARTERMASTER — RAID GEAR"
+font_size = 36
+outline_size = 10
+
+[node name="Vendor_MedInjector" type="StaticBody3D" parent="HideoutStations" unique_id=1074174798 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.65, 1.04, 2.05)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 12
+price = 15
+object_to_spawn = ExtResource("16_myboc")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/Vendor_MedInjector" unique_id=1259656142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("6_bbwiq")
+mesh = SubResource("BoxMesh_w83kw")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/Vendor_MedInjector" unique_id=1453152466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_tjru6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/Vendor_MedInjector" unique_id=1162045728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_5da30")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/Vendor_MedInjector" unique_id=762842379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/Vendor_MedInjector" unique_id=550926454 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/Vendor_MedInjector" unique_id=1696874889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "INJECTOR [15 Cr]"
+outline_size = 10
+
+[node name="Vendor_Lockpick" type="StaticBody3D" parent="HideoutStations" unique_id=1943077324 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.65, 1.04, 3.2)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 15
+object_to_spawn = ExtResource("19_fhrc3")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/Vendor_Lockpick" unique_id=244374728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("6_bbwiq")
+mesh = SubResource("BoxMesh_0e6ly")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/Vendor_Lockpick" unique_id=690370477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_r8fu8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/Vendor_Lockpick" unique_id=637562159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_me8mn")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/Vendor_Lockpick" unique_id=769057098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/Vendor_Lockpick" unique_id=1498936017 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/Vendor_Lockpick" unique_id=1810273986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "LOCKPICK [10 Cr]"
+outline_size = 10
+
+[node name="Vendor_FieldPack" type="StaticBody3D" parent="HideoutStations" unique_id=1986405586 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.65, 1.04, 4.35)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 5
+price = 45
+object_to_spawn = ExtResource("20_6diwi")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/Vendor_FieldPack" unique_id=1813669795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("6_bbwiq")
+mesh = SubResource("BoxMesh_7v5gc")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/Vendor_FieldPack" unique_id=1709873407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_8u8t0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/Vendor_FieldPack" unique_id=64880555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_v0k83")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/Vendor_FieldPack" unique_id=2014882359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/Vendor_FieldPack" unique_id=1953900965 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/Vendor_FieldPack" unique_id=1808241363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "BACKPACK [45 Cr]"
+outline_size = 10
+
+[node name="Vendor_AK47Rifle" type="StaticBody3D" parent="HideoutStations" unique_id=175246267 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13.65, 1.04, 5.5)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 4
+price = 65
+object_to_spawn = ExtResource("21_igj4b")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/Vendor_AK47Rifle" unique_id=255439187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("6_bbwiq")
+mesh = SubResource("BoxMesh_emgle")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/Vendor_AK47Rifle" unique_id=836410892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_m116d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/Vendor_AK47Rifle" unique_id=1889512577]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_jes8q")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/Vendor_AK47Rifle" unique_id=2047022289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/Vendor_AK47Rifle" unique_id=1393385620 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/Vendor_AK47Rifle" unique_id=539088561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "AK-47 [65 Cr]"
+outline_size = 10
+
+[node name="ShootingRange" type="Node3D" parent="HideoutStations" unique_id=1038027005]
+
+[node name="RangeTarget_10m" parent="HideoutStations/ShootingRange" unique_id=2034162718 instance=ExtResource("22_wgtqk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 1.65, -11.6)
+
+[node name="RangeTarget_18m" parent="HideoutStations/ShootingRange" unique_id=244261207 instance=ExtResource("22_wgtqk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 1.65, -19.6)
+
+[node name="Distance" parent="HideoutStations/ShootingRange/RangeTarget_18m" index="5" unique_id=1427070422]
+text = "18 m"
+
+[node name="RangeTarget_25m" parent="HideoutStations/ShootingRange" unique_id=745174222 instance=ExtResource("22_wgtqk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 1.65, -26.6)
+
+[node name="Distance" parent="HideoutStations/ShootingRange/RangeTarget_25m" index="5" unique_id=1427070422]
+text = "25 m"
+
+[node name="RangeResetPanel" type="StaticBody3D" parent="HideoutStations/ShootingRange" unique_id=1601986116 node_paths=PackedStringArray("range_targets")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.85, 1, -1.55)
+collision_layer = 3
+script = ExtResource("29_58gde")
+range_targets = [NodePath("../RangeTarget_10m"), NodePath("../RangeTarget_18m"), NodePath("../RangeTarget_25m")]
+reset_sound = ExtResource("30_81ty1")
+cogito_name = "RangeResetPanel"
+
+[node name="ConsoleBox" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=1608023740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_ophah")
+
+[node name="ResetButtonCap" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=106055588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+material_override = ExtResource("16_wgtqk")
+mesh = SubResource("BoxMesh_5c2q7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=1633234343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("BoxShape3D_io6d6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=174124438]
+
+[node name="BasicInteraction" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=69382229 instance=ExtResource("17_dwwyr")]
+interaction_text = "Reset Range Targets (10m / 18m / 25m)"
+
+[node name="ResetLabel" type="Label3D" parent="HideoutStations/ShootingRange/RangeResetPanel" unique_id=1248966647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+billboard = 2
+modulate = Color(1, 0.52, 0.32, 1)
+text = "RESET TARGETS"
+font_size = 36
+outline_size = 10
+
+[node name="RangePractice_USP" type="StaticBody3D" parent="HideoutStations/ShootingRange" unique_id=757523831 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.85, 0.98, 1.55)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 99
+price = 0
+object_to_spawn = ExtResource("23_3gn3k")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=242307798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_xvwyb")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=1752736748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_w2jby")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=1116087198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_43r2b")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=1789668157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=738778362 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/ShootingRange/RangePractice_USP" unique_id=219456307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "PRACTICE USP .45 [FREE]"
+outline_size = 10
+
+[node name="RangePractice_45ACP" type="StaticBody3D" parent="HideoutStations/ShootingRange" unique_id=1987633951 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.85, 0.98, 3.15)
+collision_layer = 3
+script = ExtResource("15_lbqh2")
+starting_amount = 99
+price = 0
+object_to_spawn = ExtResource("24_sa33t")
+spawn_point = NodePath("SpawnPoint")
+
+[node name="KioskBox" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=225787032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_8ox6y")
+
+[node name="KioskTrim" type="MeshInstance3D" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=1920715575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -0.1)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_7mq7l")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=656334653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+shape = SubResource("BoxShape3D_h5aej")
+
+[node name="SpawnPoint" type="Marker3D" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=1060424934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0.35)
+
+[node name="BasicInteraction" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=213656957 instance=ExtResource("17_dwwyr")]
+
+[node name="VendorLabel" type="Label3D" parent="HideoutStations/ShootingRange/RangePractice_45ACP" unique_id=1056485461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0)
+pixel_size = 0.0026
+billboard = 2
+modulate = Color(1, 0.88, 0.44, 1)
+text = "PRACTICE .45 ACP [FREE]"
+outline_size = 10
+
+[node name="HideoutGeneratorSwitch" type="StaticBody3D" parent="HideoutStations" unique_id=2140662598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, 7.2)
+collision_layer = 3
+script = ExtResource("33_6gxs4")
+is_on = true
+interaction_text_when_on = "Cut Generator (Emergency Red Power)"
+interaction_text_when_off = "Start Bunker Main Generator"
+
+[node name="BreakerPedestal" type="MeshInstance3D" parent="HideoutStations/HideoutGeneratorSwitch" unique_id=565025500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+material_override = ExtResource("11_vlhkj")
+mesh = SubResource("BoxMesh_a8q3h")
+
+[node name="BreakerHandlePlate" type="MeshInstance3D" parent="HideoutStations/HideoutGeneratorSwitch" unique_id=1883821806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0)
+material_override = ExtResource("7_c7vsp")
+mesh = SubResource("BoxMesh_7w0fg")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="HideoutStations/HideoutGeneratorSwitch" unique_id=1725563074]
+
+[node name="BasicInteraction" parent="HideoutStations/HideoutGeneratorSwitch" unique_id=1856775159 instance=ExtResource("17_dwwyr")]
+interaction_text = "Toggle Bunker Generator"
+
+[node name="GenLabel" type="Label3D" parent="HideoutStations/HideoutGeneratorSwitch" unique_id=1429386009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+billboard = 2
+modulate = Color(1, 0.76, 0.24, 1)
+text = "GENERATOR POWER"
+font_size = 38
+outline_size = 10
+
+[node name="GeneratorHumAudio" type="AudioStreamPlayer3D" parent="HideoutStations" unique_id=789646575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.3, 1, 7.55)
+stream = ExtResource("34_s8q8v")
+volume_db = -22.0
+unit_size = 6.0
+pitch_scale = 0.48
+max_distance = 18.0
+
+[node name="HideoutLighting" type="Node3D" parent="." unique_id=513770967]
+
+[node name="Light_Central_NW" type="OmniLight3D" parent="HideoutLighting" unique_id=1396200701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.65, -4.5)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Light_Central_NE" type="OmniLight3D" parent="HideoutLighting" unique_id=1323629244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.65, -4.5)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Light_Central_SW" type="OmniLight3D" parent="HideoutLighting" unique_id=1570368068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 3.65, 4.5)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Light_Central_SE" type="OmniLight3D" parent="HideoutLighting" unique_id=737551119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 3.65, 4.5)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 2.0
+omni_range = 14.0
+
+[node name="Light_OpsDesk_Glow" type="OmniLight3D" parent="HideoutLighting" unique_id=1419257337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.85, -7.8)
+light_color = Color(0.32, 0.98, 0.62, 1)
+light_energy = 1.8
+omni_range = 8.5
+
+[node name="Light_MedIntel_Wing" type="OmniLight3D" parent="HideoutLighting" unique_id=1992182405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 3.65, -4.5)
+light_color = Color(0.88, 0.98, 0.96, 1)
+light_energy = 2.1
+omni_range = 12.5
+
+[node name="Light_Quartermaster_Wing" type="OmniLight3D" parent="HideoutLighting" unique_id=1774331381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 3.65, 4.5)
+light_color = Color(1, 0.9, 0.74, 1)
+light_energy = 2.1
+omni_range = 12.5
+
+[node name="Light_Range_Booth" type="OmniLight3D" parent="HideoutLighting" unique_id=449059227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.65, 1.5)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 2.0
+omni_range = 13.0
+
+[node name="Light_Range_10m" type="OmniLight3D" parent="HideoutLighting" unique_id=376880548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.45, -10.8)
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 2.4
+omni_range = 15.0
+
+[node name="Light_Range_25m" type="OmniLight3D" parent="HideoutLighting" unique_id=1910231683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.45, -23.5)
+light_color = Color(0.94, 0.97, 1, 1)
+light_energy = 2.6
+omni_range = 15.0
+
+[node name="EmergLight_Central" type="OmniLight3D" parent="HideoutLighting" unique_id=320543267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+visible = false
+light_color = Color(1, 0.16, 0.1, 1)
+light_energy = 2.2
+omni_range = 18.0
+
+[node name="EmergLight_WestWing" type="OmniLight3D" parent="HideoutLighting" unique_id=412441464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.6, 0)
+visible = false
+light_color = Color(1, 0.16, 0.1, 1)
+light_energy = 2.2
+omni_range = 18.0
+
+[node name="EmergLight_Range" type="OmniLight3D" parent="HideoutLighting" unique_id=1844097962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.6, -8)
+visible = false
+light_color = Color(1, 0.16, 0.1, 1)
+light_energy = 2.2
+omni_range = 18.0
+
+[node name="HideoutGeneratorController" type="Node" parent="." unique_id=803257101 node_paths=PackedStringArray("generator_switch", "generator_audio", "main_lights", "emergency_lights")]
+script = ExtResource("25_58gde")
+generator_switch = NodePath("../HideoutStations/HideoutGeneratorSwitch")
+generator_audio = NodePath("../HideoutStations/GeneratorHumAudio")
+main_lights = [NodePath("../HideoutLighting/Light_Central_NW"), NodePath("../HideoutLighting/Light_Central_NE"), NodePath("../HideoutLighting/Light_Central_SW"), NodePath("../HideoutLighting/Light_Central_SE"), NodePath("../HideoutLighting/Light_OpsDesk_Glow"), NodePath("../HideoutLighting/Light_MedIntel_Wing"), NodePath("../HideoutLighting/Light_Quartermaster_Wing"), NodePath("../HideoutLighting/Light_Range_Booth"), NodePath("../HideoutLighting/Light_Range_10m"), NodePath("../HideoutLighting/Light_Range_25m")]
+emergency_lights = [NodePath("../HideoutLighting/EmergLight_Central"), NodePath("../HideoutLighting/EmergLight_WestWing"), NodePath("../HideoutLighting/EmergLight_Range")]
 
 [connection signal="pressed_ref" from="Props/Table/Terminal" to="." method="open_terminal"]
+
+[editable path="StashCrate_A"]
+[editable path="StashCrate_B"]
+[editable path="StashCrate_C"]
+[editable path="StashCrate_D"]
+[editable path="StashCrate_E"]
+[editable path="StashCrate_F"]
+[editable path="Props/Table"]
+[editable path="HideoutStations/ShootingRange/RangeTarget_18m"]
+[editable path="HideoutStations/ShootingRange/RangeTarget_25m"]

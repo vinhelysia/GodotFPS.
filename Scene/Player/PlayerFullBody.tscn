@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Player/PlayerFullBodyController.cs" id="1_pfbctrl"]
+[ext_resource type="PackedScene" uid="uid://x70cuy51ljv0" path="res://Assets/Characters/BlankTarkovBase/blank_tarkov_operator.glb" id="2_op"]
+
+[node name="PlayerFullBody" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 0)
+script = ExtResource("1_pfbctrl")
+
+[node name="Operator" parent="." instance=ExtResource("2_op")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0.14)

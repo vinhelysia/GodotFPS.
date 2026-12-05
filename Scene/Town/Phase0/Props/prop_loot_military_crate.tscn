@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/cogito_container.gd" id="1_4cg2g"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="2_uinyl"]
+[ext_resource type="Script" path="res://Scripts/Inventory/cogito_inventory.gd" id="3_c4p7s"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="4_o5whn"]
+[ext_resource type="Script" path="res://Scripts/Interaction/BasicInteraction.gd" id="5_inw1u"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_container_loot.gd" id="6_nue1p"]
+[ext_resource type="Resource" path="res://Scene/Town/Phase0/LootPools/pool_military_armory.tres" id="7_ooohq"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="8_fhxmb"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="9_gj2sw"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="10_l0f3m"]
+
+[sub_resource type="Resource" id="Resource_d4rtc"]
+resource_local_to_scene = true
+script = ExtResource("3_c4p7s")
+grid = true
+inventory_size = Vector2i(6, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_brh66"]
+size = Vector3(1.1, 0.58, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qtcd5"]
+material = ExtResource("8_fhxmb")
+size = Vector3(1.04, 0.46, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jsmva"]
+material = ExtResource("9_gj2sw")
+size = Vector3(1.1, 0.12, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n7tjn"]
+material = ExtResource("10_l0f3m")
+size = Vector3(0.08, 0.14, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pc8i7"]
+material = ExtResource("10_l0f3m")
+size = Vector3(0.08, 0.14, 0.04)
+
+[node name="PropLootMilitaryCrate" type="StaticBody3D" unique_id=1717053254]
+collision_layer = 3
+script = ExtResource("1_4cg2g")
+display_name = "Military Ordnance Crate"
+inventory_data = SubResource("Resource_d4rtc")
+text_when_closed = "Search"
+text_when_open = "Close"
+
+[node name="BasicInteraction" type="Node3D" parent="." unique_id=1002268529 instance=ExtResource("4_o5whn")]
+script = ExtResource("5_inw1u")
+input_map_action = "interact"
+interaction_text = "Search"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2068921276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0)
+shape = SubResource("BoxShape3D_brh66")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=887171665]
+
+[node name="RaidContainerLoot" type="Node" parent="." unique_id=1671937151]
+script = ExtResource("6_nue1p")
+loot_pool = ExtResource("7_ooohq")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=497554707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+mesh = SubResource("BoxMesh_qtcd5")
+
+[node name="LidMesh" type="MeshInstance3D" parent="." unique_id=2044444102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("BoxMesh_jsmva")
+
+[node name="LatchLeft" type="MeshInstance3D" parent="." unique_id=821090018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.45, 0.37)
+mesh = SubResource("BoxMesh_n7tjn")
+
+[node name="LatchRight" type="MeshInstance3D" parent="." unique_id=1299243508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.45, 0.37)
+mesh = SubResource("BoxMesh_pc8i7")

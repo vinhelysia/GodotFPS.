@@ -17,6 +17,8 @@
 [ext_resource type="Resource" uid="uid://dr26ug8vis6t1" path="res://Scene/Enemies/Factions/scav_faction.tres" id="11_faction"]
 [ext_resource type="Resource" path="res://Scene/Enemies/Factions/player_faction.tres" id="12_playerfaction"]
 [ext_resource type="Resource" uid="uid://lbfw58nu7bix" path="res://Scene/Enemies/Loadouts/scav_loadout.tres" id="13_loadout"]
+[ext_resource type="PackedScene" uid="uid://d3k7f4y8q9m2v" path="res://Scene/Enemies/TarkovMannequinRig.tscn" id="14_mannequin"]
+[ext_resource type="Script" path="res://Scripts/Enemies/Tactics/BotTacticsController.cs" id="15_tactics"]
 
 [sub_resource type="Resource" id="Resource_bnjg6"]
 resource_local_to_scene = true
@@ -50,10 +52,6 @@ bulletProjectileToLoad = ExtResource("8_h1b52")
 weaponVelocity = 716
 metadata/_custom_type_script = "uid://n2v7dh3aksy2"
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_scav_body"]
-radius = 0.33
-height = 1.8
-
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_ojppo"]
 var/target/name = &"target"
 var/target/type = 24
@@ -84,6 +82,11 @@ var/target_visible/type = 1
 var/target_visible/value = false
 var/target_visible/hint = 0
 var/target_visible/hint_string = ""
+var/can_shoot/name = &"can_shoot"
+var/can_shoot/type = 1
+var/can_shoot/value = false
+var/can_shoot/hint = 0
+var/can_shoot/hint_string = ""
 var/last_seen_time/name = &"last_seen_time"
 var/last_seen_time/type = 3
 var/last_seen_time/value = -999.0
@@ -129,6 +132,46 @@ var/no_reserve_ammo/type = 1
 var/no_reserve_ammo/value = false
 var/no_reserve_ammo/hint = 0
 var/no_reserve_ammo/hint_string = ""
+var/cover_pos/name = &"cover_pos"
+var/cover_pos/type = 9
+var/cover_pos/value = Vector3(0, 0, 0)
+var/cover_pos/hint = 0
+var/cover_pos/hint_string = ""
+var/has_cover/name = &"has_cover"
+var/has_cover/type = 1
+var/has_cover/value = false
+var/has_cover/hint = 0
+var/has_cover/hint_string = ""
+var/cover_stance/name = &"cover_stance"
+var/cover_stance/type = 2
+var/cover_stance/value = 0
+var/cover_stance/hint = 0
+var/cover_stance/hint_string = ""
+var/under_fire_until/name = &"under_fire_until"
+var/under_fire_until/type = 3
+var/under_fire_until/value = -999.0
+var/under_fire_until/hint = 0
+var/under_fire_until/hint_string = ""
+var/suppress_until/name = &"suppress_until"
+var/suppress_until/type = 3
+var/suppress_until/value = -999.0
+var/suppress_until/hint = 0
+var/suppress_until/hint_string = ""
+var/search_started_at/name = &"search_started_at"
+var/search_started_at/type = 3
+var/search_started_at/value = -999.0
+var/search_started_at/hint = 0
+var/search_started_at/hint_string = ""
+var/squad_role/name = &"squad_role"
+var/squad_role/type = 2
+var/squad_role/value = 0
+var/squad_role/hint = 0
+var/squad_role/hint_string = ""
+var/recognized_parts/name = &"recognized_parts"
+var/recognized_parts/type = 2
+var/recognized_parts/value = 0
+var/recognized_parts/hint = 0
+var/recognized_parts/hint_string = ""
 
 [node name="Scav" unique_id=1240844793 instance=ExtResource("1_base")]
 collision_mask = 17
@@ -147,6 +190,7 @@ display_name = "Scav"
 sprint_speed = 5.0
 
 [node name="Skeleton3D" parent="Rig" parent_id_path=PackedInt32Array(1075982299) index="0" unique_id=1082083865]
+visible = false
 bones/1/position = Vector3(0.0045318515, 0.08553303, 0.876879)
 bones/1/rotation = Quaternion(0.75648487, -0.08550852, -0.07368829, 0.64419633)
 bones/3/rotation = Quaternion(-0.032125358, 0.00029168927, 0.00030617957, 0.9994838)
@@ -171,9 +215,7 @@ bones/52/rotation = Quaternion(0.00022912366, 0.9623433, -0.27183685, -0.0005117
 [node name="Mannequin" parent="Rig/Skeleton3D" index="0" unique_id=759361211]
 visible = false
 
-[node name="CapsuleVisual" type="MeshInstance3D" parent="Rig" parent_id_path=PackedInt32Array(1075982299) index="1" unique_id=1437484732]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-mesh = SubResource("CapsuleMesh_scav_body")
+[node name="TarkovMannequin" parent="Rig" parent_id_path=PackedInt32Array(1075982299) index="1" unique_id=1437484732 instance=ExtResource("14_mannequin")]
 
 [node name="CogitoHealthAttribute" parent="." index="8" unique_id=1621381883]
 value_max = 80.0
@@ -183,7 +225,7 @@ value_start = 80.0
 transform = Transform3D(1, 0, 0, 0, 0.9999591, -0.0090406835, 0, 0.0090406835, 0.9999591, 0, 0, 0)
 
 [node name="Muzzle" type="Marker3D" parent="." index="14" unique_id=575613463]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.55)
 
 [node name="LootComponent" type="Node3D" parent="." index="15" unique_id=256628762 node_paths=PackedStringArray("health_component_to_monitor")]
 script = ExtResource("6_lootcomp")
@@ -200,3 +242,6 @@ target_switch_margin = 0.2
 [node name="BTPlayer" type="BTPlayer" parent="." index="17" unique_id=1437823093]
 behavior_tree = ExtResource("7_brain")
 blackboard_plan = SubResource("BlackboardPlan_ojppo")
+
+[node name="BotTactics" type="Node" parent="." unique_id=1849203144]
+script = ExtResource("15_tactics")

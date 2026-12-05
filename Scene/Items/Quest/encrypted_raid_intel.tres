@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InventoryItemPD" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/Graphics/ItemIcons/Cogito_Laptop.png" id="1_j5tb0"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventoryItemPD.gd" id="2_328ff"]
+
+[resource]
+script = ExtResource("2_328ff")
+name = "Encrypted Raid Intel Drive"
+description = "Hardened tactical telemetry drive extracted from a compound comms terminal."
+icon = ExtResource("1_j5tb0")
+is_stackable = true
+stack_size = 4
+drop_scene = "res://Scene/Items/Pickups/pickup_encrypted_intel.tscn"
+item_size = Vector2(2, 1)

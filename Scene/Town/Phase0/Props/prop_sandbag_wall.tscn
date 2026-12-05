@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="1_g1dod"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="2_moqmq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6hehw"]
+size = Vector3(2.4, 0.6, 0.65)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jwqs8"]
+size = Vector3(2.2, 0.56, 0.52)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oei25"]
+size = Vector3(2.4, 1.16, 0.65)
+
+[node name="PropSandbagWall" type="StaticBody3D" unique_id=1444855696]
+collision_mask = 0
+
+[node name="LowerCourse" type="MeshInstance3D" parent="." unique_id=1003401728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+material_override = ExtResource("1_g1dod")
+mesh = SubResource("BoxMesh_6hehw")
+
+[node name="UpperCourse" type="MeshInstance3D" parent="." unique_id=312621408]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+material_override = ExtResource("2_moqmq")
+mesh = SubResource("BoxMesh_jwqs8")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1903017548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+shape = SubResource("BoxShape3D_oei25")

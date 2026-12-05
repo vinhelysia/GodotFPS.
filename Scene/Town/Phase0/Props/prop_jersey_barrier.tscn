@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="1_fyu7f"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_udwc3"]
+size = Vector3(2.8, 0.28, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_62pru"]
+size = Vector3(2.76, 0.84, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2pa5x"]
+size = Vector3(2.8, 1.12, 0.62)
+
+[node name="PropJerseyBarrier" type="StaticBody3D" unique_id=479500844]
+collision_mask = 0
+
+[node name="BaseFoot" type="MeshInstance3D" parent="." unique_id=21137903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+material_override = ExtResource("1_fyu7f")
+mesh = SubResource("BoxMesh_udwc3")
+
+[node name="UpperWall" type="MeshInstance3D" parent="." unique_id=1420397801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+material_override = ExtResource("1_fyu7f")
+mesh = SubResource("BoxMesh_62pru")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=685366282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_2pa5x")

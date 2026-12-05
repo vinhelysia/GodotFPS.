@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_syb2k"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="2_bpiln"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4k7r6"]
+size = Vector3(0.7, 1.55, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g7o72"]
+size = Vector3(0.22, 0.22, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nwp53"]
+size = Vector3(0.7, 1.55, 0.56)
+
+[node name="PropRifleSafe" type="StaticBody3D" unique_id=1182956432]
+collision_mask = 0
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1801108729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
+material_override = ExtResource("1_syb2k")
+mesh = SubResource("BoxMesh_4k7r6")
+
+[node name="DialPlate" type="MeshInstance3D" parent="." unique_id=407934253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.05, 0.28)
+material_override = ExtResource("2_bpiln")
+mesh = SubResource("BoxMesh_g7o72")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=860066538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.775, 0)
+shape = SubResource("BoxShape3D_nwp53")

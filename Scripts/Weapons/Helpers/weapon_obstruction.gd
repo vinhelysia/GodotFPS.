@@ -1,42 +1,60 @@
-## Wall obstruction: gun rotates around fixed %Grip_Point when blocked.
-## Probe is a box swept along the barrel (%Grip_Point -> %Bullet_Point), driven through a
-## ShapeCast3D that lives under Head — the same node lean/pitch/recoil move, and the same
-## node Wieldables hangs off. So the probe follows the gun through lean and pitch for free,
-## with no special-casing (an earlier version fanned rays from the camera on a yaw-only basis
-## and had to suppress itself while leaning, which is the exploit this replaces).
-## Dead bodies / ragdolls / corpse loot are ignored (Environment walls only).
+## Tarkov-authentic weapon obstruction system (EFT 1.3.0.1.48558 TurnAwayEffector + OverlapLn).
+## Measures dynamic WeaponLn from GunBase through %Bullet_Point + fitted muzzle/suppressor,
+## runs Tarkov's two-stage physics probe (barrel sweep + anti-thin-wall Head->GunBase ray),
+## and evaluates TurnAwayPose (Shift / PistolShift / ProneShift), elbow IK shifts, and CameraShift.
 class_name WeaponObstruction
 extends RefCounted
 
-## Layer 1 only — Environment. Skips Corpse / CorpseBones / Player by mask.
-const ENV_MASK: int = 1 << 0
-const DEAD_ZONE: float = 0.06
-## Ignore nearly-horizontal surfaces (floor/ground) — aiming down is not a wall jam.
-const FLOOR_NORMAL_DOT: float = 0.65
-## Box depth along the barrel. The sweep supplies the length; this is just the swept face.
-const BOX_DEPTH: float = 0.02
-## The muzzle always swings SCREEN-LEFT (-1), never right, regardless of which side the wall
-## is on. A right-handed shooter pivots the rifle around the grip in their right hand, so the
-## barrel can only come back across the body — leftward. Canting right would mean pushing the
-## muzzle *away* from the body, which no one does. Flip to +1.0 for a left-handed viewmodel.
-## (This used to be probe-driven: the wall normal picked a side, so a wall on your left canted
-## the gun right, which read as a wrist no human has.)
-const CANT_SIDE: float = -1.0
+const _TurnAwayPose = preload("res://Scripts/Weapons/Helpers/eft_turn_away_pose.gd")
 
+## Layer 1 (Environment + live CharacterBody3D NPCs). Excludes Interactables pickups, Corpse, Player.
+const ENV_MASK: int = 1 << 0
+## Ignore nearly-horizontal surfaces (floors/ramps) when aiming downward.
+const FLOOR_NORMAL_DOT: float = 0.65
+## Thin swept face depth on the barrel ShapeCast3D.
+const BOX_DEPTH: float = 0.02
+## Distance behind %Grip_Point to the receiver/shoulder GunBaseTransform origin (stays inside player body).
+const GUN_BASE_BEHIND_GRIP_M: float = 0.08
+## Max vertical offset between %Grip_Point and %Bullet_Point treated as pistol-grip drop below bore.
+const MAX_GRIP_DROP_BELOW_BORE_M: float = 0.14
+## Default EFT STOP_AIMING_AT overlap depth in meters (~0.25 * 0.42 m).
+const DEFAULT_STOP_AIMING_DEPTH_M: float = 0.10
+
+# Legacy-compatible outputs read by wieldables_sway.gd and snap_trace_collector.gd:
 var pos_offset: Vector3 = Vector3.ZERO
 var rot_offset_deg: Vector3 = Vector3.ZERO
 var grip_local: Vector3 = Vector3.ZERO
 var strength: float = 0.0
 
-var _smoothed_t: float = 0.0
+# Tarkov TurnAwayEffector & FirearmController state:
+var rot_basis: Basis = Basis.IDENTITY
+var weapon_ln: float = 0.0
+var overlap_depth: float = 0.0
+var overlap_value: float = 0.0
+var stage2_blend: float = 0.0
+var overlaps_with_player: bool = false
+var allows_blindfire: bool = true
+var camera_z_shift: float = 0.0
+var left_elbow_shift: Vector3 = Vector3.ZERO
+var right_elbow_shift: Vector3 = Vector3.ZERO
+var preset_used: int = _TurnAwayPose.Preset.RIFLE
 
 
 func reset() -> void:
-	_smoothed_t = 0.0
 	pos_offset = Vector3.ZERO
 	rot_offset_deg = Vector3.ZERO
+	rot_basis = Basis.IDENTITY
 	grip_local = Vector3.ZERO
 	strength = 0.0
+	weapon_ln = 0.0
+	overlap_depth = 0.0
+	overlap_value = 0.0
+	stage2_blend = 0.0
+	overlaps_with_player = false
+	allows_blindfire = true
+	camera_z_shift = 0.0
+	left_elbow_shift = Vector3.ZERO
+	right_elbow_shift = Vector3.ZERO
 
 
 func tick(
@@ -44,132 +62,304 @@ func tick(
 		cast: ShapeCast3D,
 		wieldables: Node3D,
 		firearm: Node,
-		player: Node3D
+		player: Node3D,
+		container_z_shift: float = 0.0
 ) -> bool:
-	var enabled: Variant = null
-	if firearm:
-		enabled = firearm.get("enable_obstruction")
+	var enabled: Variant = firearm.get("enable_obstruction") if firearm != null else null
 	if cast == null or wieldables == null or firearm == null or enabled != true:
-		_decay(delta, _smooth_speed(firearm))
+		_decay(delta, firearm)
 		return false
 
-	if not _fit_cast(cast, wieldables, firearm):
-		_decay(delta, _smooth_speed(firearm))
+	var geom := _measure_weapon_geometry(wieldables, firearm)
+	if geom.is_empty():
+		_decay(delta, firearm)
 		return false
 
-	var raw_t := _probe(cast, _build_exclude(player, cast.get_tree()))
-	if raw_t < DEAD_ZONE:
-		raw_t = 0.0
+	weapon_ln = float(geom["weapon_ln"])
+	grip_local = geom["grip_local"] as Vector3
 
-	var w := _smoothing_weight(_smooth_speed(firearm), delta)
-	_smoothed_t = lerpf(_smoothed_t, raw_t, w)
-	if _smoothed_t < 0.001:
-		_smoothed_t = 0.0
+	var exclude := _build_exclude(player, cast.get_tree())
+	var probe_res := _probe_overlap_ln(
+		cast,
+		geom["gun_base"] as Vector3,
+		geom["dir"] as Vector3,
+		weapon_ln,
+		geom["box_size"] as Vector2,
+		exclude
+	)
+	var raw_depth := float(probe_res["depth"])
+	var hit_player := bool(probe_res["overlaps_with_player"])
 
-	strength = _smoothed_t
-	grip_local = _grip_in_wieldables_space(firearm)
-	_apply_pose(firearm, strength)
+	# Tarkov WeaponOverlapping (0x1807a49c0): prevent hip <-> ADS doorframe oscillation
+	# by also checking the alternate stance origin while aiming or while ADS is overlap-interrupted.
+	var alt_shift := _compute_alternate_ads_hip_shift(firearm)
+	if alt_shift.length_squared() > 0.0001:
+		var alt_res := _probe_overlap_ln(
+			cast,
+			(geom["gun_base"] as Vector3) + alt_shift,
+			geom["dir"] as Vector3,
+			weapon_ln,
+			geom["box_size"] as Vector2,
+			exclude
+		)
+		if float(alt_res["depth"]) > raw_depth:
+			raw_depth = float(alt_res["depth"])
+			hit_player = bool(alt_res["overlaps_with_player"])
 
-	var break_threshold: float = float(firearm.get("obstruction_ads_break_threshold"))
-	# Collision policy uses the current sample; smoothing belongs only to the visual pose.
-	# Return a sustained block so another ADS press cannot bypass an earlier threshold edge.
-	return break_threshold < 1.0 and raw_t > 0.0 and raw_t >= break_threshold
+	overlap_depth = raw_depth
+	overlaps_with_player = hit_player
+	allows_blindfire = overlap_depth < _TurnAwayPose.OVERLAP_DEADZONE_M
+
+	# WeaponOverlapView (0x1807a7000): sub-2cm grazes stay in deadzone for pose driving.
+	var effective_depth := 0.0 if allows_blindfire else overlap_depth
+	var origin_z_shift := 0.0 if allows_blindfire else maxf(0.0, container_z_shift)
+
+	var threshold: float = _TurnAwayPose.PLAYER_OVERLAP_THRESHOLD \
+		if overlaps_with_player \
+		else _TurnAwayPose.TURN_AWAY_THRESHOLD
+	var raw_target := effective_depth / maxf(threshold, 0.001)
+
+	var speed_scale := _smooth_scale(firearm)
+	var rate: float = (_TurnAwayPose.IN_SMOOTH_SPEED if raw_target > overlap_value else _TurnAwayPose.OUT_SMOOTH_SPEED) * speed_scale
+	overlap_value += (raw_target - overlap_value) * clampf(delta * rate, 0.0, 1.0)
+
+	var fov_deg := _resolve_camera_fov(wieldables, player)
+	var fov_scale: float = _TurnAwayPose.compute_fov_scale(fov_deg)
+	var normal_fov_scale: float = _TurnAwayPose.compute_normal_fov_scale(fov_scale)
+
+	if overlap_value <= 0.001 and raw_target <= 0.001:
+		overlap_value = 0.0
+		stage2_blend = 0.0
+		strength = 0.0
+		pos_offset = Vector3.ZERO
+		rot_basis = Basis.IDENTITY
+		rot_offset_deg = Vector3.ZERO
+		left_elbow_shift = Vector3.ZERO
+		right_elbow_shift = Vector3.ZERO
+		camera_z_shift = lerpf(camera_z_shift, 0.0, clampf(delta * _TurnAwayPose.BLEND_SPEED, 0.0, 1.0))
+		if absf(camera_z_shift) < 0.0002:
+			camera_z_shift = 0.0
+		return false
+
+	var blend_target := 1.0 if overlap_value > 1.0 else 0.0
+	stage2_blend += (blend_target - stage2_blend) * clampf(delta * _TurnAwayPose.BLEND_SPEED * speed_scale, 0.0, 1.0)
+
+	preset_used = _select_preset(firearm, player)
+	var pose: Dictionary = _TurnAwayPose.evaluate_wieldables_pose(
+		preset_used,
+		overlap_value,
+		stage2_blend,
+		fov_scale,
+		origin_z_shift
+	)
+	pos_offset = pose["pos_offset"] as Vector3
+	rot_basis = pose["rot_basis"] as Basis
+	rot_offset_deg = pose["rot_offset_deg"] as Vector3
+	left_elbow_shift = pose["left_elbow_shift"] as Vector3
+	right_elbow_shift = pose["right_elbow_shift"] as Vector3
+	strength = overlap_value
+
+	var cam_target: float = _TurnAwayPose.evaluate_camera_z_target(overlap_value, normal_fov_scale)
+	camera_z_shift += (cam_target - camera_z_shift) * clampf(delta * _TurnAwayPose.BLEND_SPEED * speed_scale, 0.0, 1.0)
+	if absf(camera_z_shift) < 0.0002 and cam_target == 0.0:
+		camera_z_shift = 0.0
+
+	var bt_var: Variant = firearm.get("obstruction_ads_break_threshold")
+	var break_threshold: float = float(bt_var) if (bt_var is float or bt_var is int) else 0.85
+	if break_threshold >= 1.0:
+		return false
+	var stop_aim_depth := _stop_aiming_depth(firearm)
+	# Interrupt active ADS when physical overlap exceeds STOP_AIMING_AT, and gate new ADS
+	# entry whenever TurnAway.OverlapValue > READY_TO_AIM_OVERLAP (0.25) per IsHandsReadyToAim.
+	return overlap_depth > stop_aim_depth or overlap_value > _TurnAwayPose.READY_TO_AIM_OVERLAP
 
 
-## Park the cast on the volume the gun occupies at REST.
-##
-## Markers are measured in Wieldables-space because sway, sprint pose, bob and the
-## obstruction offset itself all move the *Wieldables node* — never the gun inside it.
-## So a marker's position relative to Wieldables is pure rest geometry, and feeding it to a
-## cast parented to Head (Wieldables' rest transform there is identity) means the cast asks
-## "where would the gun be if nothing pushed it" — which is why _apply_pose pushing Wieldables
-## cannot feed back into the probe. ADS moves the gun *within* Wieldables, so it is tracked.
-func _fit_cast(cast: ShapeCast3D, wieldables: Node3D, firearm: Node) -> bool:
+func _measure_weapon_geometry(wieldables: Node3D, firearm: Node) -> Dictionary:
 	var grip_n := firearm.get("grip_point") as Node3D
 	var muzzle_n := firearm.get("bullet_point") as Node3D
 	if grip_n == null or muzzle_n == null:
-		return false
-	var box := cast.shape as BoxShape3D
-	if box == null:
-		return false
+		return {}
 
 	var w_inv := wieldables.global_transform.affine_inverse()
 	var grip: Vector3 = w_inv * grip_n.global_position
 	var muzzle: Vector3 = w_inv * muzzle_n.global_position
-	var axis := muzzle - grip
-	var barrel_len := axis.length()
-	if barrel_len < 0.05:
-		return false
 
-	var size: Vector2 = firearm.get("obstruction_box_size")
-	box.size = Vector3(maxf(size.x, 0.01), maxf(size.y, 0.01), BOX_DEPTH)
-	var dir := axis / barrel_len
-	# looking_at() is degenerate when the barrel is parallel to its up vector. In
-	# Wieldables-space the barrel is ~forward for every weapon we ship (aim pitch lives on
-	# Head, above this frame), so this only guards a weapon authored pointing straight up.
-	var up := Vector3.UP if absf(dir.dot(Vector3.UP)) < 0.99 else Vector3.BACK
-	cast.position = grip
-	cast.basis = Basis.looking_at(dir, up)
-	# looking_at puts the barrel on -Z, which is also the direction target_position sweeps.
-	cast.target_position = Vector3(0.0, 0.0, -barrel_len)
+	# Align bore rear vertically with the barrel when %Grip_Point sits down on the pistol grip,
+	# so short pistols do not angle their probe 20 deg skyward from bottom-of-grip to slide.
+	var bore_rear := grip
+	if absf(muzzle.z - grip.z) > 0.05 and absf(muzzle.y - grip.y) <= MAX_GRIP_DROP_BELOW_BORE_M:
+		bore_rear.y = muzzle.y
+
+	var axis := muzzle - bore_rear
+	var axis_len := axis.length()
+	if axis_len < 0.04:
+		axis = muzzle - grip
+		axis_len = axis.length()
+		if axis_len < 0.04:
+			return {}
+		bore_rear = grip
+
+	var dir := axis / axis_len
+	var muzzle_ext := 0.0
+	if firearm.has_method("get_obstruction_muzzle_extension"):
+		muzzle_ext = maxf(0.0, float(firearm.call("get_obstruction_muzzle_extension")))
+
+	var gun_base := bore_rear - dir * GUN_BASE_BEHIND_GRIP_M
+	var raw_ln := (muzzle - gun_base).length() + muzzle_ext
+	var computed_ln := maxf(_TurnAwayPose.MIN_WEAPON_LN, raw_ln)
+	var bs_var: Variant = firearm.get("obstruction_box_size")
+	var box_size: Vector2 = bs_var as Vector2 if bs_var is Vector2 else Vector2(0.14, 0.10)
+
+	return {
+		"grip_local": _grip_in_wieldables_space(firearm),
+		"gun_base": gun_base,
+		"dir": dir,
+		"weapon_ln": computed_ln,
+		"box_size": box_size,
+	}
+
+
+func _probe_overlap_ln(
+		cast: ShapeCast3D,
+		origin_head_local: Vector3,
+		dir_head_local: Vector3,
+		length_m: float,
+		box_size: Vector2,
+		exclude: Array
+) -> Dictionary:
+	var box := cast.shape as BoxShape3D
+	if box == null:
+		return {"depth": 0.0, "overlaps_with_player": false}
+
+	box.size = Vector3(maxf(box_size.x, 0.01), maxf(box_size.y, 0.01), BOX_DEPTH)
+	var up := Vector3.UP if absf(dir_head_local.dot(Vector3.UP)) < 0.99 else Vector3.BACK
+	cast.position = origin_head_local
+	cast.basis = Basis.looking_at(dir_head_local, up)
+	cast.target_position = Vector3(0.0, 0.0, -length_m)
 	cast.collision_mask = ENV_MASK
 	cast.collide_with_areas = false
-	return true
 
-
-## 1 - safe_fraction: 0 = barrel clear, 1 = blocked at the grip. Already the graded 0..1 that
-## _apply_pose wants, so no distance falloff curve is needed.
-func _probe(cast: ShapeCast3D, exclude: Array) -> float:
 	cast.clear_exceptions()
 	for rid: RID in exclude:
 		cast.add_exception_rid(rid)
 	cast.force_shapecast_update()
-	if not cast.is_colliding():
-		return 0.0
 
-	# Floors/ramps are not a wall jam. If EVERY hit is floor-like, treat the barrel as clear.
-	var hit_wall := false
-	for i in cast.get_collision_count():
-		var n: Vector3 = cast.get_collision_normal(i)
-		# Initial overlaps can have no separating normal. Treat those as blocked, not clear.
-		if n.length_squared() <= 0.0001 or n.normalized().dot(Vector3.UP) <= FLOOR_NORMAL_DOT:
-			hit_wall = true
-			break
-	if not hit_wall:
-		return 0.0
+	var best_depth := 0.0
+	var hit_live_actor := false
 
-	return clampf(1.0 - cast.get_closest_collision_safe_fraction(), 0.0, 1.0)
+	if cast.is_colliding():
+		var valid_wall_hit := false
+		for i in cast.get_collision_count():
+			var n: Vector3 = cast.get_collision_normal(i)
+			if n.length_squared() <= 0.0001 or n.normalized().dot(Vector3.UP) <= FLOOR_NORMAL_DOT:
+				valid_wall_hit = true
+				if _is_live_character_collider(cast.get_collider(i)):
+					hit_live_actor = true
+				break
+		if valid_wall_hit:
+			var safe_frac := clampf(cast.get_closest_collision_safe_fraction(), 0.0, 1.0)
+			best_depth = maxf(0.0, length_m * (1.0 - safe_frac))
+
+	# Tarkov OverlapLn Probe 2 (0x1807a23f0 lines 211-370): Head centerline -> GunBase raycast.
+	# Prevents leaning (Q/E) or corner peeks from pushing GunBase past a thin doorframe/partition.
+	var head := cast.get_parent_node_3d()
+	var world := cast.get_world_3d()
+	if best_depth <= 0.0 and head != null and world != null:
+		var head_axis_local := Vector3(0.0, origin_head_local.y, 0.0)
+		var from_world := head.to_global(head_axis_local)
+		var to_world := head.to_global(origin_head_local)
+		var seg_len := from_world.distance_to(to_world)
+		if seg_len > 0.01:
+			var query := PhysicsRayQueryParameters3D.create(from_world, to_world, ENV_MASK, exclude)
+			query.collide_with_areas = false
+			query.hit_from_inside = true
+			var hit := world.direct_space_state.intersect_ray(query)
+			if not hit.is_empty():
+				var normal: Vector3 = hit.get("normal", Vector3.ZERO)
+				if normal.length_squared() <= 0.0001 or normal.normalized().dot(Vector3.UP) <= FLOOR_NORMAL_DOT:
+					var hit_pos: Vector3 = hit["position"]
+					var hit_dist := from_world.distance_to(hit_pos)
+					best_depth = length_m + maxf(0.0, seg_len - hit_dist)
+					hit_live_actor = _is_live_character_collider(hit.get("collider"))
+
+	return {
+		"depth": best_depth,
+		"overlaps_with_player": hit_live_actor,
+	}
 
 
-func _decay(delta: float, smooth_speed: float) -> void:
-	var w := _smoothing_weight(maxf(smooth_speed, 1.0), delta)
-	_smoothed_t = lerpf(_smoothed_t, 0.0, w)
-	if _smoothed_t < 0.001:
+func _compute_alternate_ads_hip_shift(firearm: Node) -> Vector3:
+	if not (firearm is Node3D):
+		return Vector3.ZERO
+	var f_node := firearm as Node3D
+	var is_aiming: bool = firearm.has_method("is_ads_active") and (firearm.call("is_ads_active") == true)
+	var interrupted: bool = (firearm.get("_aiming_interrupted_by_overlap") == true)
+	if is_aiming:
+		var def_pos: Variant = firearm.get("default_position")
+		if def_pos is Vector3:
+			return (def_pos as Vector3) - f_node.position
+	elif interrupted:
+		var ads_pos: Variant = firearm.get("_eff_ads_position")
+		if ads_pos is Vector3:
+			return (ads_pos as Vector3) - f_node.position
+	return Vector3.ZERO
+
+
+func _select_preset(firearm: Node, player: Node3D) -> int:
+	if player != null and (player.get("is_prone") == true):
+		return _TurnAwayPose.Preset.PRONE
+	if firearm != null:
+		var wd: Variant = firearm.get("weapon_data")
+		if wd is Resource:
+			var scr: Script = (wd as Resource).get_script() as Script
+			if scr != null and scr.get_global_name() == &"Pistol_Resource":
+				return _TurnAwayPose.Preset.PISTOL
+	return _TurnAwayPose.Preset.RIFLE
+
+
+func _resolve_camera_fov(wieldables: Node3D, player: Node3D) -> float:
+	if player != null:
+		var cam := player.get_node_or_null("Body/Neck/Head/Eyes/Camera") as Camera3D
+		if cam != null:
+			return cam.fov
+	if wieldables != null and wieldables.get_viewport() != null:
+		var vp_cam := wieldables.get_viewport().get_camera_3d()
+		if vp_cam != null:
+			return vp_cam.fov
+	return _TurnAwayPose.FOV_MAX_DEG
+
+
+func _decay(delta: float, firearm: Node) -> void:
+	var scale := _smooth_scale(firearm)
+	var w := clampf(delta * _TurnAwayPose.OUT_SMOOTH_SPEED * scale, 0.0, 1.0)
+	overlap_depth = 0.0
+	overlaps_with_player = false
+	allows_blindfire = true
+	overlap_value = lerpf(overlap_value, 0.0, w)
+	stage2_blend = lerpf(stage2_blend, 0.0, clampf(delta * _TurnAwayPose.BLEND_SPEED * scale, 0.0, 1.0))
+	camera_z_shift = lerpf(camera_z_shift, 0.0, clampf(delta * _TurnAwayPose.BLEND_SPEED * scale, 0.0, 1.0))
+	if overlap_value <= 0.001 and absf(camera_z_shift) <= 0.0002:
 		reset()
 		return
-	strength = _smoothed_t
+	strength = overlap_value
 	pos_offset = pos_offset.lerp(Vector3.ZERO, w)
-	rot_offset_deg = rot_offset_deg.lerp(Vector3.ZERO, w)
+	rot_basis = rot_basis.slerp(Basis.IDENTITY, w).orthonormalized()
+	rot_offset_deg = rot_basis.get_euler(EULER_ORDER_YXZ) * (180.0 / PI)
+	left_elbow_shift = left_elbow_shift.lerp(Vector3.ZERO, w)
+	right_elbow_shift = right_elbow_shift.lerp(Vector3.ZERO, w)
 
 
-func _apply_pose(firearm: Node, t: float) -> void:
-	if t <= 0.0:
-		pos_offset = Vector3.ZERO
-		rot_offset_deg = Vector3.ZERO
-		return
-
-	var pull: float = float(firearm.get("obstruction_pull_back"))
-	var side_amp: float = float(firearm.get("obstruction_side"))
-	var yaw_max: float = float(firearm.get("obstruction_yaw_deg"))
-	var roll_max: float = float(firearm.get("obstruction_roll_deg"))
-	var pitch_max: float = float(firearm.get("obstruction_pitch_deg"))
-
-	# Gentler than t*1.75 — partial/flicker hits no longer hard-snap to 90°.
-	var e := clampf(t, 0.0, 1.0)
-	e = e * e * (3.0 - 2.0 * e)
-
-	pos_offset = Vector3(side_amp * e * CANT_SIDE, 0.0, pull * e)
-	rot_offset_deg = Vector3(-pitch_max * e, -yaw_max * e * CANT_SIDE, roll_max * e * CANT_SIDE)
+func _is_live_character_collider(collider: Variant) -> bool:
+	if not (collider is Node):
+		return false
+	var cur := collider as Node
+	while cur != null:
+		if cur.is_in_group("corpse_ragdoll"):
+			return false
+		if cur.is_in_group("hostile_npc"):
+			return cur.process_mode != Node.PROCESS_MODE_DISABLED
+		cur = cur.get_parent()
+	return false
 
 
 func _build_exclude(player: Node3D, tree: SceneTree) -> Array:
@@ -190,7 +380,7 @@ func _build_exclude(player: Node3D, tree: SceneTree) -> Array:
 			var co := node as CollisionObject3D
 			if co.collision_layer == 0 and co.collision_mask == 0:
 				_exclude_collision_tree(node, exclude)
-			elif node is Node and int(node.get("process_mode")) == int(Node.PROCESS_MODE_DISABLED):
+			elif (node as Node).process_mode == Node.PROCESS_MODE_DISABLED:
 				_exclude_collision_tree(node, exclude)
 
 	return exclude
@@ -215,11 +405,19 @@ func _grip_in_wieldables_space(firearm: Node) -> Vector3:
 	return grip_in_gun
 
 
-func _smooth_speed(firearm: Node) -> float:
+func _stop_aiming_depth(firearm: Node) -> float:
+	if firearm != null:
+		var custom_depth: Variant = firearm.get("obstruction_stop_aiming_depth")
+		if custom_depth is float or custom_depth is int:
+			return maxf(0.01, float(custom_depth))
+	return DEFAULT_STOP_AIMING_DEPTH_M
+
+
+func _smooth_scale(firearm: Node) -> float:
 	if firearm == null:
-		return 16.0
-	return maxf(float(firearm.get("obstruction_smooth_speed")), 1.0)
-
-
-static func _smoothing_weight(speed: float, delta: float) -> float:
-	return 1.0 - exp(-maxf(speed, 0.0) * maxf(delta, 0.0))
+		return 1.0
+	var spd_var: Variant = firearm.get("obstruction_smooth_speed")
+	var spd: float = float(spd_var) if (spd_var is float or spd_var is int) else 12.0
+	if spd <= 0.0:
+		return 1.0
+	return clampf(spd / 12.0, 0.5, 3.5)

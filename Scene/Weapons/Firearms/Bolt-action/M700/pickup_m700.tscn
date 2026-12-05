@@ -13,7 +13,7 @@ inventory_item = ExtResource("4_08a6w")
 metadata/_custom_type_script = "uid://di15gqemrkk0x"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ak47col"]
-size = Vector3(0.14, 0.368, 1.6)
+size = Vector3(0.097, 0.256, 1.113)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsed6"]
 resource_name = "2b"
@@ -386,14 +386,14 @@ slot_data = SubResource("Resource_65xvt")
 metadata/_custom_type_script = "uid://b0a3vpjf8hylo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=566114659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, -0.009, -0.12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003, -0.006, -0.083)
 shape = SubResource("BoxShape3D_ak47col")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1270568352]
 bus = &"SFX"
 
 [node name="m700" type="Node3D" parent="." unique_id=1140920897]
-transform = Transform3D(-2.7975288e-08, 0, 0.64, 0, 0.64, 0, -0.64, 0, -2.7975288e-08, 0, 0, 0)
+transform = Transform3D(-1.945782e-08, 0, 0.445143, 0, 0.445143, 0, -0.445143, 0, -1.945782e-08, 0, 0, 0)
 
 [node name="Cube" type="MeshInstance3D" parent="m700" unique_id=1101655010]
 transform = Transform3D(0.2283194, 0, 0, 0, 0.2283194, 0, 0, 0, 0.19379191, 0, 0, 0)

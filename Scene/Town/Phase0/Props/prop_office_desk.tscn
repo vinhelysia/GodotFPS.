@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="1_5xyx8"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="2_883ij"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ihku1"]
+size = Vector3(0.36, 0.72, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wltos"]
+size = Vector3(0.36, 0.72, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2t8tx"]
+size = Vector3(1.5, 0.06, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3j4g"]
+size = Vector3(0.42, 0.28, 0.26)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mge3t"]
+size = Vector3(1.5, 0.78, 0.76)
+
+[node name="PropOfficeDesk" type="StaticBody3D" unique_id=1451180000]
+collision_mask = 0
+
+[node name="PedestalL" type="MeshInstance3D" parent="." unique_id=400897937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.36, 0)
+material_override = ExtResource("1_5xyx8")
+mesh = SubResource("BoxMesh_ihku1")
+
+[node name="PedestalR" type="MeshInstance3D" parent="." unique_id=623589970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.36, 0)
+material_override = ExtResource("1_5xyx8")
+mesh = SubResource("BoxMesh_wltos")
+
+[node name="Desktop" type="MeshInstance3D" parent="." unique_id=514379535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+material_override = ExtResource("1_5xyx8")
+mesh = SubResource("BoxMesh_2t8tx")
+
+[node name="TerminalBox" type="MeshInstance3D" parent="." unique_id=1091029039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.92, -0.15)
+material_override = ExtResource("2_883ij")
+mesh = SubResource("BoxMesh_m3j4g")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=176700326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("BoxShape3D_mge3t")

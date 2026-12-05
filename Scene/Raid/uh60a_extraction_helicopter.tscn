@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Vehicles/UH60A/UH60A_Extraction.glb" id="1_12t6c"]
+[ext_resource type="Shader" path="res://Assets/Shaders/helicopter_rotor_blur.gdshader" id="2_uagt7"]
+[ext_resource type="Script" path="res://Scripts/Raid/helicopter_rotor_lod.gd" id="3_xh14c"]
+[ext_resource type="Script" path="res://Scripts/Raid/helicopter_pilot_crew.gd" id="4_0ikda"]
+[ext_resource type="PackedScene" path="res://Assets/Vehicles/UH60A/UH60A_FlightCrew.glb" id="5_diych"]
+[ext_resource type="Script" path="res://Scripts/Raid/helicopter_audio_controller.gd" id="6_djf8e"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Vehicles/Helicopter/eft_helicopter_approach.wav" id="7_jpyfb"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Vehicles/Helicopter/eft_helicopter_landing.wav" id="8_fd27x"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Vehicles/Helicopter/eft_helicopter_idle_loop.wav" id="9_qcsxb"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Vehicles/Helicopter/eft_heli_door_open.wav" id="10_tb7hy"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Vehicles/Helicopter/eft_heli_door_close.wav" id="11_fnqvp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5yddp"]
+render_priority = 0
+resource_local_to_scene = true
+shader = ExtResource("2_uagt7")
+shader_parameter/rpm_ratio = 0.0
+shader_parameter/blade_count = 4.0
+shader_parameter/angular_speed = 29.0
+shader_parameter/disc_base_opacity = 0.24
+shader_parameter/streak_opacity = 0.44
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_oxxj0"]
+size = Vector2(16.48, 16.48)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_da54r"]
+render_priority = 0
+resource_local_to_scene = true
+shader = ExtResource("2_uagt7")
+shader_parameter/rpm_ratio = 0.0
+shader_parameter/blade_count = 4.0
+shader_parameter/angular_speed = 68.0
+shader_parameter/disc_base_opacity = 0.28
+shader_parameter/streak_opacity = 0.46
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rrdak"]
+size = Vector2(2.71, 2.71)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q6j0l"]
+size = Vector3(2.32, 0.694, 2.08)
+
+[sub_resource type="ConvexPolygonShape3D" id="BoardingSill"]
+points = PackedVector3Array(-0.6, -0.12, -0.765, 0.6, -0.12, -0.765, 0.6, -0.019, -0.765, -0.6, 0.701, -0.765, -0.6, -0.12, 0.765, 0.6, -0.12, 0.765, 0.6, -0.019, 0.765, -0.6, 0.701, 0.765)
+
+[sub_resource type="BoxShape3D" id="CabinRoofShape"]
+size = Vector3(2.30, 0.14, 2.08)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27a7h"]
+size = Vector3(2.16, 1.9, 3.23)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hk4yr"]
+size = Vector3(2.1, 2, 4.77)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6b1m"]
+size = Vector3(0.95, 1.65, 5.2)
+
+[node name="UH60ABlackHawk" type="Node3D" unique_id=234816661]
+
+[node name="UH60A_Model" parent="." unique_id=1268817244 instance=ExtResource("1_12t6c")]
+
+[node name="RotorBlurDiscs" type="Node3D" parent="." unique_id=462772305]
+
+[node name="MainRotorBlurDisc" type="MeshInstance3D" parent="RotorBlurDiscs" unique_id=1817285908]
+position = Vector3(0, 3.765, 0)
+visible = false
+material_override = SubResource("ShaderMaterial_5yddp")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_oxxj0")
+
+[node name="TailRotorBlurDisc" type="MeshInstance3D" parent="RotorBlurDiscs" unique_id=823993094]
+position = Vector3(0.34, 3.78741, 9.88475)
+rotation = Vector3(0, 0, -1.5707963)
+visible = false
+material_override = SubResource("ShaderMaterial_da54r")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_rrdak")
+
+[node name="HelicopterRotorLod" type="Node" parent="." unique_id=1577959621 node_paths=PackedStringArray("animation_player", "main_rotor_mesh", "tail_rotor_mesh", "main_blur_disc", "tail_blur_disc")]
+script = ExtResource("3_xh14c")
+animation_player = NodePath("../UH60A_Model/AnimationPlayer")
+main_rotor_mesh = NodePath("../UH60A_Model/UH-60A | Airframe datum/UH60A_Main_rotor")
+tail_rotor_mesh = NodePath("../UH60A_Model/UH-60A | Airframe datum/UH60A_Tail_rotor")
+main_blur_disc = NodePath("../RotorBlurDiscs/MainRotorBlurDisc")
+tail_blur_disc = NodePath("../RotorBlurDiscs/TailRotorBlurDisc")
+door_clips = PackedStringArray("Open cabin doors", "Close cabin doors")
+
+[node name="CockpitPilotCrew" type="Node3D" parent="." unique_id=1506890634 node_paths=PackedStringArray("pilot_operator", "copilot_operator", "rotor_lod")]
+script = ExtResource("4_0ikda")
+pilot_operator = NodePath("Pilot_StarboardCmdr")
+copilot_operator = NodePath("CoPilot_Port")
+rotor_lod = NodePath("../HelicopterRotorLod")
+
+[node name="Pilot_StarboardCmdr" parent="CockpitPilotCrew" unique_id=1239070134 instance=ExtResource("5_diych")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.555, 0.89, -2.62)
+
+[node name="CoPilot_Port" parent="CockpitPilotCrew" unique_id=806488008 instance=ExtResource("5_diych")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.555, 0.89, -2.62)
+
+[node name="HelicopterAudioController" type="Node3D" parent="." unique_id=1401378588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+script = ExtResource("6_djf8e")
+approach_stream = ExtResource("7_jpyfb")
+landing_stream = ExtResource("8_fd27x")
+idle_loop_stream = ExtResource("9_qcsxb")
+door_open_stream = ExtResource("10_tb7hy")
+door_close_stream = ExtResource("11_fnqvp")
+
+[node name="RotorTurbineAudio" type="AudioStreamPlayer3D" parent="HelicopterAudioController" unique_id=2004656443]
+unit_size = 40.0
+max_distance = 220.0
+
+[node name="CabinDoorAudio" type="AudioStreamPlayer3D" parent="HelicopterAudioController" unique_id=1743494107]
+unit_size = 18.0
+max_distance = 75.0
+
+[node name="CabinWalkCollider" type="StaticBody3D" parent="." unique_id=1255851306]
+
+[node name="Col_CabinFloor" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=2087836821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.347, -0.04)
+shape = SubResource("BoxShape3D_q6j0l")
+
+[node name="Col_StepPort" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=1371451078]
+position = Vector3(-1.74, 0, 0.069)
+rotation = Vector3(0, 3.1415927, 0)
+shape = SubResource("BoardingSill")
+
+[node name="Col_StepStarboard" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=1609900304]
+position = Vector3(1.74, 0, 0.069)
+shape = SubResource("BoardingSill")
+
+[node name="Col_CabinRoof" type="CollisionShape3D" parent="CabinWalkCollider"]
+position = Vector3(0, 2.098, -0.04)
+shape = SubResource("CabinRoofShape")
+
+[node name="Col_CockpitNose" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=473001752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -2.745)
+shape = SubResource("BoxShape3D_27a7h")
+
+[node name="Col_AftFuselage" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=647784243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 3.215)
+shape = SubResource("BoxShape3D_hk4yr")
+
+[node name="Col_TailBoom" type="CollisionShape3D" parent="CabinWalkCollider" unique_id=1799522196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 8.2)
+shape = SubResource("BoxShape3D_b6b1m")
+
+[node name="CabinInteriorLight" type="OmniLight3D" parent="." unique_id=2123726942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, -0.18)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.08
+light_specular = 0.22
+omni_range = 2.8
+omni_attenuation = 0.75
+
+[node name="CockpitInstrumentLight" type="OmniLight3D" parent="." unique_id=955270635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.78, -2.95)
+light_color = Color(0.88, 0.94, 1, 1)
+light_energy = 0.54
+light_specular = 0.15
+omni_range = 1.85
+omni_attenuation = 0.65
+
+[node name="NoseLandingSpot" type="SpotLight3D" parent="." unique_id=133650795]
+transform = Transform3D(1, 0, 0, 0, 0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0.72, -4.25)
+light_color = Color(1, 0.95, 0.84, 1)
+light_energy = 6.0
+spot_range = 36.0
+spot_angle = 38.0

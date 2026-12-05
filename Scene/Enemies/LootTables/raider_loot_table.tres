@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="LootTable" format=3 uid="uid://dwryj2adxm4ko"]
+
+[ext_resource type="Script" uid="uid://bw38ep6ean3wy" path="res://Scripts/Inventory/Loot/LootDropEntry.gd" id="1_h725r"]
+[ext_resource type="Resource" uid="uid://d124afhyrs4hi" path="res://Scene/Items/Bullets/76239/7.62x39mm_BP_Item.tres" id="2_syqig"]
+[ext_resource type="Resource" uid="uid://b4jf372h4li0b" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="3_wbd2w"]
+[ext_resource type="Resource" path="res://Scene/Items/Keys/command_vault_keycard.tres" id="4_pl2oa"]
+[ext_resource type="Script" uid="uid://dj1uuvia16dhm" path="res://Scripts/Inventory/Loot/BaseLootTable.gd" id="5_gvi4q"]
+
+[sub_resource type="Resource" id="Resource_gpqrw"]
+script = ExtResource("1_h725r")
+name = "7.62x39mm BP"
+droptype = 1
+weight = 45.0
+inventory_item = ExtResource("2_syqig")
+quantity_min = 10
+quantity_max = 20
+
+[sub_resource type="Resource" id="Resource_wdyv0"]
+script = ExtResource("1_h725r")
+name = "Emergency Injector"
+weight = 30.0
+inventory_item = ExtResource("3_wbd2w")
+quantity_max = 1
+
+[sub_resource type="Resource" id="Resource_3cxfh"]
+script = ExtResource("1_h725r")
+name = "Command Vault Keycard"
+weight = 25.0
+inventory_item = ExtResource("4_pl2oa")
+quantity_max = 1
+
+[resource]
+script = ExtResource("5_gvi4q")
+drops = Array[ExtResource("1_h725r")]([SubResource("Resource_gpqrw"), SubResource("Resource_wdyv0"), SubResource("Resource_3cxfh")])

@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://gje0s6n14lqw"]
 
 [ext_resource type="Script" uid="uid://1rqxq3hel2vu" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153.gd" id="1_script"]
-[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_data.tres" id="2_data"]
-[ext_resource type="PackedScene" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_shell_casing_fx.tscn" id="3_shell_fx"]
-[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/shell_ejection.tres" id="4_shell_prof"]
+[ext_resource type="Resource" uid="uid://bbqvpesgfsmv" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_data.tres" id="2_data"]
+[ext_resource type="PackedScene" uid="uid://ctayai2vfegfy" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_shell_casing_fx.tscn" id="3_shell_fx"]
+[ext_resource type="Resource" uid="uid://5vh6x0q45tan" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/shell_ejection.tres" id="4_shell_prof"]
 [ext_resource type="PackedScene" uid="uid://caqvuhqjw85s" path="res://Scene/VFX/MuzzleFlash/rifle_flash.tscn" id="5_flash"]
-[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/native_recoil.tres" id="6_recoil"]
+[ext_resource type="Resource" uid="uid://x7igw4s261eb" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/native_recoil.tres" id="6_recoil"]
 [ext_resource type="PackedScene" uid="uid://dv02ywkjvxuwh" path="res://Assets/Weapons/FirstPersonArms/tarkov_spear_arms.tscn" id="7_arms"]
 [ext_resource type="Script" uid="uid://cqpy1l5noeia0" path="res://Scripts/Weapons/Helpers/first_person_forearm_twist.gd" id="8_twist"]
 [ext_resource type="AnimationLibrary" uid="uid://b5xk55gla4ug" path="res://Assets/Weapons/FirstPersonArms/mp153_core_animations.tres" id="9_anims"]
-[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/mp153_left_support.tres" id="10_grip_l"]
-[ext_resource type="Resource" path="res://Assets/Weapons/FirstPersonArms/Grips/mp153_right_grip.tres" id="11_grip_r"]
+[ext_resource type="Resource" uid="uid://cx46j7ll1nch1" path="res://Assets/Weapons/FirstPersonArms/Grips/mp153_left_support.tres" id="10_grip_l"]
+[ext_resource type="Resource" uid="uid://cdrsml6b31b32" path="res://Assets/Weapons/FirstPersonArms/Grips/mp153_right_grip.tres" id="11_grip_r"]
 [ext_resource type="PackedScene" uid="uid://c6n2a5lxmwqts" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_receiver.glb" id="12_glb_rec"]
 [ext_resource type="PackedScene" uid="uid://dhoy4vfkvaknd" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_tube_4.glb" id="13_glb_t4"]
 [ext_resource type="PackedScene" uid="uid://b34cra66rs4iq" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/Models/mp153_tube_7.glb" id="14_glb_t7"]
@@ -25,6 +25,8 @@
 [ext_resource type="AudioStream" uid="uid://5ogorar1nyjf" path="res://Assets/SFX/Firearm/MP153/mp153_draw.wav" id="23_wav"]
 [ext_resource type="AudioStream" uid="uid://b762evl4prphi" path="res://Assets/SFX/Firearm/MP153/mp153_dry_fire.wav" id="24_wav"]
 [ext_resource type="AudioStream" uid="uid://dx4taw5nq3jb0" path="res://Assets/SFX/Firearm/MP153/mp153_fire_01.wav" id="25_wav"]
+[ext_resource type="ArrayMesh" uid="uid://b8uv1rlpaf7e4" path="res://Assets/Weapons/FirstPersonArms/Pilots/ak47_mannequin_hands_mesh.res" id="26_13euk"]
+[ext_resource type="Skin" uid="uid://jthmv7j475kh" path="res://Assets/Weapons/FirstPersonArms/Pilots/ak47_mannequin_hands_skin.res" id="27_73t2s"]
 [ext_resource type="AudioStream" uid="uid://b013hfddf56li" path="res://Assets/SFX/Firearm/MP153/mp153_fire_silenced.wav" id="27_wav"]
 [ext_resource type="AudioStream" uid="uid://bomasctrvs8bb" path="res://Assets/SFX/Firearm/MP153/mp153_gun_flip.wav" id="28_wav"]
 [ext_resource type="AudioStream" uid="uid://dwndk2m7cnv1y" path="res://Assets/SFX/Firearm/MP153/mp153_hammer.wav" id="29_wav"]
@@ -160,13 +162,19 @@ left_grip_reference = NodePath("Model/FirstPersonArms/Skeleton3D/WeaponBone/Left
 right_grip_reference = NodePath("Model/FirstPersonArms/Skeleton3D/WeaponBone/RightGripReference")
 blend_weapon_grips = true
 
-[node name="Palm" parent="FirstPersonArms/RightTarget" parent_id_path=PackedInt32Array(864423808, 666959183) index="0" unique_id=609683876]
+[node name="RightTarget" parent="FirstPersonArms" index="0" unique_id=666959183]
+transform = Transform3D(0.21506536, 0.07317788, -0.9738541, -0.25438187, 0.9669634, 0.01648254, 0.9428875, 0.244186, 0.22657537, -0.20412567, 1.4140812, 0.16133532)
+
+[node name="Palm" parent="FirstPersonArms/RightTarget" index="0" unique_id=609683876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="RightElbow" parent="FirstPersonArms" index="1" unique_id=2117919006]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5359764, 1.1655318, -0.08585577)
 
-[node name="Palm" parent="FirstPersonArms/LeftTarget" parent_id_path=PackedInt32Array(864423808, 1938277656) index="0" unique_id=633273792]
+[node name="LeftTarget" parent="FirstPersonArms" index="2" unique_id=1938277656]
+transform = Transform3D(-0.5476874, -0.8366798, 0.0023382306, 0.16828871, -0.11289786, -0.97925127, 0.8195837, -0.53593016, 0.20263657, -0.11799161, 1.3721904, 0.5807283)
+
+[node name="Palm" parent="FirstPersonArms/LeftTarget" index="0" unique_id=633273792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="LeftElbow" parent="FirstPersonArms" index="3" unique_id=1509815418]
@@ -304,6 +312,10 @@ bones/44/position = Vector3(0, 0, 0)
 bones/44/rotation = Quaternion(0, 0, 0, 1)
 bones/45/position = Vector3(-0.15682562, 1.4139562, 0.01742817)
 bones/45/rotation = Quaternion(0, 1, 1.4882225e-08, 0)
+
+[node name="ArmsMesh" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="0" unique_id=627525783]
+mesh = ExtResource("26_13euk")
+skin = ExtResource("27_73t2s")
 
 [node name="ArmsIK" parent="FirstPersonArms/Model/FirstPersonArms/Skeleton3D" index="1" unique_id=1871638475]
 settings/0/pole_direction = 6

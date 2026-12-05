@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/Loot/LootDropEntry.gd" id="1_t3wqa"]
+[ext_resource type="Resource" path="res://Scene/Items/Keys/command_vault_keycard.tres" id="2_73cei"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Coins.tres" id="3_tcq46"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="4_d8ksv"]
+[ext_resource type="Script" path="res://Scripts/Inventory/Loot/BaseLootTable.gd" id="5_pas34"]
+
+[sub_resource type="Resource" id="Resource_67j3j"]
+script = ExtResource("1_t3wqa")
+name = "Command Vault Keycard"
+droptype = 1
+inventory_item = ExtResource("2_73cei")
+quantity_max = 1
+
+[sub_resource type="Resource" id="Resource_ti2f1"]
+script = ExtResource("1_t3wqa")
+name = "Convoy Fare Coins (50 Cr)"
+droptype = 1
+inventory_item = ExtResource("3_tcq46")
+quantity_min = 10
+quantity_max = 10
+
+[sub_resource type="Resource" id="Resource_amjnw"]
+script = ExtResource("1_t3wqa")
+name = "Emergency Injector"
+droptype = 1
+inventory_item = ExtResource("4_d8ksv")
+quantity_max = 1
+
+[resource]
+script = ExtResource("5_pas34")
+drops = Array[ExtResource("1_t3wqa")]([SubResource("Resource_67j3j"), SubResource("Resource_ti2f1"), SubResource("Resource_amjnw")])

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Props/cogito_object.gd" id="1_vcjs2"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="2_gan5q"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="3_daq17"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="4_3lipm"]
+[ext_resource type="Script" path="res://Scripts/Interaction/PickupComponent.gd" id="5_wsg20"]
+[ext_resource type="Resource" path="res://Scene/Items/Quest/encrypted_raid_intel.tres" id="6_kli71"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="7_4glfa"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_brilq"]
+material = ExtResource("2_gan5q")
+size = Vector3(0.24, 0.04, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j4av8"]
+material = ExtResource("3_daq17")
+size = Vector3(0.16, 0.016, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sp2uu"]
+size = Vector3(0.26, 0.06, 0.17)
+
+[sub_resource type="Resource" id="Resource_cc8tf"]
+resource_local_to_scene = true
+script = ExtResource("7_4glfa")
+inventory_item = ExtResource("6_kli71")
+
+[node name="Pickup_EncryptedIntel" type="RigidBody3D" unique_id=1623165617]
+collision_layer = 3
+script = ExtResource("1_vcjs2")
+cogito_name = "Encrypted Raid Intel Drive"
+
+[node name="DriveBody" type="MeshInstance3D" parent="." unique_id=482551233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_brilq")
+
+[node name="StatusBar" type="MeshInstance3D" parent="." unique_id=1714253919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.048, 0)
+mesh = SubResource("BoxMesh_j4av8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1123209772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+shape = SubResource("BoxShape3D_sp2uu")
+
+[node name="PickupComponent" type="Node3D" parent="." unique_id=600210902 instance=ExtResource("4_3lipm")]
+script = ExtResource("5_wsg20")
+slot_data = SubResource("Resource_cc8tf")
+input_map_action = "interact"
+interaction_text = "INTERACT_Pick_up"
+ignore_open_gui = false

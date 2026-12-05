@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/World/turnwheel_blast_gate.gd" id="1_x1c8h"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/beltHandle2.ogg" id="2_xa0iw"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_red_prop.tres" id="3_7o1gi"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="4_uthyy"]
+[ext_resource type="Script" path="res://Scripts/Props/cogito_turnwheel.gd" id="5_uomhy"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="6_6wqm2"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="7_kqaoc"]
+[ext_resource type="Script" path="res://Scripts/Interaction/HoldInteraction.gd" id="8_gvwag"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_s2qeo"]
+material = ExtResource("3_7o1gi")
+size = Vector3(2.56, 2.4, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_517pv"]
+material = ExtResource("4_uthyy")
+size = Vector3(2.4, 0.24, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h10d6"]
+size = Vector3(2.56, 2.4, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ne0ys"]
+material = ExtResource("6_6wqm2")
+size = Vector3(0.42, 1.16, 0.34)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hktf"]
+size = Vector3(0.52, 1.24, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1kym5"]
+material = ExtResource("7_kqaoc")
+size = Vector3(0.16, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nuskg"]
+material = ExtResource("4_uthyy")
+size = Vector3(0.64, 0.09, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibr0m"]
+material = ExtResource("4_uthyy")
+size = Vector3(0.09, 0.26, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mrele"]
+material = ExtResource("4_uthyy")
+size = Vector3(0.09, 0.26, 0.05)
+
+[node name="PropTurnwheelBlastGate" type="Node3D" unique_id=440369665 node_paths=PackedStringArray("turnwheel", "gate_body")]
+script = ExtResource("1_x1c8h")
+turnwheel = NodePath("TurnwheelStand")
+gate_body = NodePath("ShutterBody")
+open_offset = Vector3(-2.35, 0, 0)
+gate_sound = ExtResource("2_xa0iw")
+
+[node name="ShutterBody" type="AnimatableBody3D" parent="." unique_id=1317177564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.22, -0.33)
+
+[node name="ShutterPlate" type="MeshInstance3D" parent="ShutterBody" unique_id=651797303]
+mesh = SubResource("BoxMesh_s2qeo")
+
+[node name="HazardBand" type="MeshInstance3D" parent="ShutterBody" unique_id=1848307379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.055)
+mesh = SubResource("BoxMesh_517pv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShutterBody" unique_id=1719030926]
+shape = SubResource("BoxShape3D_h10d6")
+
+[node name="TurnwheelStand" type="StaticBody3D" parent="." unique_id=21461695 node_paths=PackedStringArray("wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0, 0.62)
+collision_layer = 3
+script = ExtResource("5_uomhy")
+wheel = NodePath("Wheel")
+rotation_axis = Vector3(0, 0, 1)
+turn_degrees = 140.0
+open_prompt = "Crank Open Blast Gate"
+close_prompt = "Seal Blast Gate"
+display_name = "Ordnance Cage Valve"
+press_sound = ExtResource("2_xa0iw")
+
+[node name="Pedestal" type="MeshInstance3D" parent="TurnwheelStand" unique_id=947429831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+mesh = SubResource("BoxMesh_ne0ys")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TurnwheelStand" unique_id=1419549997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.05)
+shape = SubResource("BoxShape3D_3hktf")
+
+[node name="Wheel" type="Node3D" parent="TurnwheelStand" unique_id=547559801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.96, 0.22)
+
+[node name="Hub" type="MeshInstance3D" parent="TurnwheelStand/Wheel" unique_id=569902435]
+mesh = SubResource("BoxMesh_1kym5")
+
+[node name="SpokeH" type="MeshInstance3D" parent="TurnwheelStand/Wheel" unique_id=1412002750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.065)
+mesh = SubResource("BoxMesh_nuskg")
+
+[node name="SpokeVTop" type="MeshInstance3D" parent="TurnwheelStand/Wheel" unique_id=1594907750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0.065)
+mesh = SubResource("BoxMesh_ibr0m")
+
+[node name="SpokeVBot" type="MeshInstance3D" parent="TurnwheelStand/Wheel" unique_id=112448033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19, 0.065)
+mesh = SubResource("BoxMesh_mrele")
+
+[node name="HoldInteraction" type="Node3D" parent="TurnwheelStand" unique_id=312342777]
+script = ExtResource("8_gvwag")
+hold_time = 2.0
+input_map_action = "interact"
+interaction_text = "Crank Open Blast Gate"
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1603576900]

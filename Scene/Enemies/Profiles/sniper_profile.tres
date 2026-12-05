@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AIProfile" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/AIProfile.gd" id="1_xavfk"]
+
+[resource]
+script = ExtResource("1_xavfk")
+fov_degrees = 115.0
+sight_range = 64.0
+accuracy = 0.44
+fire_rate_skill = 0.8
+preferred_engage_range = 42.0
+strafe_after_shots = 1
+burst_rounds_min = 1
+burst_rounds_max = 1
+burst_pause_min = 0.45
+burst_pause_max = 0.95
+under_fire_hold = 3.2
+suppress_window = 3.8
+aim_settle_time = 0.82
+first_shot_spread_mult = 1.12
+search_timeout = 22.0

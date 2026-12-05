@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="1_ioeap"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_light_prop.tres" id="2_fr2ad"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cn0fg"]
+size = Vector3(1.05, 0.96, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lo5a5"]
+size = Vector3(1.03, 0.36, 1.98)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iuyjk"]
+size = Vector3(0.96, 0.16, 1.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4mptt"]
+size = Vector3(1.05, 0.56, 2.06)
+
+[node name="PropBedFrame" type="StaticBody3D" unique_id=613838422]
+collision_mask = 0
+
+[node name="Headboard" type="MeshInstance3D" parent="." unique_id=1689123578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -1)
+material_override = ExtResource("1_ioeap")
+mesh = SubResource("BoxMesh_cn0fg")
+
+[node name="Frame" type="MeshInstance3D" parent="." unique_id=113121162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.03)
+material_override = ExtResource("1_ioeap")
+mesh = SubResource("BoxMesh_lo5a5")
+
+[node name="Mattress" type="MeshInstance3D" parent="." unique_id=1297929832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.04)
+material_override = ExtResource("2_fr2ad")
+mesh = SubResource("BoxMesh_iuyjk")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=382148652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("BoxShape3D_4mptt")

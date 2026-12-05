@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="RaidLootPool" format=3 uid="uid://c4joke3igt4vr"]
+
+[ext_resource type="Script" uid="uid://c8sib08aghv1q" path="res://Scripts/Raid/raid_loot_entry.gd" id="1_wmjg5"]
+[ext_resource type="Resource" uid="uid://d124afhyrs4hi" path="res://Scene/Items/Bullets/76239/7.62x39mm_BP_Item.tres" id="2_yu48r"]
+[ext_resource type="Script" uid="uid://bsyqh0q53gv8h" path="res://Scripts/Raid/raid_loot_pool.gd" id="3_ptqpm"]
+[ext_resource type="Resource" uid="uid://bd023s7vc1tau" path="res://Scene/Items/Attachments/ak_mag_30.tres" id="4_odw2a"]
+[ext_resource type="Resource" uid="uid://bkhy70nt6a5ec" path="res://Scene/Items/Attachments/ak_mag_rpk_40.tres" id="5_0usjt"]
+[ext_resource type="Resource" uid="uid://jsv6iiccs2u0" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp6_ammo.tres" id="6_021pf"]
+[ext_resource type="Resource" uid="uid://dd171sxc7arks" path="res://Scene/Items/Bullets/76251/7_62x51mm_M61_item.tres" id="7_3odso"]
+[ext_resource type="Resource" uid="uid://23sre03ij8qj" path="res://Scene/Items/Attachments/tac30_scope_item.tres" id="8_3xs3q"]
+[ext_resource type="Resource" uid="uid://b8kt4k3adjaih" path="res://Scene/Items/Attachments/elcan_specter_item.tres" id="9_74iie"]
+[ext_resource type="Resource" uid="uid://c8qfghv0thl7v" path="res://Scene/Items/Attachments/suppressor_item.tres" id="10_gfato"]
+[ext_resource type="Resource" uid="uid://7rfdom1uk8ov" path="res://Scene/Items/Attachments/foregrip_item.tres" id="11_7i5wp"]
+[ext_resource type="Resource" uid="uid://bfe0g32afllcl" path="res://Scene/Items/Attachments/red_dot_item.tres" id="12_wlp37"]
+[ext_resource type="Resource" uid="uid://b4jf372h4li0b" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="13_2hmto"]
+
+[sub_resource type="Resource" id="Resource_gdx1g"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("2_yu48r")
+min_quantity = 15
+max_quantity = 30
+
+[sub_resource type="Resource" id="Resource_jypt8"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("4_odw2a")
+weight = 20.0
+
+[sub_resource type="Resource" id="Resource_t4ur6"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("5_0usjt")
+
+[sub_resource type="Resource" id="Resource_2lhgt"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("6_021pf")
+weight = 14.0
+min_quantity = 15
+max_quantity = 30
+
+[sub_resource type="Resource" id="Resource_68dam"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("7_3odso")
+weight = 14.0
+min_quantity = 10
+max_quantity = 20
+
+[sub_resource type="Resource" id="Resource_g8kr1"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("8_3xs3q")
+weight = 12.0
+
+[sub_resource type="Resource" id="Resource_c2mkc"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("9_74iie")
+
+[sub_resource type="Resource" id="Resource_56yj5"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("10_gfato")
+weight = 12.0
+
+[sub_resource type="Resource" id="Resource_l8umr"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("11_7i5wp")
+weight = 14.0
+
+[sub_resource type="Resource" id="Resource_oee3r"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("12_wlp37")
+weight = 16.0
+
+[sub_resource type="Resource" id="Resource_xtjd2"]
+script = ExtResource("1_wmjg5")
+item = ExtResource("13_2hmto")
+weight = 14.0
+
+[resource]
+script = ExtResource("3_ptqpm")
+pool_name = "High-Tier Ordnance Cache"
+min_rolls = 3
+max_rolls = 5
+guaranteed_items = Array[ExtResource("1_wmjg5")]([SubResource("Resource_gdx1g")])
+weighted_items = Array[ExtResource("1_wmjg5")]([SubResource("Resource_jypt8"), SubResource("Resource_t4ur6"), SubResource("Resource_2lhgt"), SubResource("Resource_68dam"), SubResource("Resource_g8kr1"), SubResource("Resource_c2mkc"), SubResource("Resource_56yj5"), SubResource("Resource_l8umr"), SubResource("Resource_oee3r"), SubResource("Resource_xtjd2")])

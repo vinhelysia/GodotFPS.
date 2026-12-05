@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="1_6yyfh"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="2_iubgo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pbqjg"]
+size = Vector3(1.8, 1.95, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvbb2"]
+size = Vector3(1.62, 0.24, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_agf5f"]
+size = Vector3(1.8, 1.95, 0.56)
+
+[node name="PropLockerBank" type="StaticBody3D" unique_id=34117974]
+collision_mask = 0
+
+[node name="Cabinet" type="MeshInstance3D" parent="." unique_id=1891048312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+material_override = ExtResource("1_6yyfh")
+mesh = SubResource("BoxMesh_pbqjg")
+
+[node name="VentTrim" type="MeshInstance3D" parent="." unique_id=283549456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0.28)
+material_override = ExtResource("2_iubgo")
+mesh = SubResource("BoxMesh_lvbb2")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1277979191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("BoxShape3D_agf5f")

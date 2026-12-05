@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="1_b5rj8"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_light_prop.tres" id="2_iwl6w"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_avka2"]
+size = Vector3(1.4, 2.05, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jrw71"]
+size = Vector3(0.06, 1.88, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_27ek0"]
+size = Vector3(1.4, 2.05, 0.6)
+
+[node name="PropWardrobe" type="StaticBody3D" unique_id=867750302]
+collision_mask = 0
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=88296671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+material_override = ExtResource("1_b5rj8")
+mesh = SubResource("BoxMesh_avka2")
+
+[node name="DoorSeam" type="MeshInstance3D" parent="." unique_id=1046835906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0.3)
+material_override = ExtResource("2_iwl6w")
+mesh = SubResource("BoxMesh_jrw71")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=2067549605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, 0)
+shape = SubResource("BoxShape3D_27ek0")

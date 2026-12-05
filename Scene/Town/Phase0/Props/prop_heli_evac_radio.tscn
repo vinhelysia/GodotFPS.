@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Props/cogito_switch.gd" id="1_7f4mk"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/phaserUp5.ogg" id="2_2nmgw"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="3_ctyb4"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="4_sdbx3"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="5_w24rv"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="6_8uxj0"]
+[ext_resource type="Script" path="res://Scripts/Interaction/BasicInteraction.gd" id="7_p6gef"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mhxoh"]
+material = ExtResource("3_ctyb4")
+size = Vector3(0.62, 0.12, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6xqxh"]
+material = ExtResource("4_sdbx3")
+size = Vector3(0.34, 0.76, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bghau"]
+material = ExtResource("5_w24rv")
+size = Vector3(0.56, 0.38, 0.38)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4gubb"]
+material = ExtResource("3_ctyb4")
+size = Vector3(0.05, 0.8, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtcy7"]
+albedo_color = Color(0.98, 0.68, 0.14, 1)
+emission_enabled = true
+emission = Color(0.98, 0.62, 0.1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_ppv8v"]
+material = SubResource("StandardMaterial3D_vtcy7")
+size = Vector3(0.16, 0.09, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v8ixs"]
+albedo_color = Color(0.16, 0.96, 0.48, 1)
+emission_enabled = true
+emission = Color(0.14, 0.95, 0.44, 1)
+emission_energy_multiplier = 2.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_js8sy"]
+material = SubResource("StandardMaterial3D_v8ixs")
+size = Vector3(0.16, 0.09, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iypr"]
+size = Vector3(0.64, 1.7, 0.52)
+
+[node name="PropHeliEvacRadio" type="StaticBody3D" unique_id=82766641 node_paths=PackedStringArray("prompt_marker", "nodes_to_show_when_on", "nodes_to_hide_when_on")]
+collision_layer = 3
+script = ExtResource("1_7f4mk")
+display_name = "Tactical LZ Air-Evac Transceiver"
+prompt_pos_mode = 1
+prompt_marker = NodePath("PromptMarker")
+allows_repeated_interaction = false
+has_been_used_hint = "UH-60A Black Hawk inbound to East Helipad LZ!"
+interaction_text_when_on = "UH-60A Evac Dispatched"
+interaction_text_when_off = "Call UH-60A Helicopter Evac"
+switch_sound = ExtResource("2_2nmgw")
+nodes_to_show_when_on = [NodePath("LampInbound")]
+nodes_to_hide_when_on = [NodePath("LampStandby")]
+
+[node name="BaseFoot" type="MeshInstance3D" parent="." unique_id=863512662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("BoxMesh_mhxoh")
+
+[node name="TripodPedestal" type="MeshInstance3D" parent="." unique_id=897523080]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("BoxMesh_6xqxh")
+
+[node name="TransceiverCase" type="MeshInstance3D" parent="." unique_id=1442119064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+mesh = SubResource("BoxMesh_bghau")
+
+[node name="WhipAntenna" type="MeshInstance3D" parent="." unique_id=292274596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.66, -0.1)
+mesh = SubResource("BoxMesh_4gubb")
+
+[node name="LampStandby" type="MeshInstance3D" parent="." unique_id=1278845441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.13, 0.215)
+mesh = SubResource("BoxMesh_ppv8v")
+
+[node name="LampInbound" type="MeshInstance3D" parent="." unique_id=526086759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.98, 0.215)
+visible = false
+mesh = SubResource("BoxMesh_js8sy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=641691033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0.02)
+shape = SubResource("BoxShape3D_1iypr")
+
+[node name="PromptMarker" type="Marker3D" parent="." unique_id=23255811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.28)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1546587378]
+
+[node name="BasicInteraction" type="Node3D" parent="." unique_id=1002268529 instance=ExtResource("6_8uxj0")]
+script = ExtResource("7_p6gef")
+input_map_action = "interact"
+interaction_text = "Call UH-60A Helicopter Evac"

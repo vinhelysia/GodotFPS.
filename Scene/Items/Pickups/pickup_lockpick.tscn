@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://dmeh01c5ccjqc" path="res://Scripts/Props/cogito_object.gd" id="1_obj"]
+[ext_resource type="PackedScene" uid="uid://1xq4y42qkcur" path="res://Scene/Components/Interactions/PickupComponent.tscn" id="2_pickup"]
+[ext_resource type="Resource" path="res://Scene/Items/lockpick_item.tres" id="3_item"]
+[ext_resource type="Script" uid="uid://di15gqemrkk0x" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="4_slot"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="5_mat_orange"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="6_mat_dark"]
+
+[sub_resource type="BoxMesh" id="Mesh_case"]
+material = ExtResource("6_mat_dark")
+size = Vector3(0.22, 0.04, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_band"]
+material = ExtResource("5_mat_orange")
+size = Vector3(0.06, 0.02, 0.11)
+
+[sub_resource type="BoxShape3D" id="Shape_pick"]
+size = Vector3(0.24, 0.06, 0.14)
+
+[sub_resource type="Resource" id="Slot_pick"]
+resource_local_to_scene = true
+script = ExtResource("4_slot")
+inventory_item = ExtResource("3_item")
+quantity = 2
+
+[node name="Pickup_Lockpick" type="RigidBody3D"]
+collision_layer = 3
+script = ExtResource("1_obj")
+cogito_name = "Lockpick Set"
+
+[node name="CaseMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_case")
+
+[node name="AccentBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = SubResource("Mesh_band")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_pick")
+
+[node name="PickupComponent" parent="." instance=ExtResource("2_pickup")]
+slot_data = SubResource("Slot_pick")

@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="RaidLootPool" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_entry.gd" id="1_cvo8f"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_68x51_ammo.tres" id="2_n5lkl"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="3_4qand"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_pool.gd" id="4_lmeho"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_mag_30.tres" id="5_3tmea"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/AS-VAL/val_9x39_sp6_ammo.tres" id="6_blxtp"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/AR/MCX-SPEAR/spear_mag_20.tres" id="7_qaboa"]
+[ext_resource type="Resource" path="res://Scene/Items/Bullets/76251/7_62x51mm_M61_item.tres" id="8_dyik3"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/elcan_specter_item.tres" id="9_26irf"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/tac30_scope_item.tres" id="10_2j8gw"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/suppressor_item.tres" id="11_uvgoc"]
+[ext_resource type="Resource" path="res://Scene/Items/Gear/Backpack_Field.tres" id="12_gwelg"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Coins.tres" id="13_kc7ux"]
+
+[sub_resource type="Resource" id="Resource_ystwg"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("2_n5lkl")
+min_quantity = 15
+max_quantity = 30
+
+[sub_resource type="Resource" id="Resource_6ht1o"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("3_4qand")
+
+[sub_resource type="Resource" id="Resource_qmy2v"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("5_3tmea")
+weight = 18.0
+
+[sub_resource type="Resource" id="Resource_ynfit"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("6_blxtp")
+weight = 18.0
+min_quantity = 20
+max_quantity = 30
+
+[sub_resource type="Resource" id="Resource_51f75"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("7_qaboa")
+weight = 18.0
+
+[sub_resource type="Resource" id="Resource_r7glv"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("8_dyik3")
+weight = 16.0
+min_quantity = 15
+max_quantity = 25
+
+[sub_resource type="Resource" id="Resource_tcwso"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("9_26irf")
+weight = 16.0
+
+[sub_resource type="Resource" id="Resource_k3gwy"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("10_2j8gw")
+weight = 16.0
+
+[sub_resource type="Resource" id="Resource_ei8k3"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("11_uvgoc")
+weight = 18.0
+
+[sub_resource type="Resource" id="Resource_6k4is"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("12_gwelg")
+weight = 12.0
+
+[sub_resource type="Resource" id="Resource_mfs5p"]
+script = ExtResource("1_cvo8f")
+item = ExtResource("13_kc7ux")
+weight = 20.0
+min_quantity = 35
+max_quantity = 60
+
+[resource]
+script = ExtResource("4_lmeho")
+pool_name = "Vault Tier-S Ordnance"
+min_rolls = 3
+max_rolls = 5
+guaranteed_items = Array[ExtResource("1_cvo8f")]([SubResource("Resource_ystwg"), SubResource("Resource_6ht1o")])
+weighted_items = Array[ExtResource("1_cvo8f")]([SubResource("Resource_qmy2v"), SubResource("Resource_ynfit"), SubResource("Resource_51f75"), SubResource("Resource_r7glv"), SubResource("Resource_tcwso"), SubResource("Resource_k3gwy"), SubResource("Resource_ei8k3"), SubResource("Resource_6k4is"), SubResource("Resource_mfs5p")])

@@ -134,6 +134,8 @@ enum WeaponState { IDLE, CYCLING, RELOADING }
 @export_range(1.0, 40.0, 0.5) var obstruction_smooth_speed: float = 12.0
 ## Auto-exit ADS when jammed. Set ≥1.0 to disable.
 @export_range(0.0, 1.0, 0.01) var obstruction_ads_break_threshold: float = 0.85
+## Tarkov EFTHardSettings.STOP_AIMING_AT overlap depth in meters (~0.10 m).
+@export_range(0.01, 0.5, 0.01) var obstruction_stop_aiming_depth: float = 0.10
 
 @export_group("Attachments")
 ## MeshInstance3D nodes holding the built-in magazine. A fitted magazine that
@@ -163,8 +165,11 @@ func get_grip_local_position() -> Vector3:
 
 # ── Constants ────────────────────────────────────────────────────────────────
 
+const _TurnAwayPose = preload("res://Scripts/Weapons/Helpers/eft_turn_away_pose.gd")
 const ADS_RECOIL_SCALE: float = 0.4
 const RECOIL_THRESHOLD: float = 0.001
+const DATA_ONLY_SUPPRESSOR_EXTENSION_M: float = 0.18
+const OBSTRUCTED_BARREL_FULL_LOCK_OVERLAP: float = 0.15
 
 # ── HELPERS (instantiated in _ready, not scene nodes) ────────────────────────
 
@@ -199,6 +204,12 @@ var _reload_spare_candidate: Dictionary = {}
 var _reload_detached_mag: AttachmentItemPD = null
 var _setup_valid: bool = false
 var _obstruction_blocked: bool = false
+var _ads_input_held: bool = false
+var _aiming_interrupted_by_overlap: bool = false
+var _obstruction_overlap_depth: float = 0.0
+var _obstruction_overlap_value: float = 0.0
+var _obstruction_weapon_ln: float = 0.0
+var _cached_muzzle_obstruction_ext: float = 0.0
 
 # Effective ADS values combine exports, attachments and the selected sight.
 @onready var _eff_ads_fov: float = ads_fov
@@ -392,6 +403,8 @@ func unequip() -> void:
 	_apply_mechanics_visual_state()
 	_apply_rest_pose()
 	_trigger_held = false
+	_ads_input_held = false
+	_aiming_interrupted_by_overlap = false
 	_state = WeaponState.IDLE
 	_sprint_blocked_press = false
 	if _ads.is_aiming:
@@ -533,6 +546,8 @@ func action_secondary(_is_released: bool) -> void:
 	if not _setup_valid or weapon_data == null or _ads == null:
 		return
 	if _is_released:
+		_ads_input_held = false
+		_aiming_interrupted_by_overlap = false
 		if _bolt_root_tween:
 			_bolt_root_tween.kill()
 			_bolt_root_tween = null
@@ -541,10 +556,15 @@ func action_secondary(_is_released: bool) -> void:
 				false, _shoot_motion.is_active, false,
 				player_interaction_component)
 	else:
+		_ads_input_held = true
 		if player_interaction_component != null and player_interaction_component.is_consumable_action_active():
 			return
-		if _ads.is_aiming or _is_player_sprinting() or _obstruction_blocked or _ads.is_view_blocked():
+		if _obstruction_blocked or _obstruction_overlap_value > _TurnAwayPose.READY_TO_AIM_OVERLAP:
+			_aiming_interrupted_by_overlap = true
 			return
+		if _ads.is_aiming or _is_player_sprinting() or _ads.is_view_blocked():
+			return
+		_aiming_interrupted_by_overlap = false
 		if _bolt_root_tween:
 			_bolt_root_tween.kill()
 			_bolt_root_tween = null
@@ -636,7 +656,65 @@ func cancel_ads_for_obstruction() -> void:
 func set_obstruction_blocked(blocked: bool) -> void:
 	_obstruction_blocked = blocked
 	if blocked:
+		if _ads != null and _ads.is_aiming and _ads_input_held:
+			_aiming_interrupted_by_overlap = true
 		cancel_ads_for_obstruction()
+
+
+## Tarkov WeaponOverlapView (0x1807a7000) + IsHandsReadyToAim (0x1807aa620):
+## Interrupts ADS when obstructed, gates ADS while OverlapValue > 0.25, and auto-resumes
+## ADS once overlap clears below STOP_AIMING_AT and OverlapValue < 0.20 while RMB is held.
+func update_obstruction_state(
+		blocked: bool,
+		overlap_depth: float,
+		overlap_value: float,
+		weapon_ln: float
+) -> void:
+	_obstruction_overlap_depth = maxf(0.0, overlap_depth)
+	_obstruction_overlap_value = maxf(0.0, overlap_value)
+	_obstruction_weapon_ln = maxf(0.0, weapon_ln)
+	set_obstruction_blocked(blocked)
+
+	if not blocked and _aiming_interrupted_by_overlap:
+		if not _ads_input_held or _is_player_input_blocked():
+			_aiming_interrupted_by_overlap = false
+			return
+		if _obstruction_overlap_depth < obstruction_stop_aiming_depth \
+				and _obstruction_overlap_value < _TurnAwayPose.RESUME_AIM_OVERLAP \
+				and _ads != null and not _ads.is_aiming \
+				and _state == WeaponState.IDLE \
+				and not _is_player_sprinting() \
+				and not _ads.is_view_blocked():
+			_aiming_interrupted_by_overlap = false
+			_compute_effective_ads()
+			_ads.enter(weapon_data, _eff_ads_fov, _eff_ads_time, _eff_ads_position, default_position,
+					false, _shoot_motion.is_active,
+					animation_player, player_interaction_component)
+
+
+## World-space forward bore direction of the firearm container (including TurnAwayEffector fold).
+func get_physical_barrel_direction() -> Vector3:
+	var parent_3d := get_parent_node_3d()
+	if parent_3d != null:
+		var dir := -parent_3d.global_transform.basis.z
+		if dir.length_squared() > Weapon_Resource.MIN_SHOT_DIR_LEN_SQ:
+			return dir.normalized()
+	var fallback := -global_transform.basis.z
+	if fallback.length_squared() > Weapon_Resource.MIN_SHOT_DIR_LEN_SQ:
+		return fallback.normalized()
+	return Vector3.FORWARD
+
+
+## Returns forward barrel overhang (meters) added by fitted muzzle devices / suppressors.
+func get_obstruction_muzzle_extension() -> float:
+	if _cached_muzzle_obstruction_ext > 0.0:
+		return _cached_muzzle_obstruction_ext
+	var item := _item_ref if _item_ref != null else item_reference
+	if item != null:
+		var muz := item.get_attachment_item(AttachmentItemPD.AttachmentSlot.MUZZLE)
+		if muz != null and muz.suppresses_muzzle_flash and muz.mount_scene == null:
+			return DATA_ONLY_SUPPRESSOR_EXTENSION_M
+	return 0.0
 
 
 func _cancel_ads_with_duration(duration: float, _force: bool = false) -> void:
@@ -765,12 +843,49 @@ func _build_fire_context() -> Dictionary:
 	var muzzle_origin := bullet_point.global_position
 	var direction := aim_point - muzzle_origin
 	if direction.length_squared() <= Weapon_Resource.MIN_SHOT_DIR_LEN_SQ:
-		direction = -bullet_point.global_basis.z
+		direction = get_physical_barrel_direction()
 	if not _uses_animation_shoot_motion():
 		direction = _shoot_motion.get_world_recoil_basis() * direction
+	direction = direction.normalized()
+
 	var shot_range := 1000.0
 	if _item_ref and _item_ref.wieldable_range > 0.0:
 		shot_range = _item_ref.get_effective_range()
+
+	# Tarkov InitiateShot + AdjustShotVectors (0x1807af0c0): when obstructed, shots follow the
+	# physical folded barrel axis and step back by WeaponLn / 5.0 so bullets never tunnel walls.
+	if _obstruction_overlap_value > 0.001 or _obstruction_overlap_depth > _TurnAwayPose.OVERLAP_DEADZONE_M:
+		var barrel_dir := get_physical_barrel_direction()
+		if not _uses_animation_shoot_motion():
+			barrel_dir = (_shoot_motion.get_world_recoil_basis() * barrel_dir).normalized()
+		var turn_weight := clampf(_obstruction_overlap_value / OBSTRUCTED_BARREL_FULL_LOCK_OVERLAP, 0.0, 1.0)
+		direction = direction.slerp(barrel_dir, turn_weight).normalized()
+
+		var eff_ln := maxf(_obstruction_weapon_ln, _TurnAwayPose.MIN_WEAPON_LN)
+		muzzle_origin = muzzle_origin - direction * (eff_ln / 5.0)
+
+		var parent_3d := get_parent_node_3d()
+		var head_node := parent_3d.get_parent_node_3d() if parent_3d != null else null
+		if head_node != null and get_world_3d() != null:
+			var guard_query := PhysicsRayQueryParameters3D.create(head_node.global_position, muzzle_origin)
+			if player_interaction_component.player_rid:
+				guard_query.exclude = [player_interaction_component.player_rid]
+			guard_query.collision_mask = Weapon_Resource.COLLISION_MASK_DAMAGE
+			var guard_hit := get_world_3d().direct_space_state.intersect_ray(guard_query)
+			if not guard_hit.is_empty():
+				var n: Vector3 = guard_hit.get("normal", -direction)
+				muzzle_origin = (guard_hit["position"] as Vector3) + n * 0.01
+
+		aim_point = muzzle_origin + direction * shot_range
+		if get_world_3d() != null:
+			var barrel_query := PhysicsRayQueryParameters3D.create(muzzle_origin, aim_point)
+			if player_interaction_component.player_rid:
+				barrel_query.exclude = [player_interaction_component.player_rid]
+			barrel_query.collision_mask = Weapon_Resource.COLLISION_MASK_DAMAGE
+			var barrel_hit := get_world_3d().direct_space_state.intersect_ray(barrel_query)
+			if not barrel_hit.is_empty():
+				aim_point = barrel_hit["position"]
+
 	var chamber_ammo_path := _mechanics.peek_chamber_ammo_path() if _mechanics != null else ""
 	var chambered_ammo: AmmoItemPD = null
 	if not chamber_ammo_path.is_empty() and ResourceLoader.exists(chamber_ammo_path):
@@ -1206,13 +1321,18 @@ func _configure_recoil() -> void:
 func _apply_attachment_visuals() -> void:
 	_clear_attachment_visuals()
 	_flash_suppressed = false
+	_cached_muzzle_obstruction_ext = 0.0
 	if _item_ref == null:
 		return
 	var optic_mount := get_node_or_null("%Optic_Mount") as Node3D
 	var muzzle_mounted := false
+	var muzzle_visual_node: Node3D = null
+	var has_data_only_suppressor := false
 	for item in _item_ref.get_attached_items():
 		if item.suppresses_muzzle_flash:
 			_flash_suppressed = true
+			if item.attachment_slot == AttachmentItemPD.AttachmentSlot.MUZZLE and item.mount_scene == null:
+				has_data_only_suppressor = true
 		if item.mount_scene == null:
 			continue
 		var node := item.mount_scene.instantiate() as Node3D
@@ -1237,15 +1357,51 @@ func _apply_attachment_visuals() -> void:
 				bullet_point.add_child(node)
 				node.transform = Transform3D.IDENTITY
 				muzzle_mounted = true
+				muzzle_visual_node = node
 			_:
 				# Data-only slots (grip/stock v1) shouldn't carry a scene.
 				node.free()
+	if muzzle_visual_node != null:
+		_cached_muzzle_obstruction_ext = _measure_muzzle_visual_overhang(muzzle_visual_node)
+		if _cached_muzzle_obstruction_ext <= 0.005 and _flash_suppressed:
+			_cached_muzzle_obstruction_ext = DATA_ONLY_SUPPRESSOR_EXTENSION_M
+	elif has_data_only_suppressor:
+		_cached_muzzle_obstruction_ext = DATA_ONLY_SUPPRESSOR_EXTENSION_M
 	_apply_magazine_mesh(_item_ref.get_magazine())
 	_set_nodes_visible(muzzle_hide_nodes, not muzzle_mounted)
 
 
+func _measure_muzzle_visual_overhang(muzzle_visual: Node3D) -> float:
+	if muzzle_visual == null or bullet_point == null:
+		return 0.0
+	var bore_dir := get_physical_barrel_direction()
+	var muzzle_pos := bullet_point.global_position
+	var max_overhang := 0.0
+	var meshes: Array[Node] = []
+	if muzzle_visual is MeshInstance3D:
+		meshes.append(muzzle_visual)
+	meshes.append_array(muzzle_visual.find_children("*", "MeshInstance3D", true, false))
+	for n in meshes:
+		var mi := n as MeshInstance3D
+		if mi == null or mi.mesh == null:
+			continue
+		var aabb := mi.get_aabb()
+		for ix in 2:
+			for iy in 2:
+				for iz in 2:
+					var local_pt := aabb.position + Vector3(
+						aabb.size.x * float(ix),
+						aabb.size.y * float(iy),
+						aabb.size.z * float(iz)
+					)
+					var world_pt := mi.global_transform * local_pt
+					max_overhang = maxf(max_overhang, (world_pt - muzzle_pos).dot(bore_dir))
+	return max_overhang
+
+
 func _clear_attachment_visuals() -> void:
 	_optic_aim_camera = null
+	_cached_muzzle_obstruction_ext = 0.0
 	for node in find_children("*", "", true, false):
 		if node.is_in_group("attachment_visual"):
 			node.get_parent().remove_child(node)
@@ -1414,6 +1570,11 @@ func _reset_state() -> void:
 	reset_camera_shake()
 	_state = WeaponState.IDLE
 	_obstruction_blocked = false
+	_ads_input_held = false
+	_aiming_interrupted_by_overlap = false
+	_obstruction_overlap_depth = 0.0
+	_obstruction_overlap_value = 0.0
+	_obstruction_weapon_ln = 0.0
 	_fire_cooldown = 0.0
 	_trigger_held = false
 	_sprint_blocked_press = false

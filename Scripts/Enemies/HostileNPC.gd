@@ -31,9 +31,13 @@ class_name HostileNPC
 ## in the editor, exactly as before this system existed.
 @export var loadout: NPCLoadout
 @export var debug_loadout: bool = false
+## Optional explicit squad identifier; empty = auto-group nearby same-faction allies.
+@export var squad_id: StringName = &""
+
+enum Stance { STAND = 0, CROUCH = 1 }
 
 @export_group("Weapon visual")
-## Skeleton bone the weapon model rides. Empty = this NPC shows no weapon.
+## Skeleton bone the weapon model rides for legacy non-mannequin rigs. Empty = none.
 @export var weapon_bone: StringName = &"DEF-hand.R"
 ## Weapon pose in that bone's space, applied ON TOP of the model's own transform.
 ## There is no geometric invariant to derive this from the way an optic rail has
@@ -46,6 +50,17 @@ class_name HostileNPC
 ## CogitoHealthAttribute's spawn_on_death already spawns separately (see
 ## mannequin_ragdoll.tscn), not this frozen standing rig.
 @onready var rig: Node3D = $Rig
+@onready var tactics: Node = get_node_or_null("BotTactics")
+@onready var _mannequin: Node3D = get_node_or_null("Rig/TarkovMannequin")
+@onready var _body_collision: CollisionShape3D = get_node_or_null("CollisionShape3D")
+
+var stance: int = Stance.STAND
+var is_sprinting: bool = false
+var is_aiming: bool = false
+var _prev_yaw: float = 0.0
+var _yaw_initialized: bool = false
+var _stand_capsule_height: float = 1.8
+var _stand_capsule_y: float = 0.9
 
 ## Timestamp (Time.get_ticks_msec()/1000.0) of the last time this NPC took
 ## damage. ScavPerception polls this (comparing against its own
@@ -75,8 +90,11 @@ var saved_ammo: int = -1
 var health_current: float = -1.0
 var health_max: float = -1.0
 
+const NpcWeaponAudioScript := preload("res://Scripts/Enemies/npc_weapon_audio.gd")
+
 var _loadout_rng := RandomNumberGenerator.new()
 var _weapon_visual: Node3D
+var _weapon_audio: NpcWeaponAudio
 
 
 func _enter_tree() -> void:
@@ -101,10 +119,21 @@ func _ready() -> void:
 	super._ready()
 	# Belt-and-suspenders if SM was re-enabled by a tool/scene override after enter.
 	_disable_legacy_state_machine()
+	# Duplicate body CapsuleShape3D per instance so crouching never shrinks another NPC.
+	if _body_collision and _body_collision.shape is CapsuleShape3D:
+		_body_collision.shape = _body_collision.shape.duplicate()
+		_stand_capsule_height = (_body_collision.shape as CapsuleShape3D).height
+		_stand_capsule_y = _body_collision.position.y
 	# Lets mannequin_ragdoll.tscn except live NPCs from its physical bones'
 	# collisions (both default to layer 1, same as Environment — see that
 	# scene's _except_dynamic_actors()) without a dedicated physics layer.
 	add_to_group("hostile_npc")
+	if _weapon_audio == null:
+		_weapon_audio = get_node_or_null("WeaponAudio") as NpcWeaponAudio
+	if _weapon_audio == null:
+		_weapon_audio = NpcWeaponAudioScript.new()
+		_weapon_audio.name = "WeaponAudio"
+		add_child(_weapon_audio)
 	var health := get_node_or_null("CogitoHealthAttribute")
 	if health:
 		health.death.connect(_on_death)
@@ -119,6 +148,156 @@ func _ready() -> void:
 	# before this runs. Rolling here would re-roll kits on every load and the
 	# deferred pocket-loot roll would stack junk on top of restored pockets.
 	call_deferred("_setup_loadout_and_ammo")
+
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	_tick_tactics_and_mannequin(delta)
+
+
+func _tick_tactics_and_mannequin(delta: float) -> void:
+	var bb: Blackboard = bt_player.blackboard if bt_player else null
+	var raw_target: Variant = bb.get_var(&"target", null) if bb else null
+	var target: Node3D = raw_target as Node3D if (is_instance_valid(raw_target) and raw_target is Node3D) else null
+	var target_visible: bool = bb.get_var(&"target_visible", false) if bb else false
+	var alert_level: int = bb.get_var(&"alert", 0) if bb else 0
+	var is_reloading: bool = bb.get_var(&"reloading", false) if bb else false
+	var has_lk: bool = bb.get_var(&"has_last_known", false) if bb else false
+	var lk_pos: Vector3 = bb.get_var(&"last_known_pos", global_position) if bb else global_position
+
+	var yaw_rate := 0.0
+	if _yaw_initialized and delta > 0.0001:
+		yaw_rate = angle_difference(_prev_yaw, global_rotation.y) / delta
+	_prev_yaw = global_rotation.y
+	_yaw_initialized = true
+
+	var effective_sprint: bool = is_sprinting and not is_crouching() and not is_reloading
+	var effective_aim: bool = is_aiming and not effective_sprint and not is_reloading and alert_level >= 1
+
+	if is_instance_valid(tactics):
+		if tactics.has_method(&"TickAim"):
+			tactics.call(&"TickAim", delta, target, target_visible, ai_profile)
+		if tactics.has_method(&"SetAiming"):
+			tactics.call(&"SetAiming", effective_aim, delta)
+
+	if is_instance_valid(_mannequin):
+		var rel_vel := global_basis.inverse() * ((velocity * Vector3(1.0, 0.0, 1.0)) / maxf(sprint_speed, 0.01))
+		var rel_xz := Vector2(rel_vel.x, -rel_vel.z)
+		var is_player_target: bool = is_instance_valid(target) and target.is_in_group(&"Player")
+		var aim_pos := lk_pos + Vector3.UP * (0.25 if is_player_target else 1.15)
+		if is_instance_valid(target) and target_visible and is_instance_valid(tactics):
+			var rec_parts: int = bb.get_var(&"recognized_parts", 0) if bb else 0
+			aim_pos = tactics.call(&"SelectAimPosition", target, rec_parts)
+		var has_aim: bool = has_lk or (is_instance_valid(target) and alert_level >= 1)
+		if _mannequin.has_method(&"UpdateLocomotionEx"):
+			_mannequin.call(&"UpdateLocomotionEx", delta, rel_xz, is_crouching(), alert_level, is_reloading, aim_pos, has_aim, effective_sprint, effective_aim, yaw_rate)
+		elif _mannequin.has_method(&"UpdateLocomotion"):
+			_mannequin.call(&"UpdateLocomotion", delta, rel_xz, is_crouching(), alert_level, is_reloading, aim_pos, has_aim)
+
+
+func update_animations(_delta: float) -> void:
+	if is_instance_valid(_mannequin):
+		return
+	super.update_animations(_delta)
+
+
+func _on_hitbox_component_got_hit() -> void:
+	if is_instance_valid(_mannequin):
+		return
+	super._on_hitbox_component_got_hit()
+
+
+func set_stance(new_stance: int) -> void:
+	if stance == new_stance:
+		return
+	stance = new_stance
+	if _body_collision and _body_collision.shape is CapsuleShape3D:
+		var cap := _body_collision.shape as CapsuleShape3D
+		if is_crouching():
+			cap.height = 1.25
+			_body_collision.position.y = 0.625
+		else:
+			cap.height = _stand_capsule_height
+			_body_collision.position.y = _stand_capsule_y
+
+
+func is_crouching() -> bool:
+	return stance == Stance.CROUCH
+
+
+func set_sprinting(enabled: bool) -> void:
+	is_sprinting = enabled and not is_crouching()
+	if is_sprinting:
+		is_aiming = false
+
+
+func is_sprinting_now() -> bool:
+	return is_sprinting
+
+
+func set_aiming(enabled: bool) -> void:
+	is_aiming = enabled and not is_sprinting
+
+
+func is_aiming_down_sights() -> bool:
+	return is_aiming
+
+
+func effective_eye_height(default_stand: float = 1.6) -> float:
+	return minf(default_stand, 1.05) if is_crouching() else default_stand
+
+
+func effective_move_speed(base_speed: float) -> float:
+	return base_speed * 0.6 if is_crouching() else base_speed
+
+
+func get_muzzle_position() -> Vector3:
+	var fallback := global_position + Vector3.UP * (1.0 if is_crouching() else 1.42)
+	var marker := get_node_or_null("Muzzle") as Node3D
+	if is_instance_valid(marker):
+		fallback = marker.global_position
+	if is_instance_valid(_mannequin) and _mannequin.has_method(&"GetWeaponRig"):
+		var wrig: Node3D = _mannequin.call(&"GetWeaponRig")
+		if is_instance_valid(wrig) and wrig.has_method(&"GetMuzzleGlobalPosition"):
+			var live_muzzle: Vector3 = wrig.call(&"GetMuzzleGlobalPosition", fallback)
+			var chest := global_position + Vector3.UP * (0.98 if is_crouching() else 1.38)
+			var world := get_world_3d()
+			if world and chest.distance_squared_to(live_muzzle) > 0.001:
+				var params := PhysicsRayQueryParameters3D.create(chest, live_muzzle, (1 << 0) | (1 << 1), [get_rid()])
+				var hit := world.direct_space_state.intersect_ray(params)
+				if not hit.is_empty():
+					return chest.lerp(hit.position as Vector3, 0.85)
+			return live_muzzle
+	return fallback
+
+
+func notify_weapon_fired() -> void:
+	if is_instance_valid(_mannequin) and _mannequin.has_method(&"GetWeaponRig"):
+		var wrig: Node3D = _mannequin.call(&"GetWeaponRig")
+		if is_instance_valid(wrig) and wrig.has_method(&"ApplyShotRecoil"):
+			wrig.call(&"ApplyShotRecoil", 1.0)
+	if is_instance_valid(tactics) and tactics.has_method(&"OnShotFired"):
+		tactics.call(&"OnShotFired")
+
+
+func get_weapon_audio() -> NpcWeaponAudio:
+	return _weapon_audio
+
+
+func play_weapon_fire_audio(muzzle_pos: Vector3, fallback_stream: AudioStream = null) -> bool:
+	if is_instance_valid(_weapon_audio):
+		return _weapon_audio.play_gunshot(self, muzzle_pos, fallback_stream)
+	return false
+
+
+func play_weapon_reload_audio(duration: float, fallback_stream: AudioStream = null) -> void:
+	if is_instance_valid(_weapon_audio):
+		_weapon_audio.play_reload_sequence(self, duration, fallback_stream)
+
+
+func cancel_weapon_reload_audio() -> void:
+	if is_instance_valid(_weapon_audio):
+		_weapon_audio.cancel_reload_foley()
 
 
 ## Fresh spawn: roll loadout. Scene restore: keep saved kit, seed saved ammo.
@@ -150,6 +329,15 @@ func _setup_loadout_and_ammo() -> void:
 ## RigidBody3D (collision + interaction; parenting that to a character adds a
 ## physics body and an interactable to the NPC).
 func _apply_weapon_visual() -> void:
+	if is_instance_valid(_mannequin) and _mannequin.has_method(&"GetWeaponRig"):
+		var wrig: Node3D = _mannequin.call(&"GetWeaponRig")
+		if is_instance_valid(wrig) and wrig.has_method(&"EquipWeapon"):
+			if equipped_wieldable != null and equipped_wieldable.world_model != null:
+				wrig.call(&"EquipWeapon", equipped_wieldable, equipped_weapon_data)
+			elif wrig.has_method(&"ClearWeapon"):
+				wrig.call(&"ClearWeapon")
+			return
+
 	if is_instance_valid(_weapon_visual):
 		_weapon_visual.queue_free()
 	_weapon_visual = null
@@ -400,18 +588,28 @@ func _roll_pocket_loot(pocket_loot_rolls: int) -> void:
 ## plays out. NPCs without pockets (no loadout assigned) always report
 ## false here, but that's fine: bt_reload.gd only enforces finite ammo when
 ## pockets exist, so legacy NPCs never call this in the first place.
+func _slot_matches_weapon_ammo(slot: InventorySlotPD, ammo_name: String) -> bool:
+	if slot == null or slot.inventory_item == null or slot.quantity <= 0:
+		return false
+	if slot.inventory_item.name == ammo_name:
+		return true
+	if slot.inventory_item is AmmoItemPD:
+		return (slot.inventory_item as AmmoItemPD).matches_caliber(ammo_name)
+	return false
+
+
 func has_reserve_ammo() -> bool:
 	if pockets == null or equipped_wieldable == null:
 		return false
 	var ammo_name: String = equipped_wieldable.ammo_item_name
 	for slot: InventorySlotPD in pockets.inventory_slots:
-		if slot and slot.inventory_item and slot.inventory_item.name == ammo_name and slot.quantity > 0:
+		if _slot_matches_weapon_ammo(slot, ammo_name):
 			return true
 	return false
 
 
 ## Draws up to `rounds_needed` rounds from this NPC's pockets (matching
-## equipped_wieldable.ammo_item_name), shrinking/removing the ammo stack via
+## equipped_wieldable.ammo_item_name or caliber), shrinking/removing the ammo stack via
 ## the inventory's own removal path (remove_slot_data — never hand-nulling a
 ## slot). Returns rounds actually taken, which may be less than requested
 ## (partial reload) or 0 (no pockets, or reserve ran out between the
@@ -426,9 +624,7 @@ func take_reserve_ammo(rounds_needed: int) -> int:
 	for slot: InventorySlotPD in pockets.inventory_slots:
 		if taken >= rounds_needed:
 			break
-		if slot == null or slot.inventory_item == null:
-			continue
-		if slot.inventory_item.name != ammo_name:
+		if not _slot_matches_weapon_ammo(slot, ammo_name):
 			continue
 		var take_now: int = mini(rounds_needed - taken, slot.quantity)
 		slot.quantity -= take_now
@@ -480,13 +676,27 @@ func observed_target_position() -> Vector3:
 	return global_position
 
 
-func _on_damage_received(_damage_value: float, _direction: Vector3, _hit_position: Vector3) -> void:
-	last_hit_time = Time.get_ticks_msec() / 1000.0
+func _on_damage_received(_damage_value: float, direction: Vector3, _hit_position: Vector3) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	last_hit_time = now
 	hit_sequence += 1
 	last_attacker = _damage_source
+	if bt_player and bt_player.blackboard:
+		var hold: float = ai_profile.under_fire_hold if ai_profile else 2.5
+		bt_player.blackboard.set_var(&"under_fire_until", now + hold)
+	if is_instance_valid(_mannequin) and _mannequin.has_method(&"TriggerHitFlinch"):
+		_mannequin.call(&"TriggerHitFlinch", direction)
+	if is_instance_valid(tactics):
+		if tactics.has_method(&"OnHitFlinch"):
+			tactics.call(&"OnHitFlinch")
+		var atk_node: Node = last_attacker.get_ref() as Node if last_attacker else null
+		if is_instance_valid(atk_node) and tactics.has_method(&"ReportUnderFire"):
+			tactics.call(&"ReportUnderFire", atk_node)
 
 
 func _on_death() -> void:
+	if is_instance_valid(tactics) and tactics.has_method(&"OnOwnerDied"):
+		tactics.call(&"OnOwnerDied")
 	if is_instance_valid(bt_player):
 		bt_player.active = false
 	# The corpse owns persistence and loot after this signal. Keeping the source
@@ -505,6 +715,8 @@ func _on_death() -> void:
 			perception.remove_from_group(&"npc_perception")
 			perception.set_process(false)
 			perception.set_physics_process(false)
+	if is_instance_valid(_weapon_audio):
+		_weapon_audio.shutdown()
 
 	# Disable every child process immediately; NPCLootComponent has already
 	# received the same death signal and hands the resources to the corpse before
@@ -531,11 +743,26 @@ func weapon_damage() -> float:
 	return 8.0
 
 
-## Seconds between shots, adjusted by this AI's trigger skill (ai_profile).
+func is_bolt_action_weapon() -> bool:
+	if equipped_weapon_data == null:
+		return false
+	return equipped_weapon_data.manual_cycle_required or equipped_weapon_data.get_fire_mode() == Weapon_Resource.FireMode.BOLT_ACTION
+
+
+## Seconds between shots, adjusted by weapon fire mode (bolt-action / semi / auto) and AI trigger skill.
 func effective_fire_cooldown() -> float:
-	var base_cooldown: float = equipped_weapon_data.get_fire_cooldown() if equipped_weapon_data else 0.8
 	var skill: float = ai_profile.fire_rate_skill if ai_profile else 1.0
-	return base_cooldown / maxf(skill, 0.01)
+	if equipped_weapon_data == null:
+		return 0.8 / maxf(skill, 0.01)
+	if is_bolt_action_weapon():
+		var cycle_dur: float = 1.25
+		if "boltCycleDuration" in equipped_weapon_data:
+			cycle_dur = maxf(float(equipped_weapon_data.boltCycleDuration), 1.15)
+		return (cycle_dur + 0.35) / clampf(skill, 0.25, 1.0)
+	if equipped_weapon_data.get_fire_mode() == Weapon_Resource.FireMode.SEMI:
+		var min_semi := 0.42 if equipped_weapon_data is Shotgun_Resource else 0.28
+		return maxf(equipped_weapon_data.get_fire_cooldown(), min_semi) / clampf(skill, 0.25, 1.0)
+	return equipped_weapon_data.get_fire_cooldown() / maxf(skill, 0.01)
 
 
 ## How loud this NPC's shots are to other NPCs' hearing. Comes from the equipped

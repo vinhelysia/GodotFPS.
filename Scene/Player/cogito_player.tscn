@@ -41,6 +41,7 @@
 [ext_resource type="Script" path="res://Scripts/Player/PlayerStairStep.cs" id="44_stairs"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerLadder.cs" id="45_ladder"]
 [ext_resource type="Script" path="res://Scripts/Player/PlayerSeat.cs" id="46_seat"]
+[ext_resource type="PackedScene" path="res://Scene/Player/PlayerFullBody.tscn" id="47_fullbody"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vem4"]
 size = Vector3(0.6, 1.7, 0.6)
@@ -310,6 +311,8 @@ _player_interaction_component = NodePath("../PlayerInteractionComponent")
 [node name="HealthAutoConsume" parent="." unique_id=1941043664 instance=ExtResource("32_s725a")]
 
 [node name="StaminaAutoConsume" parent="." unique_id=444352153 instance=ExtResource("35_wx2rv")]
+
+[node name="PlayerFullBody" parent="." instance=ExtResource("47_fullbody")]
 
 [connection signal="mouse_movement" from="." to="Body/Neck/Head/Wieldables" method="sway"]
 [connection signal="player_state_loaded" from="." to="." method="_on_player_state_loaded"]

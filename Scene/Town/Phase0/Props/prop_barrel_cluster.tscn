@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_p6hhg"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_red_prop.tres" id="2_y6dim"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_25i5l"]
+size = Vector3(1.48, 0.08, 1.38)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qotcq"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.92
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m6vpf"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.86
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iwdoa"]
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.96
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y7p5f"]
+size = Vector3(1.4, 1.04, 1.3)
+
+[node name="PropBarrelCluster" type="StaticBody3D" unique_id=1540520980]
+collision_mask = 0
+
+[node name="SpillPad" type="MeshInstance3D" parent="." unique_id=1807987571]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = ExtResource("1_p6hhg")
+mesh = SubResource("BoxMesh_25i5l")
+
+[node name="Drum_0" type="MeshInstance3D" parent="." unique_id=1542188588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.54, -0.34)
+material_override = ExtResource("2_y6dim")
+mesh = SubResource("CylinderMesh_qotcq")
+
+[node name="Drum_1" type="MeshInstance3D" parent="." unique_id=1950691834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.51, -0.34)
+material_override = ExtResource("1_p6hhg")
+mesh = SubResource("CylinderMesh_m6vpf")
+
+[node name="Drum_2" type="MeshInstance3D" parent="." unique_id=1552723106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.36)
+material_override = ExtResource("2_y6dim")
+mesh = SubResource("CylinderMesh_iwdoa")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1448986915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("BoxShape3D_y7p5f")

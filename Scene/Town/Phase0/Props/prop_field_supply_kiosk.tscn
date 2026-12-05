@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Props/cogito_vendor.gd" id="1_dyjx0"]
+[ext_resource type="PackedScene" path="res://Scene/Items/Pickups/pickup_emergency_injector.tscn" id="2_nk7tp"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/beltHandle2.ogg" id="3_2cqb6"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="4_8m85c"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="5_61lbc"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="6_a43bh"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="7_xwmby"]
+[ext_resource type="Script" path="res://Scripts/Interaction/BasicInteraction.gd" id="8_dr1tg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3c63t"]
+material = ExtResource("4_8m85c")
+size = Vector3(0.9, 1.65, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nqye6"]
+material = ExtResource("5_61lbc")
+size = Vector3(0.98, 0.14, 0.64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xka2p"]
+material = ExtResource("6_a43bh")
+size = Vector3(0.64, 0.16, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8ohae"]
+albedo_color = Color(0.16, 0.86, 0.95, 1)
+emission_enabled = true
+emission = Color(0.12, 0.78, 0.92, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_pxrgj"]
+material = SubResource("StandardMaterial3D_8ohae")
+size = Vector3(0.62, 0.44, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o24xi"]
+size = Vector3(0.98, 1.79, 0.68)
+
+[node name="PropFieldSupplyKiosk" type="StaticBody3D" unique_id=1704519369 node_paths=PackedStringArray("spawn_point", "prompt_marker")]
+collision_layer = 3
+script = ExtResource("1_dyjx0")
+price = 15
+object_to_spawn = ExtResource("2_nk7tp")
+spawn_point = NodePath("PickupPoint")
+display_name = "Field Medical Dispenser"
+prompt_pos_mode = 1
+prompt_marker = NodePath("PromptMarker")
+press_sound = ExtResource("3_2cqb6")
+
+[node name="CabinetBody" type="MeshInstance3D" parent="." unique_id=1898779679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+mesh = SubResource("BoxMesh_3c63t")
+
+[node name="TopCanopy" type="MeshInstance3D" parent="." unique_id=983050244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0.02)
+mesh = SubResource("BoxMesh_nqye6")
+
+[node name="DispenserTray" type="MeshInstance3D" parent="." unique_id=1788769692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.37)
+mesh = SubResource("BoxMesh_xka2p")
+
+[node name="DisplayScreen" type="MeshInstance3D" parent="." unique_id=855451431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.3)
+mesh = SubResource("BoxMesh_pxrgj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=154046035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.895, 0.04)
+shape = SubResource("BoxShape3D_o24xi")
+
+[node name="PromptMarker" type="Marker3D" parent="." unique_id=1873260714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.38)
+
+[node name="PickupPoint" type="Marker3D" parent="." unique_id=1094282533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0.56)
+
+[node name="BasicInteraction" type="Node3D" parent="." unique_id=1002268529 instance=ExtResource("7_xwmby")]
+script = ExtResource("8_dr1tg")
+input_map_action = "interact"
+interaction_text = "Buy Supply"

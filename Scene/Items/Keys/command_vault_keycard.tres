@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="KeyItemPD" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/UI/Graphics/ItemIcons/CogitoKey.png" id="1_e74fi"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/KeyItemPD.gd" id="2_04p4i"]
+
+[resource]
+script = ExtResource("2_04p4i")
+name = "Command Vault Keycard"
+description = "Encrypted magnetic clearance card issued to Command Post officers. Unlocks the North Rail Depot Ordnance Vault."
+icon = ExtResource("1_e74fi")
+drop_scene = "res://Scene/Items/Pickups/pickup_vault_keycard.tscn"

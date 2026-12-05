@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_4plej"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="2_bcnxb"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="3_vnfhn"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_qk41h"]
+size = Vector3(0.1, 2.25, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxexn"]
+size = Vector3(0.1, 2.25, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0bhky"]
+size = Vector3(0.1, 2.25, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r8imf"]
+size = Vector3(0.1, 2.25, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibcxp"]
+size = Vector3(2.2, 0.06, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xxq0p"]
+size = Vector3(2.2, 0.06, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tel7u"]
+size = Vector3(2.2, 0.06, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bmhne"]
+size = Vector3(0.84, 0.58, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2kpya"]
+size = Vector3(0.8, 0.54, 0.58)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cb6g1"]
+size = Vector3(2.4, 2.25, 0.86)
+
+[node name="PropStorageRack" type="StaticBody3D" unique_id=492094759]
+collision_mask = 0
+
+[node name="Post_-11_-3" type="MeshInstance3D" parent="." unique_id=331786095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.125, -0.38)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_qk41h")
+
+[node name="Post_-11_3" type="MeshInstance3D" parent="." unique_id=2009689671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 1.125, 0.38)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_oxexn")
+
+[node name="Post_11_-3" type="MeshInstance3D" parent="." unique_id=1917284769]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.125, -0.38)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_0bhky")
+
+[node name="Post_11_3" type="MeshInstance3D" parent="." unique_id=239990869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 1.125, 0.38)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_r8imf")
+
+[node name="Shelf_18" type="MeshInstance3D" parent="." unique_id=2007806504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_ibcxp")
+
+[node name="Shelf_95" type="MeshInstance3D" parent="." unique_id=566834309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_xxq0p")
+
+[node name="Shelf_172" type="MeshInstance3D" parent="." unique_id=638544036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+material_override = ExtResource("1_4plej")
+mesh = SubResource("BoxMesh_tel7u")
+
+[node name="CargoA" type="MeshInstance3D" parent="." unique_id=1458725155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.5, 0)
+material_override = ExtResource("2_bcnxb")
+mesh = SubResource("BoxMesh_bmhne")
+
+[node name="CargoB" type="MeshInstance3D" parent="." unique_id=703327487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 1.25, 0)
+material_override = ExtResource("3_vnfhn")
+mesh = SubResource("BoxMesh_2kpya")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=738702767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.125, 0)
+shape = SubResource("BoxShape3D_cb6g1")

@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="RaidLootPool" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_entry.gd" id="1_otafg"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_pool.gd" id="2_8u4pq"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_buckshot_ammo.tres" id="3_rrwcl"]
+[ext_resource type="Resource" path="res://Scene/Weapons/Firearms/Shotgun/MP-153/mp153_12x70_slug_ammo.tres" id="4_o300f"]
+[ext_resource type="Resource" path="res://Scene/Items/Bullets/76239/7.62x39mm_Item.tres" id="5_rg44s"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Battery.tres" id="6_n2aj8"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/muzzle_brake_item.tres" id="7_v7qdc"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/stock_pad_item.tres" id="8_ulwxl"]
+[ext_resource type="Resource" path="res://Scene/Items/lockpick_item.tres" id="9_qkvu2"]
+
+[sub_resource type="Resource" id="Resource_7d1ld"]
+script = ExtResource("1_otafg")
+item = ExtResource("3_rrwcl")
+weight = 22.0
+min_quantity = 8
+max_quantity = 16
+
+[sub_resource type="Resource" id="Resource_v378y"]
+script = ExtResource("1_otafg")
+item = ExtResource("4_o300f")
+weight = 16.0
+min_quantity = 6
+max_quantity = 12
+
+[sub_resource type="Resource" id="Resource_eqht7"]
+script = ExtResource("1_otafg")
+item = ExtResource("5_rg44s")
+weight = 20.0
+min_quantity = 15
+max_quantity = 30
+
+[sub_resource type="Resource" id="Resource_cn0xs"]
+script = ExtResource("1_otafg")
+item = ExtResource("6_n2aj8")
+weight = 22.0
+max_quantity = 2
+
+[sub_resource type="Resource" id="Resource_qmw2i"]
+script = ExtResource("1_otafg")
+item = ExtResource("7_v7qdc")
+weight = 14.0
+
+[sub_resource type="Resource" id="Resource_kgspb"]
+script = ExtResource("1_otafg")
+item = ExtResource("8_ulwxl")
+weight = 14.0
+
+[sub_resource type="Resource" id="Resource_lv4pg"]
+script = ExtResource("1_otafg")
+item = ExtResource("9_qkvu2")
+weight = 20.0
+max_quantity = 2
+
+[resource]
+script = ExtResource("2_8u4pq")
+pool_name = "Industrial & Technical Supply"
+weighted_items = Array[ExtResource("1_otafg")]([SubResource("Resource_7d1ld"), SubResource("Resource_v378y"), SubResource("Resource_eqht7"), SubResource("Resource_cn0xs"), SubResource("Resource_qmw2i"), SubResource("Resource_kgspb"), SubResource("Resource_lv4pg")])

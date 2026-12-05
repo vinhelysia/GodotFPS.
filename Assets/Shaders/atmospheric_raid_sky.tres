@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d2rbp46123aof"]
+
+[ext_resource type="Shader" uid="uid://dkoapfbabv5ll" path="res://Assets/Shaders/atmospheric_raid_sky.gdshader" id="1_sky"]
+
+[resource]
+shader = ExtResource("1_sky")
+shader_parameter/sky_day_top = Color(0.11, 0.27, 0.55, 1)
+shader_parameter/sky_day_mid = Color(0.29, 0.5, 0.77, 1)
+shader_parameter/sky_day_horizon = Color(0.74, 0.82, 0.9, 1)
+shader_parameter/sky_sunset_horizon = Color(0.95, 0.56, 0.32, 1)
+shader_parameter/sky_night_top = Color(0.03, 0.05, 0.1, 1)
+shader_parameter/sky_night_horizon = Color(0.09, 0.13, 0.2, 1)
+shader_parameter/ground_color = Color(0.2, 0.23, 0.27, 1)
+shader_parameter/horizon_glow_sharpness = 3.8
+shader_parameter/sun_color = Color(1, 0.96, 0.86, 1)
+shader_parameter/sun_disc_size = 0.011
+shader_parameter/mie_intensity = 0.55
+shader_parameter/cloud_sunlit_color = Color(1, 0.99, 0.97, 1)
+shader_parameter/cloud_shadow_color = Color(0.35, 0.44, 0.57, 1)
+shader_parameter/cloud_coverage = 0.48
+shader_parameter/cloud_edge_crispness = 0.16
+shader_parameter/cloud_scale = 0.72
+shader_parameter/cloud_speed = 0.009
+shader_parameter/cirrus_amount = 0.35

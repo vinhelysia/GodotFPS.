@@ -1,26 +1,15 @@
 extends BTAction
 
-## Reload. Returns FAILURE immediately if ammo > 0 (nothing to reload).
-## This lets the CombatActions selector fall through to Shoot first.
-##
-## Magazine size comes from the agent's equipped weapon (charge_max); reload
-## speed comes from the agent's ai_profile (faction skill) — NOT the weapon.
-##
-## Retreats straight away from the target while reloading instead of
-## braking to a stop — never caught standing still and exposed mid-reload.
-##
-## Finite ammo: an NPC with pockets (loadout assigned) draws the refill from
-## npc.take_reserve_ammo() instead of getting a free full mag. If reserve is
-## empty, this bails BEFORE the reload wait (no doomed reload animation) —
-## with ammo still at 0 and reloading still false, the CombatActions
-## selector's existing FAILURE-cascade naturally falls through to
-## MoveToTarget on its own; no BT structure changes needed. NPCs without
-## pockets (no loadout) keep the old free-refill behavior forever.
+## Reloads weapon while seeking nearby cover (or retreating via
+## _move_while_reloading when no cover exists). Preserves _move_while_reloading
+## signature for ai_check.gd and finite-ammo reserve semantics.
 
 @export var reload_sound: AudioStream
 
 var _timer: float = 0.0
 var _skip: bool = false
+var _cover_dest: Vector3 = Vector3.ZERO
+var _has_cover_dest: bool = false
 
 
 func _enter() -> void:
@@ -38,11 +27,43 @@ func _enter() -> void:
 		return
 
 	_skip = false
+	_has_cover_dest = false
 	blackboard.set_var(&"reloading", true)
+	if npc:
+		npc.set_aiming(false)
+		npc.set_sprinting(false)
 	_timer = npc.ai_profile.reload_time if npc and npc.ai_profile else 2.5
 
-	if npc and reload_sound and is_instance_valid(Audio):
-		Audio.play_sound_3d(reload_sound, false).global_position = npc.global_position
+	if npc and is_instance_valid(npc.tactics):
+		var threat := npc.observed_target_position()
+		var kind: int = npc.tactics.call(&"IsPositionInCover", npc.global_position, threat)
+		if kind != 0:
+			_cover_dest = npc.global_position
+			_has_cover_dest = true
+		else:
+			var radius: float = npc.ai_profile.cover_search_radius if npc.ai_profile else 12.0
+			var engage_range: float = npc.ai_profile.preferred_engage_range if npc.ai_profile else 15.0
+			var res: Dictionary = npc.tactics.call(&"FindCover", threat, radius, 0.0, engage_range, true)
+			if res.get("found", false):
+				_cover_dest = res["pos"]
+				_has_cover_dest = true
+				npc.tactics.call(&"ReserveCover", _cover_dest, _timer + 3.0)
+				blackboard.set_var(&"cover_pos", _cover_dest)
+				blackboard.set_var(&"has_cover", true)
+				blackboard.set_var(&"cover_stance", HostileNPC.Stance.CROUCH)
+
+	if npc and npc.has_method(&"play_weapon_reload_audio"):
+		npc.play_weapon_reload_audio(_timer, reload_sound)
+	elif npc and reload_sound and is_instance_valid(Audio):
+		var asp := Audio.play_sound_3d(reload_sound, true)
+		if is_instance_valid(asp):
+			asp.global_position = npc.global_position
+
+
+func _exit() -> void:
+	var npc := agent as HostileNPC
+	if npc and not _skip and _timer > 0.0 and npc.has_method(&"cancel_weapon_reload_audio"):
+		npc.cancel_weapon_reload_audio()
 
 
 func _tick(delta: float) -> Status:
@@ -65,9 +86,38 @@ func _tick(delta: float) -> Status:
 		return SUCCESS
 
 	if npc:
-		_move_while_reloading(npc, delta)
+		if _has_cover_dest:
+			_move_to_cover_while_reloading(npc, delta)
+		else:
+			_move_while_reloading(npc, delta)
 
 	return RUNNING
+
+
+func _move_to_cover_while_reloading(npc: HostileNPC, delta: float) -> void:
+	npc.face_direction(npc.observed_target_position())
+	if not npc.is_on_floor():
+		npc.velocity += npc.get_gravity() * delta
+
+	var flat_dist := Vector2(npc.global_position.x - _cover_dest.x, npc.global_position.z - _cover_dest.z).length()
+	if flat_dist <= 0.65:
+		var rate: float = delta * npc.sprint_speed * 6.0
+		npc.velocity.x = move_toward(npc.velocity.x, 0.0, rate)
+		npc.velocity.z = move_toward(npc.velocity.z, 0.0, rate)
+		npc.set_stance(HostileNPC.Stance.CROUCH)
+	else:
+		npc.set_stance(HostileNPC.Stance.STAND)
+		var nav: NavigationAgent3D = npc.navigation_agent_3d
+		nav.target_position = _cover_dest
+		var next_pos: Vector3 = nav.get_next_path_position() if nav.is_target_reachable() else _cover_dest
+		var dir := next_pos - npc.global_position
+		dir.y = 0.0
+		dir = dir.normalized() if dir.length_squared() > 0.0001 else (_cover_dest - npc.global_position).normalized()
+		npc.velocity.x = dir.x * npc.sprint_speed
+		npc.velocity.z = dir.z * npc.sprint_speed
+
+	npc.move_and_slide()
+	npc.update_animations(delta)
 
 
 func _move_while_reloading(npc: HostileNPC, delta: float) -> void:

@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://addons/kenney_prototype_textures/red/texture_01.png" id="1"]
+
+[resource]
+resource_name = "Kenney Prototype Red — 1m grid"
+albedo_texture = ExtResource("1")
+roughness = 0.9
+uv1_triplanar = true
+uv1_world_triplanar = true

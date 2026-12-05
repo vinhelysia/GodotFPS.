@@ -1,78 +1,98 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://dootm3wprrons"]
 
-[ext_resource type="Script" uid="uid://cn0aaugrfw2a4" path="res://Scripts/Enemies/BT/Tasks/btc_alert_at_least.gd" id="1_yflyk"]
-[ext_resource type="Script" uid="uid://cba8683mghvbd" path="res://Scripts/Enemies/BT/Tasks/bt_face_target.gd" id="2_k5wgg"]
-[ext_resource type="Script" uid="uid://hdwhniau8cbq" path="res://Scripts/Enemies/BT/Tasks/bt_shoot.gd" id="4_id76j"]
-[ext_resource type="Script" uid="uid://c0wr6f8loechx" path="res://Scripts/Enemies/BT/Tasks/bt_reload.gd" id="5_33d6f"]
-[ext_resource type="Script" uid="uid://jw0bvu47bdch" path="res://Scripts/Enemies/BT/Tasks/bt_move_to.gd" id="6_c8q6g"]
-[ext_resource type="Script" uid="uid://ck73n87sm7ua2" path="res://Scripts/Enemies/BT/Tasks/btc_has_last_known.gd" id="7_daogp"]
-[ext_resource type="Script" uid="uid://ibaffq1fj70y" path="res://Scripts/Enemies/BT/Tasks/bt_look_around.gd" id="8_wourw"]
-[ext_resource type="Script" uid="uid://dy4dufpwoytd7" path="res://Scripts/Enemies/BT/Tasks/bt_patrol.gd" id="9_iv4tx"]
-[ext_resource type="Script" uid="uid://dw74x0arhesi1" path="res://Scripts/Enemies/BT/Tasks/bt_strafe.gd" id="10_strafe"]
-[ext_resource type="Script" uid="uid://x1uxpt210y4y" path="res://Scripts/Enemies/BT/Tasks/btc_should_strafe.gd" id="11_shouldstrafe"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/btc_alert_at_least.gd" id="1_daogp"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_face_target.gd" id="2_wourw"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_disengage.gd" id="3_iv4tx"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Firearm/AKM/akm_magout_metal.wav" id="4_03rya"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_reload.gd" id="5_y3mpp"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_take_cover.gd" id="6_go0y3"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/btc_should_strafe.gd" id="7_tyl7d"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_strafe.gd" id="8_dfbx2"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_shoot.gd" id="9_vsa5v"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Firearm/AKM/akm_close_outdoor_01.wav" id="10_euccw"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_suppress.gd" id="11_hj5cx"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_move_to.gd" id="12_xggx1"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/btc_has_last_known.gd" id="13_k5q6m"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_look_around.gd" id="14_56dhh"]
+[ext_resource type="Script" path="res://Scripts/Enemies/BT/Tasks/bt_patrol.gd" id="15_8ssw3"]
 
-[sub_resource type="BTCondition" id="BTCondition_yflyk"]
+[sub_resource type="BTCondition" id="BTCondition_qypna"]
 custom_name = "IsCombatAlert"
-script = ExtResource("1_yflyk")
+script = ExtResource("1_daogp")
 
-[sub_resource type="BTAction" id="BTAction_k5wgg"]
+[sub_resource type="BTAction" id="BTAction_7245w"]
 custom_name = "FaceTarget"
-script = ExtResource("2_k5wgg")
+script = ExtResource("2_wourw")
 
-[sub_resource type="BTAction" id="BTAction_33d6f"]
+[sub_resource type="BTAction" id="BTAction_oiic7"]
+custom_name = "DisengageNoAmmo"
+script = ExtResource("3_iv4tx")
+
+[sub_resource type="BTAction" id="BTAction_0u7ws"]
 custom_name = "ReloadWeapon"
-script = ExtResource("5_33d6f")
+script = ExtResource("5_y3mpp")
+reload_sound = ExtResource("4_03rya")
 
-[sub_resource type="BTCondition" id="BTCondition_shouldstrafe"]
+[sub_resource type="BTAction" id="BTAction_jb7na"]
+custom_name = "TakeCover"
+script = ExtResource("6_go0y3")
+
+[sub_resource type="BTCondition" id="BTCondition_tosi3"]
 custom_name = "ShouldStrafe"
-script = ExtResource("11_shouldstrafe")
+script = ExtResource("7_tyl7d")
 
-[sub_resource type="BTAction" id="BTAction_strafe"]
+[sub_resource type="BTAction" id="BTAction_hr20p"]
 custom_name = "Strafe"
-script = ExtResource("10_strafe")
+script = ExtResource("8_dfbx2")
 
-[sub_resource type="BTDynamicSequence" id="BTSequence_strafe"]
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_sv10h"]
 custom_name = "StrafeSequence"
-children = [SubResource("BTCondition_shouldstrafe"), SubResource("BTAction_strafe")]
+children = [SubResource("BTCondition_tosi3"), SubResource("BTAction_hr20p")]
 
-[sub_resource type="BTAction" id="BTAction_ethxh"]
+[sub_resource type="BTAction" id="BTAction_0y11o"]
 custom_name = "ShootTarget"
-script = ExtResource("4_id76j")
+script = ExtResource("9_vsa5v")
+shoot_sound = ExtResource("10_euccw")
 
-[sub_resource type="BTAction" id="BTAction_c8q6g"]
+[sub_resource type="BTAction" id="BTAction_70sxy"]
+custom_name = "SuppressTarget"
+script = ExtResource("11_hj5cx")
+shoot_sound = ExtResource("10_euccw")
+
+[sub_resource type="BTAction" id="BTAction_yh80b"]
 custom_name = "MoveToTarget"
-script = ExtResource("6_c8q6g")
+script = ExtResource("12_xggx1")
 
-[sub_resource type="BTDynamicSelector" id="BTSelector_daogp"]
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_0hj3j"]
 custom_name = "CombatActions"
-children = [SubResource("BTAction_33d6f"), SubResource("BTSequence_strafe"), SubResource("BTAction_ethxh"), SubResource("BTAction_c8q6g")]
+children = [SubResource("BTAction_oiic7"), SubResource("BTAction_0u7ws"), SubResource("BTAction_jb7na"), SubResource("BTDynamicSequence_sv10h"), SubResource("BTAction_0y11o"), SubResource("BTAction_70sxy"), SubResource("BTAction_yh80b")]
 
-[sub_resource type="BTDynamicSequence" id="BTSequence_wourw"]
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_cpjvr"]
 custom_name = "CombatSequence"
-children = [SubResource("BTCondition_yflyk"), SubResource("BTAction_k5wgg"), SubResource("BTSelector_daogp")]
+children = [SubResource("BTCondition_qypna"), SubResource("BTAction_7245w"), SubResource("BTDynamicSelector_0hj3j")]
 
-[sub_resource type="BTCondition" id="BTCondition_iv4tx"]
+[sub_resource type="BTCondition" id="BTCondition_g6tb4"]
 custom_name = "HasInvestigationTarget"
-script = ExtResource("7_daogp")
+script = ExtResource("13_k5q6m")
 
-[sub_resource type="BTAction" id="BTAction_03rya"]
+[sub_resource type="BTAction" id="BTAction_y8dis"]
 custom_name = "MoveToInvestigation"
-script = ExtResource("6_c8q6g")
+script = ExtResource("12_xggx1")
 
-[sub_resource type="BTAction" id="BTAction_y3mpp"]
+[sub_resource type="BTAction" id="BTAction_yhnfy"]
 custom_name = "LookAround"
-script = ExtResource("8_wourw")
+script = ExtResource("14_56dhh")
 
-[sub_resource type="BTDynamicSequence" id="BTSequence_go0y3"]
+[sub_resource type="BTDynamicSequence" id="BTDynamicSequence_ke6i1"]
 custom_name = "InvestigateSequence"
-children = [SubResource("BTCondition_iv4tx"), SubResource("BTAction_03rya"), SubResource("BTAction_y3mpp")]
+children = [SubResource("BTCondition_g6tb4"), SubResource("BTAction_y8dis"), SubResource("BTAction_yhnfy")]
 
-[sub_resource type="BTAction" id="BTAction_tyl7d"]
+[sub_resource type="BTAction" id="BTAction_vq22e"]
 custom_name = "PatrolPath"
-script = ExtResource("9_iv4tx")
+script = ExtResource("15_8ssw3")
 
-[sub_resource type="BTDynamicSelector" id="BTSelector_dfbx2"]
-children = [SubResource("BTSequence_wourw"), SubResource("BTSequence_go0y3"), SubResource("BTAction_tyl7d")]
+[sub_resource type="BTDynamicSelector" id="BTDynamicSelector_jafci"]
+children = [SubResource("BTDynamicSequence_cpjvr"), SubResource("BTDynamicSequence_ke6i1"), SubResource("BTAction_vq22e")]
 
 [resource]
-root_task = SubResource("BTSelector_dfbx2")
+root_task = SubResource("BTDynamicSelector_jafci")

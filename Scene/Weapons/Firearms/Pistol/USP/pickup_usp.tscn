@@ -12,7 +12,7 @@ inventory_item = ExtResource("4_cafk8")
 metadata/_custom_type_script = "uid://di15gqemrkk0x"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ak47col"]
-size = Vector3(0.053, 0.21, 0.294)
+size = Vector3(0.039, 0.154, 0.216)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o3x6l"]
 resource_name = "polymer"
@@ -563,14 +563,14 @@ slot_data = SubResource("Resource_px1lf")
 metadata/_custom_type_script = "uid://b0a3vpjf8hylo"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=566114659]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004, -0.012, 0.008)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003, -0.009, 0.006)
 shape = SubResource("BoxShape3D_ak47col")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1270568352]
 bus = &"SFX"
 
 [node name="USP" type="Node3D" parent="." unique_id=1380512377]
-transform = Transform3D(-6.119594e-09, 0, 0.14, 0, 0.14, 0, -0.14, 0, -6.119594e-09, 0, -0.0008531, 0.0005638)
+transform = Transform3D(-4.500262e-09, 0, 0.102954, 0, 0.102954, 0, -0.102954, 0, -4.500262e-09, 0, -0.000627, 0.000415)
 
 [node name="usp9 15rnd empty" type="MeshInstance3D" parent="USP" unique_id=675922354]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)

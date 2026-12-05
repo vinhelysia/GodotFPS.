@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AIProfile" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/AIProfile.gd" id="1_rh1oy"]
+
+[resource]
+script = ExtResource("1_rh1oy")
+fov_degrees = 135.0
+sight_range = 34.0
+accuracy = 0.46
+fire_rate_skill = 0.94
+preferred_engage_range = 16.0
+cover_search_radius = 14.0
+under_fire_hold = 3.5
+suppress_window = 4.0
+aim_settle_time = 0.58
+first_shot_spread_mult = 1.15
+search_timeout = 24.0

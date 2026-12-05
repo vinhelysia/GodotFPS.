@@ -533,7 +533,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lt27k")
 
 [node name="USP" type="Node3D" unique_id=1380512377]
-transform = Transform3D(-9.272586e-09, 9.272585e-09, 0.3, 0.21213204, 0.21213202, 0, -0.21213204, 0.21213202, -1.3113417e-08, 0, -0.03595466, -0.12434506)
+transform = Transform3D(-4.500262e-09, 0, 0.102954, 0, 0.102954, 0, -0.102954, 0, -4.500262e-09, 0, 0, 0)
 
 [node name="usp9 15rnd empty" type="MeshInstance3D" parent="." unique_id=675922354]
 transform = Transform3D(0.9563874, 0.29210123, 0, -0.29210123, 0.9563874, 0, 0, 0, 1, -0.514894, -0.160929, 0)

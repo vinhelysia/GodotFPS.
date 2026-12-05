@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_qvmq8"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="2_bchf3"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_light_prop.tres" id="3_gntdy"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="4_ib4ba"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_insvr"]
+size = Vector3(1.2, 0.9, 1.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fy08f"]
+size = Vector3(0.68, 0.95, 0.68)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rw7d5"]
+size = Vector3(2.6, 1.8, 0.24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4m85h"]
+size = Vector3(0.16, 0.16, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wnt26"]
+size = Vector3(2.6, 3.64, 1.4)
+
+[node name="PropRadarDish" type="StaticBody3D" unique_id=661522486]
+collision_mask = 0
+
+[node name="Pedestal" type="MeshInstance3D" parent="." unique_id=1413894972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+material_override = ExtResource("1_qvmq8")
+mesh = SubResource("BoxMesh_insvr")
+
+[node name="YokeTurret" type="MeshInstance3D" parent="." unique_id=842211618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.375, 0)
+material_override = ExtResource("2_bchf3")
+mesh = SubResource("BoxMesh_fy08f")
+
+[node name="DishReflector" type="MeshInstance3D" parent="." unique_id=701137300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0.12)
+material_override = ExtResource("3_gntdy")
+mesh = SubResource("BoxMesh_rw7d5")
+
+[node name="FeedHornArm" type="MeshInstance3D" parent="." unique_id=1891290502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0.79)
+material_override = ExtResource("4_ib4ba")
+mesh = SubResource("BoxMesh_4m85h")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1856286742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0.1)
+shape = SubResource("BoxShape3D_wnt26")

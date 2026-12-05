@@ -73,6 +73,7 @@ var _shake_noise: FastNoiseLite
 var _shake_offset: Vector3 = Vector3.ZERO
 var _shake_roll: float = 0.0
 var _camera_shake_rotation := Vector3.ZERO
+var _obstruction_z_shift: float = 0.0
 
 var _head_node: Node3D
 var _body_node: Node3D
@@ -223,9 +224,19 @@ func set_camera_shake_rotation(offset_radians: Vector3) -> bool:
 	return true
 
 
+func set_obstruction_camera_z_shift(z_meters: float) -> void:
+	if not is_instance_valid(_camera_node) or not is_finite(z_meters):
+		return
+	var clamped := clampf(z_meters, -0.25, 0.25)
+	if not is_equal_approx(_obstruction_z_shift, clamped):
+		_obstruction_z_shift = clamped
+		_apply_camera_pose()
+
+
 func clear_camera_shake() -> void:
 	_trauma = 0.0
 	_camera_shake_rotation = Vector3.ZERO
+	_obstruction_z_shift = 0.0
 	_apply_shake()
 
 
@@ -293,7 +304,8 @@ func _apply_camera_pose() -> void:
 	if not is_instance_valid(_camera_node):
 		return
 	var angles := _camera_shake_rotation + Vector3(0.0, 0.0, deg_to_rad(_shake_roll))
-	var shake_pose := Transform3D(Basis.from_euler(angles, _camera_node.rotation_order), _shake_offset)
+	var cam_offset := _shake_offset + Vector3(0.0, 0.0, _obstruction_z_shift)
+	var shake_pose := Transform3D(Basis.from_euler(angles, _camera_node.rotation_order), cam_offset)
 	var pose := get_camera_base_transform() * shake_pose
 	if _camera_node.transform != pose:
 		_camera_node.transform = pose

@@ -82,6 +82,42 @@ class_name AIProfile
 @export var burst_pause_min: float = 0.3
 @export var burst_pause_max: float = 0.8
 
+@export_group("Tarkov Tactics")
+## Radius (m) used by BotCoverQuery when looking for tactical cover.
+@export var cover_search_radius: float = 12.0
+## Seconds after taking damage during which the AI prioritizes reaching cover.
+@export var under_fire_hold: float = 2.5
+## Seconds after losing sight during which the AI may lay down suppression fire.
+@export var suppress_window: float = 3.0
+## Seconds of continuous target sight for aim spread to settle down to 1.0x.
+@export var aim_settle_time: float = 1.2
+## Initial spread multiplier before aim settles on a newly acquired target.
+@export var first_shot_spread_mult: float = 1.6
+## Maximum seconds spent searching a suspicious last-known location before returning to patrol.
+@export var search_timeout: float = 10.0
+## Whether the AI crouches behind low cover and between peek bursts.
+@export var crouch_in_cover: bool = true
+
+@export_group("ADS & Move-Fire")
+## Minimum engagement distance (m) before the AI raises sights (ADS).
+@export var ads_min_range: float = 6.0
+## Spread multiplier when aiming down sights (< 1.0 tightens accuracy).
+@export_range(0.1, 1.0, 0.05) var ads_spread_mult: float = 0.55
+## Walk speed multiplier while shooting in ADS.
+@export_range(0.2, 1.0, 0.05) var ads_move_speed_mult: float = 0.55
+## Probability [0..1] of strafing laterally while firing bursts in open ground.
+@export_range(0.0, 1.0, 0.05) var move_while_shooting_chance: float = 0.65
+
+@export_group("Memory & Search")
+## Seconds before an unseen, unconfirmed target observation expires and prunes from memory.
+@export var memory_retention_seconds: float = 35.0
+## Seconds ahead to project a moving target's position when line-of-sight breaks.
+@export var prediction_horizon_seconds: float = 0.85
+## Rate per second at which positional memory confidence (0..1) decays while unseen.
+@export var confidence_decay_per_sec: float = 0.045
+## Extra navmesh sector waypoints probed around predicted escape paths during LookAround.
+@export_range(0, 4, 1) var search_sweep_points: int = 2
+
 
 ## Spread magnitude used by bt_shoot — derived from accuracy so higher always
 ## means "better shooter" regardless of how spread is implemented internally.

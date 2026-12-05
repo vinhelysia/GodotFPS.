@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7garj7y0b343"
-path.s3tc="res://.godot/imported/GOV_Filing_Cabinet_4Drawer_GOV_Filing_Cabinet_4Drawer_used_orm.png-981b48dd355684c7e077f831d4c99ecf.s3tc.ctex"
+uid="uid://b6nhajmyf6ff1"
+path.s3tc="res://.godot/imported/UH60A_Extraction_Instruments.png-be52a8cdb5d85693ef1be120e048c14b.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "2fcb5005ee65a4b4c86ae32c07c94229"
+"md5": "c923d33a39ded5c18dcdf88985b62314"
 }
 
 [deps]
 
-source_file="res://Assets/Environment/BorderEmpKit/GOV_Filing_Cabinet_4Drawer_GOV_Filing_Cabinet_4Drawer_used_orm.png"
-dest_files=["res://.godot/imported/GOV_Filing_Cabinet_4Drawer_GOV_Filing_Cabinet_4Drawer_used_orm.png-981b48dd355684c7e077f831d4c99ecf.s3tc.ctex"]
+source_file="res://Assets/Vehicles/UH60A/UH60A_Extraction_Instruments.png"
+dest_files=["res://.godot/imported/UH60A_Extraction_Instruments.png-be52a8cdb5d85693ef1be120e048c14b.s3tc.ctex"]
 
 [params]
 

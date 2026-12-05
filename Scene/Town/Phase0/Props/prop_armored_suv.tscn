@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_vt4cx"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="2_hlwrk"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_light_prop.tres" id="3_von0h"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="4_k5cgr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wluvb"]
+size = Vector3(0.32, 0.72, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k6fcp"]
+size = Vector3(0.32, 0.72, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_drg6i"]
+size = Vector3(0.32, 0.72, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84cve"]
+size = Vector3(0.32, 0.72, 0.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b53ng"]
+size = Vector3(1.64, 0.34, 4.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eoean"]
+size = Vector3(1.96, 0.66, 4.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d5qaw"]
+size = Vector3(1.76, 0.62, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ic4yd"]
+size = Vector3(1.48, 0.14, 2.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mkxbc"]
+size = Vector3(0.34, 0.18, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ocal"]
+size = Vector3(0.34, 0.18, 0.06)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_866wg"]
+size = Vector3(2.16, 2.12, 4.68)
+
+[node name="PropArmoredSUV" type="StaticBody3D" unique_id=1560651844]
+collision_mask = 0
+
+[node name="Wheel_FL" type="MeshInstance3D" parent="." unique_id=248395666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.36, 1.45)
+material_override = ExtResource("1_vt4cx")
+mesh = SubResource("BoxMesh_wluvb")
+
+[node name="Wheel_FR" type="MeshInstance3D" parent="." unique_id=1375397664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.36, 1.45)
+material_override = ExtResource("1_vt4cx")
+mesh = SubResource("BoxMesh_k6fcp")
+
+[node name="Wheel_RL" type="MeshInstance3D" parent="." unique_id=623058155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.36, -1.45)
+material_override = ExtResource("1_vt4cx")
+mesh = SubResource("BoxMesh_drg6i")
+
+[node name="Wheel_RR" type="MeshInstance3D" parent="." unique_id=1158675200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 0.36, -1.45)
+material_override = ExtResource("1_vt4cx")
+mesh = SubResource("BoxMesh_84cve")
+
+[node name="ChassisSkirt" type="MeshInstance3D" parent="." unique_id=750179182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+material_override = ExtResource("1_vt4cx")
+mesh = SubResource("BoxMesh_b53ng")
+
+[node name="ArmoredHull" type="MeshInstance3D" parent="." unique_id=1792003197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = ExtResource("2_hlwrk")
+mesh = SubResource("BoxMesh_eoean")
+
+[node name="CabinUpper" type="MeshInstance3D" parent="." unique_id=1480119057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, -0.35)
+material_override = ExtResource("3_von0h")
+mesh = SubResource("BoxMesh_d5qaw")
+
+[node name="RoofCargoRack" type="MeshInstance3D" parent="." unique_id=671577146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.04, -0.35)
+material_override = ExtResource("4_k5cgr")
+mesh = SubResource("BoxMesh_ic4yd")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="." unique_id=1576852956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62, 1.08, 2.31)
+material_override = ExtResource("4_k5cgr")
+mesh = SubResource("BoxMesh_mkxbc")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="." unique_id=1218665263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 1.08, 2.31)
+material_override = ExtResource("4_k5cgr")
+mesh = SubResource("BoxMesh_0ocal")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1881179143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.06, 0)
+shape = SubResource("BoxShape3D_866wg")

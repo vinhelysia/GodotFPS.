@@ -1,0 +1,149 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/cogito_container.gd" id="1_xk40m"]
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="2_eny37"]
+[ext_resource type="Script" path="res://Scripts/Inventory/cogito_inventory.gd" id="3_5sk15"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="4_wdsmi"]
+[ext_resource type="Script" path="res://Scripts/Interaction/BasicInteraction.gd" id="5_13m6w"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_container_loot.gd" id="6_4vwna"]
+[ext_resource type="Resource" path="res://Scene/Town/Phase0/LootPools/pool_airdrop_crate.tres" id="7_dcua6"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="8_qfcox"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="9_j02u8"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="10_eu428"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_red_prop.tres" id="11_5e53f"]
+
+[sub_resource type="Resource" id="Resource_ypaig"]
+resource_local_to_scene = true
+script = ExtResource("3_5sk15")
+grid = true
+inventory_size = Vector2i(6, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dnsnx"]
+size = Vector3(1.3, 0.86, 0.96)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xf30w"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.18, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejity"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.18, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i1wb8"]
+material = ExtResource("9_j02u8")
+size = Vector3(1.22, 0.62, 0.86)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b0r2w"]
+material = ExtResource("10_eu428")
+size = Vector3(1.28, 0.14, 0.92)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_28qma"]
+albedo_color = Color(1, 0.22, 0.14, 1)
+emission_enabled = true
+emission = Color(1, 0.2, 0.12, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_liljp"]
+material = SubResource("StandardMaterial3D_28qma")
+size = Vector3(0.18, 0.08, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gcej4"]
+material = ExtResource("10_eu428")
+size = Vector3(2.6, 0.16, 2.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3iocl"]
+material = ExtResource("11_5e53f")
+size = Vector3(1.4, 0.12, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uxbuk"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.04, 2.3, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_edovv"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.04, 2.3, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_34w41"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.04, 2.3, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lphkn"]
+material = ExtResource("8_qfcox")
+size = Vector3(0.04, 2.3, 0.04)
+
+[node name="PropAirdropSupplyCrate" type="StaticBody3D" unique_id=784052875]
+collision_layer = 3
+script = ExtResource("1_xk40m")
+display_name = "Tactical Supply Drop Crate"
+inventory_data = SubResource("Resource_ypaig")
+text_when_closed = "Search Supply Drop"
+text_when_open = "Close"
+
+[node name="BasicInteraction" type="Node3D" parent="." unique_id=1002268529 instance=ExtResource("4_wdsmi")]
+script = ExtResource("5_13m6w")
+input_map_action = "interact"
+interaction_text = "Search Supply Drop"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=391697134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("BoxShape3D_dnsnx")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=116941371]
+
+[node name="RaidContainerLoot" type="Node" parent="." unique_id=1138247364]
+script = ExtResource("6_4vwna")
+loot_pool = ExtResource("7_dcua6")
+
+[node name="SkidLeft" type="MeshInstance3D" parent="." unique_id=438648054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.05, 0)
+mesh = SubResource("BoxMesh_xf30w")
+
+[node name="SkidRight" type="MeshInstance3D" parent="." unique_id=1364965665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.05, 0)
+mesh = SubResource("BoxMesh_ejity")
+
+[node name="CrateBody" type="MeshInstance3D" parent="." unique_id=1075589319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0)
+mesh = SubResource("BoxMesh_i1wb8")
+
+[node name="CrateLid" type="MeshInstance3D" parent="." unique_id=1062790761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, 0)
+mesh = SubResource("BoxMesh_b0r2w")
+
+[node name="BeaconCap" type="MeshInstance3D" parent="." unique_id=2095248744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_liljp")
+
+[node name="DropBeaconLight" type="OmniLight3D" parent="." unique_id=288372882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+light_color = Color(1, 0.25, 0.14, 1)
+light_energy = 1.8
+omni_range = 16.0
+
+[node name="ParachuteAssembly" type="Node3D" parent="." unique_id=2134434957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+visible = false
+
+[node name="CanopyMain" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=902127243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("BoxMesh_gcej4")
+
+[node name="CanopyCrown" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=1678397256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+mesh = SubResource("BoxMesh_3iocl")
+
+[node name="Riser_NW" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=1571188821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -1.05, -0.4)
+mesh = SubResource("BoxMesh_uxbuk")
+
+[node name="Riser_NE" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=4586125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -1.05, -0.4)
+mesh = SubResource("BoxMesh_edovv")
+
+[node name="Riser_SW" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=153938531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -1.05, 0.4)
+mesh = SubResource("BoxMesh_34w41")
+
+[node name="Riser_SE" type="MeshInstance3D" parent="ParachuteAssembly" unique_id=710311946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -1.05, 0.4)
+mesh = SubResource("BoxMesh_lphkn")

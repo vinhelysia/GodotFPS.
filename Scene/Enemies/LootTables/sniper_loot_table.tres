@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="LootTable" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/Loot/LootDropEntry.gd" id="1_803eh"]
+[ext_resource type="Resource" path="res://Scene/Items/Bullets/76251/7_62x51mm_M61_item.tres" id="2_504h6"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="3_u5mfb"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/elcan_specter_item.tres" id="4_fk7jm"]
+[ext_resource type="Script" path="res://Scripts/Inventory/Loot/BaseLootTable.gd" id="5_dcg3k"]
+
+[sub_resource type="Resource" id="Resource_l7yve"]
+script = ExtResource("1_803eh")
+name = "7.62x51mm M61 AP"
+droptype = 1
+inventory_item = ExtResource("2_504h6")
+quantity_min = 12
+quantity_max = 20
+
+[sub_resource type="Resource" id="Resource_2cq1b"]
+script = ExtResource("1_803eh")
+name = "Emergency Injector"
+droptype = 1
+inventory_item = ExtResource("3_u5mfb")
+quantity_max = 1
+
+[sub_resource type="Resource" id="Resource_opqq5"]
+script = ExtResource("1_803eh")
+name = "Elcan Specter Optic"
+weight = 40.0
+inventory_item = ExtResource("4_fk7jm")
+quantity_max = 1
+
+[resource]
+script = ExtResource("5_dcg3k")
+drops = Array[ExtResource("1_803eh")]([SubResource("Resource_l7yve"), SubResource("Resource_2cq1b"), SubResource("Resource_opqq5")])

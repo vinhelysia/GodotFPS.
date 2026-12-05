@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="RaidLootPool" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_entry.gd" id="1_ywywr"]
+[ext_resource type="Resource" path="res://Scene/Items/Bullets/45. ACP/45.ACP_Item.tres" id="2_3y513"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_pool.gd" id="3_vx6bm"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/usp_mag_12.tres" id="4_mlqrc"]
+[ext_resource type="Resource" path="res://Scene/Items/Attachments/usp_mag_15.tres" id="5_46d73"]
+[ext_resource type="Resource" path="res://Scene/Items/lockpick_item.tres" id="6_7qro5"]
+[ext_resource type="Resource" path="res://Scene/Items/Consumables/water_bottle_item.tres" id="7_5r0up"]
+[ext_resource type="Resource" path="res://Scene/Items/Consumables/ration_biscuits_item.tres" id="8_ynam6"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Coins.tres" id="9_8o16d"]
+
+[sub_resource type="Resource" id="Resource_5l3by"]
+script = ExtResource("1_ywywr")
+item = ExtResource("2_3y513")
+min_quantity = 8
+max_quantity = 16
+
+[sub_resource type="Resource" id="Resource_4h5mp"]
+script = ExtResource("1_ywywr")
+item = ExtResource("4_mlqrc")
+weight = 18.0
+
+[sub_resource type="Resource" id="Resource_8vw55"]
+script = ExtResource("1_ywywr")
+item = ExtResource("5_46d73")
+
+[sub_resource type="Resource" id="Resource_bgs8i"]
+script = ExtResource("1_ywywr")
+item = ExtResource("6_7qro5")
+weight = 24.0
+max_quantity = 2
+
+[sub_resource type="Resource" id="Resource_0d83t"]
+script = ExtResource("1_ywywr")
+item = ExtResource("7_5r0up")
+weight = 20.0
+
+[sub_resource type="Resource" id="Resource_20y17"]
+script = ExtResource("1_ywywr")
+item = ExtResource("8_ynam6")
+weight = 20.0
+
+[sub_resource type="Resource" id="Resource_ioxjg"]
+script = ExtResource("1_ywywr")
+item = ExtResource("9_8o16d")
+weight = 18.0
+min_quantity = 5
+max_quantity = 20
+
+[resource]
+script = ExtResource("3_vx6bm")
+pool_name = "Checkpoint Guard Cache"
+guaranteed_items = Array[ExtResource("1_ywywr")]([SubResource("Resource_5l3by")])
+weighted_items = Array[ExtResource("1_ywywr")]([SubResource("Resource_4h5mp"), SubResource("Resource_8vw55"), SubResource("Resource_bgs8i"), SubResource("Resource_0d83t"), SubResource("Resource_20y17"), SubResource("Resource_ioxjg")])

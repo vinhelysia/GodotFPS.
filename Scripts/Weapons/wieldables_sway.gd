@@ -31,7 +31,10 @@ var _obstruction: RefCounted = _WeaponObstruction.new()
 
 func _process(delta: float) -> void:
     var active_wieldable := _get_active_wieldable()
-    if active_wieldable != _tracked_wieldable:
+    var prev_valid := _tracked_wieldable if is_instance_valid(_tracked_wieldable) else null
+    if active_wieldable != prev_valid:
+        if prev_valid != null:
+            _clear_wieldable_obstruction_fx(prev_valid)
         _tracked_wieldable = active_wieldable
         reset_motion()
 
@@ -42,6 +45,7 @@ func _process(delta: float) -> void:
     _update_sprint_bob(delta, active_wieldable)
     _update_obstruction(delta, active_wieldable)
     _apply_combined_motion()
+    _sync_obstruction_elbows(active_wieldable)
 
 
 func sway(sway_amount: Vector2) -> void:
@@ -72,6 +76,7 @@ func reset_motion() -> void:
     _sprint_bob_position = Vector3.ZERO
     _sprint_bob_rotation = Vector3.ZERO
     _obstruction.reset()
+    _clear_camera_obstruction_shift()
     position = Vector3.ZERO
     rotation_degrees = Vector3.ZERO
 
@@ -171,6 +176,7 @@ func _update_sprint_bob(delta: float, active_wieldable: CogitoWieldable) -> void
 func _update_obstruction(delta: float, active_wieldable: CogitoWieldable) -> void:
     if active_wieldable == null:
         _obstruction.reset()
+        _clear_camera_obstruction_shift()
         return
     # Prefer .get() — "in" can miss script exports on some Node cases.
     var enabled: Variant = active_wieldable.get("enable_obstruction")
@@ -178,37 +184,74 @@ func _update_obstruction(delta: float, active_wieldable: CogitoWieldable) -> voi
     var cast := _get_obstruction_cast(player)
     if enabled != true or cast == null:
         _obstruction.reset()
+        _clear_camera_obstruction_shift()
+        _clear_wieldable_obstruction_fx(active_wieldable)
         if active_wieldable is CogitoFirearm:
-            active_wieldable.set_obstruction_blocked(false)
+            active_wieldable.update_obstruction_state(false, 0.0, 0.0, 0.0)
         return
+    var sway_scale := sway_ads_multiplier if active_wieldable.is_ads_active() else 1.0
+    var container_z_shift := (_sway_offset.z * sway_scale) + _sprint_pose_position.z + _sprint_bob_position.z
+    if active_wieldable is CogitoFirearm:
+        container_z_shift += maxf(0.0, active_wieldable.position.z - active_wieldable.default_position.z)
     # `self` IS the Wieldables node — the probe measures the gun relative to it, so the
     # offsets _apply_combined_motion() writes below cannot feed back into the probe.
-    var block_ads: bool = bool(_obstruction.tick(delta, cast, self, active_wieldable, player))
+    var block_ads: bool = bool(_obstruction.tick(delta, cast, self, active_wieldable, player, container_z_shift))
+    _apply_camera_obstruction_shift(player, _obstruction.camera_z_shift)
     if active_wieldable is CogitoFirearm:
-        active_wieldable.set_obstruction_blocked(block_ads)
+        active_wieldable.update_obstruction_state(
+            block_ads,
+            _obstruction.overlap_depth,
+            _obstruction.overlap_value,
+            _obstruction.weapon_ln
+        )
 
 
 func _apply_combined_motion() -> void:
-    # Sway/sprint base, then obstruction rotation PIVOTED around %Grip_Point:
+    # Sway/sprint base, then Tarkov TurnAwayEffector rotation PIVOTED around %Grip_Point:
     #   O' = O + grip - R * grip
-    # so the handle stays put and the barrel swings (user intent).
-    var sway_scale := sway_ads_multiplier if _tracked_wieldable != null and _tracked_wieldable.is_ads_active() else 1.0
+    var sway_scale := sway_ads_multiplier if is_instance_valid(_tracked_wieldable) and _tracked_wieldable.is_ads_active() else 1.0
     var base_pos: Vector3 = _sway_offset * sway_scale + _sprint_pose_position + _sprint_bob_position + _obstruction.pos_offset
     var base_rot: Vector3 = _sprint_pose_rotation + _sprint_bob_rotation
-    var obs_rot: Vector3 = _obstruction.rot_offset_deg
+    var obs_basis: Basis = _obstruction.rot_basis
     var grip: Vector3 = _obstruction.grip_local
 
-    if grip.length_squared() > 0.000001 and obs_rot.length_squared() > 0.0001:
-        var r: Basis = Basis.from_euler(Vector3(
-            deg_to_rad(obs_rot.x),
-            deg_to_rad(obs_rot.y),
-            deg_to_rad(obs_rot.z)
-        ))
-        # Keep grip fixed in Wieldables parent space while applying R.
-        base_pos = base_pos + grip - r * grip
+    if grip.length_squared() > 0.000001 and not obs_basis.is_equal_approx(Basis.IDENTITY):
+        base_pos = base_pos + grip - (obs_basis * grip)
 
-    position = base_pos
-    rotation_degrees = base_rot + obs_rot
+    var base_basis := Basis.from_euler(base_rot * (PI / 180.0), rotation_order)
+    transform = Transform3D((base_basis * obs_basis).orthonormalized(), base_pos)
+
+
+func _sync_obstruction_elbows(active_wieldable: CogitoWieldable) -> void:
+    if active_wieldable == null or not is_instance_valid(active_wieldable):
+        return
+    var arms := active_wieldable.get_node_or_null("FirstPersonArms")
+    if arms == null or not arms.has_method("set_obstruction_elbow_shifts"):
+        return
+    var head := get_parent_node_3d()
+    var view_basis := head.global_transform.basis if head != null else global_transform.basis
+    arms.call("set_obstruction_elbow_shifts", view_basis, _obstruction.left_elbow_shift, _obstruction.right_elbow_shift)
+
+
+func _clear_wieldable_obstruction_fx(wieldable: Variant) -> void:
+    if wieldable == null or not is_instance_valid(wieldable) or not (wieldable is Node):
+        return
+    var arms := (wieldable as Node).get_node_or_null("FirstPersonArms")
+    if arms != null and arms.has_method("clear_obstruction_elbow_shifts"):
+        arms.call("clear_obstruction_elbow_shifts")
+
+
+func _apply_camera_obstruction_shift(player: CogitoPlayer, z_shift: float) -> void:
+    if player == null:
+        return
+    var recoil := player.get_node_or_null("Body/Neck/Head/CameraRecoil")
+    if recoil != null and recoil.has_method("set_obstruction_camera_z_shift"):
+        recoil.call("set_obstruction_camera_z_shift", z_shift)
+
+
+func _clear_camera_obstruction_shift() -> void:
+    var player := _get_player()
+    _apply_camera_obstruction_shift(player, 0.0)
 
 
 # Sibling of this node under Head, NOT a child of it: Head is what lean/pitch/recoil move,

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_orange_prop.tres" id="1_6y2gl"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_green_prop.tres" id="2_aipjy"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_nggsw"]
+size = Vector3(1.2, 0.15, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_swyuy"]
+size = Vector3(1.04, 0.97, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6dbvd"]
+size = Vector3(1.2, 1.12, 0.95)
+
+[node name="PropPalletCargo" type="StaticBody3D" unique_id=1574027222]
+collision_mask = 0
+
+[node name="Pallet" type="MeshInstance3D" parent="." unique_id=1952887568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+material_override = ExtResource("1_6y2gl")
+mesh = SubResource("BoxMesh_nggsw")
+
+[node name="Cargo" type="MeshInstance3D" parent="." unique_id=262953462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.635, 0)
+material_override = ExtResource("2_aipjy")
+mesh = SubResource("BoxMesh_swyuy")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=318517996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_6dbvd")

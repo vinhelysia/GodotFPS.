@@ -163,9 +163,18 @@ public partial class PlayerInteractionActions : Node
 
         if (@event.IsActionPressed(ActionInteract) || @event.IsActionPressed(ActionInteract2))
         {
+            if (_player.on_ladder && @event.IsActionPressed(ActionInteract))
+            {
+                _player.dismount_ladder();
+                return;
+            }
             string action = @event.IsActionPressed(ActionInteract) ? "interact" : "interact2";
             HandleInteraction(action);
+            return;
         }
+
+        if (_player.on_ladder)
+            return;
 
         bool isWielding = VariantToBool(_pic.Get(PropIsWielding), false);
         bool isMovementPaused = _player.is_movement_paused;
@@ -197,7 +206,7 @@ public partial class PlayerInteractionActions : Node
         if (_pic is null || _player is null)
             return;
 
-        if (_player.is_ledge_climbing())
+        if (_player.is_ledge_climbing() || _player.on_ladder)
             return;
 
         bool isCarrying = VariantToBool(_pic.Get(PropIsCarrying), false);

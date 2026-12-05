@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="RaidLootPool" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_entry.gd" id="1_igu33"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_EmergencyInjector.tres" id="2_yxid6"]
+[ext_resource type="Script" path="res://Scripts/Raid/raid_loot_pool.gd" id="3_vlusw"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_StaminaExtPotion.tres" id="4_ftj1k"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_EnergyDrink.tres" id="5_d3jp3"]
+[ext_resource type="Resource" path="res://Scene/Items/Consumables/water_bottle_item.tres" id="6_w1aqy"]
+[ext_resource type="Resource" path="res://Scene/Items/Consumables/canned_food_item.tres" id="7_2fyd3"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Coins.tres" id="8_wq5vi"]
+
+[sub_resource type="Resource" id="Resource_iukue"]
+script = ExtResource("1_igu33")
+item = ExtResource("2_yxid6")
+max_quantity = 2
+
+[sub_resource type="Resource" id="Resource_aspou"]
+script = ExtResource("1_igu33")
+item = ExtResource("4_ftj1k")
+weight = 18.0
+
+[sub_resource type="Resource" id="Resource_00n72"]
+script = ExtResource("1_igu33")
+item = ExtResource("5_d3jp3")
+weight = 20.0
+
+[sub_resource type="Resource" id="Resource_lipk1"]
+script = ExtResource("1_igu33")
+item = ExtResource("6_w1aqy")
+weight = 20.0
+
+[sub_resource type="Resource" id="Resource_5q1va"]
+script = ExtResource("1_igu33")
+item = ExtResource("7_2fyd3")
+weight = 16.0
+
+[sub_resource type="Resource" id="Resource_qg0ks"]
+script = ExtResource("1_igu33")
+item = ExtResource("8_wq5vi")
+weight = 18.0
+min_quantity = 10
+max_quantity = 30
+
+[resource]
+script = ExtResource("3_vlusw")
+pool_name = "Field Surgical & Triage Supply"
+guaranteed_items = Array[ExtResource("1_igu33")]([SubResource("Resource_iukue")])
+weighted_items = Array[ExtResource("1_igu33")]([SubResource("Resource_aspou"), SubResource("Resource_00n72"), SubResource("Resource_lipk1"), SubResource("Resource_5q1va"), SubResource("Resource_qg0ks")])

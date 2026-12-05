@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Raid/raid_intel_terminal.gd" id="1_6m8ci"]
+[ext_resource type="Resource" path="res://Scene/Items/Quest/encrypted_raid_intel.tres" id="2_6ouov"]
+[ext_resource type="Resource" path="res://Scene/Items/Cogito_Coins.tres" id="3_dse7i"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Phazorknight/Cogito_QuestComplete.wav" id="4_t6g5b"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="5_5vbsl"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="6_via8x"]
+[ext_resource type="Script" path="res://Scripts/Interaction/HoldInteraction.gd" id="7_31v2v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_se75n"]
+material = ExtResource("5_5vbsl")
+size = Vector3(0.54, 0.92, 0.42)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f6u4s"]
+material = ExtResource("6_via8x")
+size = Vector3(0.6, 0.1, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cfrvo"]
+material = ExtResource("5_5vbsl")
+size = Vector3(0.5, 0.36, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r0obu"]
+albedo_color = Color(0.95, 0.68, 0.16, 1)
+emission_enabled = true
+emission = Color(0.95, 0.62, 0.12, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_qpleo"]
+material = SubResource("StandardMaterial3D_r0obu")
+size = Vector3(0.42, 0.26, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2gbax"]
+albedo_color = Color(0.14, 0.95, 0.48, 1)
+emission_enabled = true
+emission = Color(0.12, 0.92, 0.44, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ieij"]
+material = SubResource("StandardMaterial3D_2gbax")
+size = Vector3(0.42, 0.26, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3ajjp"]
+size = Vector3(0.6, 1.4, 0.48)
+
+[node name="PropIntelTerminal" type="StaticBody3D" unique_id=371653587 node_paths=PackedStringArray("screen_standby", "screen_complete")]
+collision_layer = 3
+script = ExtResource("1_6m8ci")
+reward_intel_item = ExtResource("2_6ouov")
+reward_coins_item = ExtResource("3_dse7i")
+screen_standby = NodePath("ScreenStandby")
+screen_complete = NodePath("ScreenComplete")
+complete_sound = ExtResource("4_t6g5b")
+
+[node name="PedestalBase" type="MeshInstance3D" parent="." unique_id=181556156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+mesh = SubResource("BoxMesh_se75n")
+
+[node name="ConsoleDeck" type="MeshInstance3D" parent="." unique_id=1337554816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+mesh = SubResource("BoxMesh_f6u4s")
+
+[node name="MonitorHousing" type="MeshInstance3D" parent="." unique_id=1458121172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.12)
+mesh = SubResource("BoxMesh_cfrvo")
+
+[node name="ScreenStandby" type="MeshInstance3D" parent="." unique_id=746926064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.065)
+mesh = SubResource("BoxMesh_qpleo")
+
+[node name="ScreenComplete" type="MeshInstance3D" parent="." unique_id=1945467447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.065)
+visible = false
+mesh = SubResource("BoxMesh_7ieij")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=587711023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_3ajjp")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=375543671]
+
+[node name="HoldInteraction" type="Node3D" parent="." unique_id=2134395633]
+script = ExtResource("7_31v2v")
+hold_time = 2.0
+input_map_action = "interact"
+interaction_text = "Download Encrypted Intel"

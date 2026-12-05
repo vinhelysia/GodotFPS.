@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AIProfile" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Enemies/AIProfile.gd" id="1_jsx4n"]
+
+[resource]
+script = ExtResource("1_jsx4n")
+fov_degrees = 125.0
+sight_range = 38.0
+accuracy = 0.36
+fire_rate_skill = 0.88
+preferred_engage_range = 20.0
+cover_search_radius = 16.0
+under_fire_hold = 3.0
+suppress_window = 3.5
+aim_settle_time = 0.72
+first_shot_spread_mult = 1.25
+search_timeout = 18.0

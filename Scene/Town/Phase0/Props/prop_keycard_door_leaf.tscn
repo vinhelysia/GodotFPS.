@@ -1,0 +1,182 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_dark_prop.tres" id="1_tisiq"]
+[ext_resource type="Script" path="res://Scripts/Props/bunker_animated_door.gd" id="2_4uuld"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/doorOpen_1.ogg" id="3_6ci30"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/doorClose_4.ogg" id="4_dmchw"]
+[ext_resource type="AudioStream" path="res://Assets/SFX/Kenney/phaserUp5.ogg" id="5_n8c5v"]
+[ext_resource type="Resource" path="res://Scene/Items/Keys/command_vault_keycard.tres" id="6_10b4l"]
+[ext_resource type="Material" path="res://Scene/Town/Phase0/Materials/proto_purple_prop.tres" id="7_517p3"]
+[ext_resource type="PackedScene" path="res://Scene/Components/Interactions/BasicInteraction.tscn" id="8_ejnwt"]
+[ext_resource type="Script" path="res://Scripts/Interaction/keycard_unlock_interaction.gd" id="9_1bsd8"]
+
+[sub_resource type="BoxMesh" id="Jamb_mesh"]
+material = ExtResource("1_tisiq")
+size = Vector3(0.15, 2.6, 0.18)
+
+[sub_resource type="BoxShape3D" id="Jamb_shape"]
+size = Vector3(0.15, 2.6, 0.18)
+
+[sub_resource type="BoxMesh" id="Header_mesh"]
+material = ExtResource("1_tisiq")
+size = Vector3(1.2, 0.15, 0.18)
+
+[sub_resource type="BoxShape3D" id="Header_shape"]
+size = Vector3(1.2, 0.15, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytvxw"]
+material = ExtResource("7_517p3")
+size = Vector3(1.18, 2.38, 0.08)
+
+[sub_resource type="BoxShape3D" id="Leaf_shape"]
+size = Vector3(1.18, 2.38, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bfhfe"]
+material = ExtResource("1_tisiq")
+size = Vector3(0.11, 0.28, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0xo8i"]
+albedo_color = Color(0.95, 0.16, 0.12, 1)
+emission_enabled = true
+emission = Color(0.95, 0.15, 0.1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_55ipi"]
+material = SubResource("StandardMaterial3D_0xo8i")
+size = Vector3(0.07, 0.05, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_25f43"]
+albedo_color = Color(0.12, 0.95, 0.45, 1)
+emission_enabled = true
+emission = Color(0.1, 0.95, 0.42, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_y11m8"]
+material = SubResource("StandardMaterial3D_25f43")
+size = Vector3(0.07, 0.05, 0.02)
+
+[sub_resource type="Animation" id="door_close"]
+resource_name = "door_close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorLeaf/LeafPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 1.745329, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="door_open"]
+resource_name = "door_open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorLeaf/LeafPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.745329, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="animations"]
+_data = {
+&"door_close": SubResource("door_close"),
+&"door_open": SubResource("door_open")
+}
+
+[node name="PropKeycardDoorLeaf" type="Node3D" unique_id=1977478310]
+
+[node name="Model" type="Node3D" parent="." unique_id=319489943]
+
+[node name="DoorLeaf" type="Node3D" parent="Model" unique_id=269769693]
+
+[node name="Left" type="StaticBody3D" parent="Model/DoorLeaf" unique_id=1957319070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.675, 1.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/DoorLeaf/Left" unique_id=792966113]
+mesh = SubResource("Jamb_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Model/DoorLeaf/Left" unique_id=1143601908]
+shape = SubResource("Jamb_shape")
+
+[node name="Right" type="StaticBody3D" parent="Model/DoorLeaf" unique_id=295384544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 1.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/DoorLeaf/Right" unique_id=63485225]
+mesh = SubResource("Jamb_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Model/DoorLeaf/Right" unique_id=1989003725]
+shape = SubResource("Jamb_shape")
+
+[node name="Header" type="StaticBody3D" parent="Model/DoorLeaf" unique_id=1738455043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.525, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/DoorLeaf/Header" unique_id=910651581]
+mesh = SubResource("Header_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Model/DoorLeaf/Header" unique_id=1226553507]
+shape = SubResource("Header_shape")
+
+[node name="LeafPivot" type="AnimatableBody3D" parent="Model/DoorLeaf" unique_id=317143485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59, 0.03, 0)
+collision_layer = 3
+script = ExtResource("2_4uuld")
+display_name = "Armored Vault Door"
+open_sound = ExtResource("3_6ci30")
+close_sound = ExtResource("4_dmchw")
+rattle_sound = ExtResource("4_dmchw")
+unlock_sound = ExtResource("5_n8c5v")
+is_locked = true
+key = ExtResource("6_10b4l")
+door_type = 2
+animation_player = NodePath("../../AnimationPlayer")
+opening_animation = "door_open"
+reverse_opening_anim_for_close = false
+closing_animation = "door_close"
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/DoorLeaf/LeafPivot" unique_id=396396238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 1.2, 0)
+mesh = SubResource("BoxMesh_ytvxw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/DoorLeaf/LeafPivot" unique_id=478546899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59, 1.2, 0)
+shape = SubResource("Leaf_shape")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="Model/DoorLeaf/LeafPivot" unique_id=1606024098]
+
+[node name="BasicInteraction" parent="Model/DoorLeaf/LeafPivot" unique_id=1897391450 instance=ExtResource("8_ejnwt")]
+ignore_open_gui = false
+
+[node name="KeycardUnlockInteraction" type="Node3D" parent="Model/DoorLeaf/LeafPivot" unique_id=92761662 node_paths=PackedStringArray("lamp_locked", "lamp_unlocked")]
+script = ExtResource("9_1bsd8")
+required_keycard = ExtResource("6_10b4l")
+lamp_locked = NodePath("../../ReaderLampLocked")
+lamp_unlocked = NodePath("../../ReaderLampUnlocked")
+swipe_sound = ExtResource("5_n8c5v")
+input_map_action = "interact2"
+interaction_text = "Swipe Vault Keycard"
+ignore_open_gui = false
+
+[node name="CardReaderHousing" type="MeshInstance3D" parent="Model/DoorLeaf" unique_id=983125733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 1.32, 0.115)
+mesh = SubResource("BoxMesh_bfhfe")
+
+[node name="ReaderLampLocked" type="MeshInstance3D" parent="Model/DoorLeaf" unique_id=141391981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 1.4, 0.15)
+mesh = SubResource("BoxMesh_55ipi")
+
+[node name="ReaderLampUnlocked" type="MeshInstance3D" parent="Model/DoorLeaf" unique_id=680574697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.675, 1.24, 0.15)
+visible = false
+mesh = SubResource("BoxMesh_y11m8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Model" unique_id=62396310]
+callback_mode_process = 0
+libraries/ = SubResource("animations")

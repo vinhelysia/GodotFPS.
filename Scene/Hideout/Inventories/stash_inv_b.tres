@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CogitoInventory" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Inventory/CustomResources/InventorySlotPD.gd" id="1_31y25"]
+[ext_resource type="Script" path="res://Scripts/Inventory/cogito_inventory.gd" id="2_a0twa"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_a0twa")
+grid = true
+inventory_size = Vector2i(6, 4)
+inventory_slots = Array[ExtResource("1_31y25")]([null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null])

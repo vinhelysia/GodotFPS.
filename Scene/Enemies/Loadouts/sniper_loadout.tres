@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="NPCLoadout" format=3 uid="uid://bh831xsq1jsiu"]
+
+[ext_resource type="Script" uid="uid://d0e1drxvum1jm" path="res://Scripts/Enemies/NPCGearOption.gd" id="1_ewdkb"]
+[ext_resource type="Resource" uid="uid://ct388xnja5wov" path="res://Scene/Items/Gear/body_armor_placeholder.tres" id="2_cxddo"]
+[ext_resource type="Resource" uid="uid://msj5ui8w2mly" path="res://Scene/Items/Gear/helmet_placeholder.tres" id="3_oele5"]
+[ext_resource type="Resource" path="res://Scene/Enemies/LootTables/sniper_loot_table.tres" id="4_id4fp"]
+[ext_resource type="Script" uid="uid://m561kix4p056" path="res://Scripts/Enemies/NPCLoadout.gd" id="5_x63ta"]
+[ext_resource type="Script" uid="uid://bi7vru0xjqbtf" path="res://Scripts/Enemies/NPCWeaponOption.gd" id="6_58oav"]
+[ext_resource type="Resource" uid="uid://p4tk4735s2bo" path="res://Scene/Items/Bullets/76251/7_62x51mm_item.tres" id="7_c8ea3"]
+[ext_resource type="Script" uid="uid://dxs1pbahn4jgk" path="res://Scripts/Inventory/AttachmentItemPD.gd" id="8_t3f3k"]
+[ext_resource type="Resource" uid="uid://23sre03ij8qj" path="res://Scene/Items/Attachments/tac30_scope_item.tres" id="9_6jqyr"]
+[ext_resource type="Resource" uid="uid://y1jltaokluov" path="res://Scene/Items/Attachments/m700_aics_10.tres" id="10_5mcbk"]
+[ext_resource type="Resource" uid="uid://c8qfghv0thl7v" path="res://Scene/Items/Attachments/suppressor_item.tres" id="11_aajmo"]
+[ext_resource type="Resource" uid="uid://dexbuqmkgsldx" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700.tres" id="12_8wgim"]
+[ext_resource type="Resource" uid="uid://dyplgl2lq4m3i" path="res://Scene/Weapons/Firearms/Bolt-action/M700/M700_Wieldable.tres" id="13_8u6gv"]
+
+[sub_resource type="Resource" id="Resource_ooo7c"]
+script = ExtResource("1_ewdkb")
+gear_item = ExtResource("2_cxddo")
+chance = 1.0
+
+[sub_resource type="Resource" id="Resource_ceb6u"]
+script = ExtResource("1_ewdkb")
+gear_item = ExtResource("3_oele5")
+chance = 1.0
+
+[sub_resource type="Resource" id="Resource_hjrmp"]
+script = ExtResource("6_58oav")
+wieldable = ExtResource("13_8u6gv")
+weapon_data = ExtResource("12_8wgim")
+ammo_item = ExtResource("7_c8ea3")
+attachment_options = Array[ExtResource("8_t3f3k")]([ExtResource("9_6jqyr"), ExtResource("10_5mcbk"), ExtResource("11_aajmo")])
+
+[resource]
+script = ExtResource("5_x63ta")
+weapon_options = Array[ExtResource("6_58oav")]([SubResource("Resource_hjrmp")])
+gear_options = Array[ExtResource("1_ewdkb")]([SubResource("Resource_ooo7c"), SubResource("Resource_ceb6u")])
+spare_magazines_min = 2
+pocket_loot_table = ExtResource("4_id4fp")
+pocket_loot_rolls_min = 2
+pocket_loot_rolls_max = 3
